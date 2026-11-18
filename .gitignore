@@ -14,6 +14,7 @@ team_materials/candidate_cvs/
 # Private working notes (team, candidates, status)
 working_log.md
 PROJECT_CONTEXT.md
+.cursor/
 
 # Organizer's brief pack: not ours to publish. Every teammate has a copy; put it at ./O4_一键小游戏_资料包/
 O4_一键小游戏_资料包/
