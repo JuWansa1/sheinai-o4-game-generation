@@ -1,0 +1,34 @@
+# Secrets: API keys live here. Never commit.
+.env
+.env.*
+!.env.example
+
+# Runtime data written by the server and tests
+data/
+data_test/
+checker_report.json
+
+# Personal data (candidate CVs)
+team_materials/candidate_cvs/
+
+# Private working notes (team, candidates, status)
+working_log.md
+PROJECT_CONTEXT.md
+
+# Organizer's brief pack: not ours to publish. Every teammate has a copy; put it at ./O4_一键小游戏_资料包/
+O4_一键小游戏_资料包/
+
+# PRD export: internal team doc, and its title names a real brand (the G3 scan forbids real brands)
+PRD_*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

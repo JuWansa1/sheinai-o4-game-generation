@@ -1,0 +1,629 @@
+(function () {
+  "use strict";
+  var Q = new URLSearchParams(location.search);
+  var $app = document.getElementById("app");
+  var $modal = document.getElementById("modal");
+  var $sheet = document.getElementById("sheet");
+  var $toast = document.getElementById("toast");
+  var S = {
+    lang: "en", act: null, bank: null, me: null, pstats: {}, uid: null, answers: [], persona: null,
+    busy: false, failNext: false, draft: Q.get("draft"), aid: Q.get("activity_id"), demo: Q.has("demo"),
+    ref: Q.get("ref"), previewLeft: null, previewWins: 0
+  };
+
+  var T = {
+    en: {
+      rules: "Rules & odds", how1: "6 quick picks", how2: "Get your shopper card", how3: "Open a mystery box",
+      prizesTitle: "Finish the quiz, open a mystery box", prizesTitleGeneric: "Open a mystery box",
+      left: "<b>{n}</b> / {t} left", gone: "Gone", odds: "{p} chance per box",
+      chancesDaily: "{n} of {t} boxes left today", chancesEvent: "{n} of {t} boxes left",
+      noneDaily: "No boxes left today. New ones at midnight ({tz}).", noneEvent: "You've opened all your boxes for this event.",
+      start: "Start the quiz", seeCard: "See my card", openBox: "Open a mystery box",
+      notStarted: "Opens {when}", notStartedBody: "The quiz and boxes go live at {start} ({tz}).",
+      ended: "This drop has ended", endedBody: "Thanks for playing. Your shopper card is still yours to share.",
+      soldOut: "All prizes have been claimed", soldOutBody: "The quiz is still open and still fun, but boxes can't contain prizes any more.",
+      computing: "Reading your cart energy…", you: "You're", rarity: "{p}% of players so far", rarityNew: "1 of 8 shopper types",
+      a_speed: "Speed", a_deal: "Deal radar", a_trend: "Trend sense", a_disc: "Cart discipline",
+      roastLabel: "Shopping data, roasted", item: "Your signature piece", fictional: "fictional item · USD",
+      savePoster: "Save poster", share: "Share", retake: "Retake", collection: "Shopper types you've unlocked: {n} / 8",
+      tapToOpen: "Tap the box to open it", opening: "Opening…", youGot: "You got", howToUse: "How to use",
+      empty: "Empty box", cardKept: "Your shopper card is still yours.", openAnother: "Open another box ({n} left)",
+      backTomorrow: "New boxes tomorrow at midnight ({tz}).", allUsed: "That was your last box for this event.",
+      done: "Done", shareCard: "Share my card",
+      winCapNote: "You've already won your prize for this event, so boxes can't hold another one. You can still open them for fun.",
+      capReached: "You've already won your prize for this event. Extra boxes are just for fun now.",
+      tierGone: "This one would have been {prize}, but they just ran out. We never swap in a different prize.",
+      netErr: "Connection hiccup", netErrBody: "We couldn't confirm what happened. Nothing is lost: if the box opened, the result is saved to your account. Retrying never uses an extra box.",
+      serverErr: "Our server tripped", serverErrBody: "Something went wrong on our side. Retrying is safe and never uses an extra box.",
+      retry: "Retry", later: "Later", noChancesTitle: "No boxes left",
+      pending: "Your last box didn't finish opening.", pendingBtn: "Check it",
+      recovered: "Found it. That's the box you opened earlier.",
+      preview: "Preview mode: results are simulated and use no real stock.",
+      friend: "Your friend is {name}. What kind of shopper are you?",
+      colPrize: "Prize", colOdds: "Chance", colTotal: "Total", colLeft: "Left", noPrize: "No prize",
+      perDaily: "per day (resets at midnight, {tz})", perEvent: "for the whole event",
+      rule1: "{n} boxes per person {per}.", ruleWins: "Up to {w} prize(s) per person for the whole event.", ruleUnlimited: "No limit on prizes per person.",
+      rule2: "Every box is decided by our server using the odds above. Your quiz answers don't change the odds.",
+      rule3: "When a prize runs out, a box that would have held it is empty. We never swap in a different prize.",
+      rule4: "Sharing is optional and never earns extra boxes.", rule5: "Event time: {start} to {end} ({tz}).",
+      myBoxes: "My boxes", noneYet: "No boxes opened yet.", won: "Won", emptyR: "Empty",
+      copied: "Link copied. Send it to a friend!", posterTitle: "Your poster", posterHint: "Long-press the image or tap Download to save it.",
+      download: "Download", footer: "All brands, products and prizes in this demo are fictional.",
+      drawNo: "Box #{n} · decided by our server at {time}", sharePrompt: "Who would you bet is the opposite type? Send it to them.",
+      unavailable: "This activity isn't available right now.", reload: "Reload",
+      generic: "Preview of a {g} activity, shown with the generic box page."
+    },
+    zh: {
+      rules: "规则与概率", how1: "6 道二选一", how2: "拿到你的人格卡", how3: "开一个盲盒",
+      prizesTitle: "测完就能开盲盒", prizesTitleGeneric: "开盲盒赢好礼",
+      left: "剩 <b>{n}</b> / {t}", gone: "已抢光", odds: "每次开盒 {p} 概率",
+      chancesDaily: "今天还剩 {n} / {t} 次开盒机会", chancesEvent: "还剩 {n} / {t} 次开盒机会",
+      noneDaily: "今天的机会用完了，明天零点（{tz}）刷新。", noneEvent: "本场活动的开盒机会已经用完。",
+      start: "开始测试", seeCard: "查看我的人格卡", openBox: "开一个盲盒",
+      notStarted: "{when}开始", notStartedBody: "测试和开盒将在 {start}（{tz}）开放。",
+      ended: "活动已结束", endedBody: "谢谢参与！你的人格卡仍然可以分享。",
+      soldOut: "奖品已全部发完", soldOutBody: "测试还能玩，也一样有趣；只是盲盒里已经不会再有奖品。",
+      computing: "正在读取你的购物车能量…", you: "你是", rarity: "目前 {p}% 的玩家是这一型", rarityNew: "8 种购物人格之一",
+      a_speed: "手速", a_deal: "好价雷达", a_trend: "潮流嗅觉", a_disc: "购物车自律",
+      roastLabel: "购物数据梗", item: "你的本命装备", fictional: "虚构商品 · 美元价",
+      savePoster: "保存海报", share: "分享", retake: "再测一次", collection: "已解锁的购物人格：{n} / 8",
+      tapToOpen: "点一下盲盒打开", opening: "正在开盒…", youGot: "恭喜获得", howToUse: "怎么用",
+      empty: "这次是空盒", cardKept: "你的人格卡还在，随时可以分享。", openAnother: "再开一个（还剩 {n} 次）",
+      backTomorrow: "明天零点（{tz}）会有新的开盒机会。", allUsed: "这是你本场最后一次开盒机会。",
+      done: "好的", shareCard: "分享我的人格卡",
+      winCapNote: "你在本场已经中过奖了，之后的盲盒不会再有奖品，开着玩没问题。",
+      capReached: "你在本场已经中过奖了，之后开盒只是图个开心。",
+      tierGone: "这次本来是「{prize}」，但刚好发完了。我们不会偷偷换成别的奖品。",
+      netErr: "网络开小差了", netErrBody: "暂时无法确认结果，但不会有任何损失：如果盒子已经打开，结果已保存在你的账户里。重试不会多扣次数。",
+      serverErr: "服务器打了个喷嚏", serverErrBody: "我们这边出了点问题。重试是安全的，不会多扣次数。",
+      retry: "重试", later: "稍后", noChancesTitle: "开盒机会用完了",
+      pending: "你上一次开盒没有完成。", pendingBtn: "查看结果",
+      recovered: "找到了，这是你之前打开的那个盒子。",
+      preview: "预览模式：结果为模拟，不消耗真实库存。",
+      friend: "你的朋友是「{name}」。你是哪种购物人格？",
+      colPrize: "奖品", colOdds: "概率", colTotal: "总量", colLeft: "剩余", noPrize: "未中奖",
+      perDaily: "每天（{tz} 零点刷新）", perEvent: "整场活动",
+      rule1: "每人{per} {n} 次开盒机会。", ruleWins: "每人整场最多中奖 {w} 次。", ruleUnlimited: "不限每人中奖次数。",
+      rule2: "每次开盒的结果都由服务器按上面的概率决定，测试答案不影响概率。",
+      rule3: "某档奖品发完后，原本会开出它的盒子为空盒，不会改发其他奖品。",
+      rule4: "分享完全自愿，不会获得额外的开盒机会。", rule5: "活动时间：{start} 至 {end}（{tz}）。",
+      myBoxes: "我的开盒记录", noneYet: "还没有开过盒子。", won: "获得", emptyR: "空盒",
+      copied: "链接已复制，发给朋友吧！", posterTitle: "你的海报", posterHint: "长按图片或点“下载”保存。",
+      download: "下载", footer: "本演示中的品牌、商品和奖品均为虚构。",
+      drawNo: "第 {n} 次开盒 · 由服务器于 {time} 判定", sharePrompt: "你觉得谁是你的反面人格？发给 TA 测测。",
+      unavailable: "这个活动暂时无法访问。", reload: "重新加载",
+      generic: "这是一个「{g}」活动的预览，使用通用开盒页展示。"
+    }
+  };
+
+  function t(k, v) {
+    var s = (T[S.lang] && T[S.lang][k]) || T.en[k] || k;
+    if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); });
+    return s;
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d; }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function newId() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
+  function pct(p) { return (Math.round(p * 10000) / 100).toString().replace(/\.0+$/, "") + "%"; }
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function key(k) { return "o4:" + (S.act ? S.act.activity_id : "x") + ":" + k; }
+
+  function api(path, body) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 9000);
+    var opt = { method: body ? "POST" : "GET", headers: { "Content-Type": "application/json" }, signal: ctrl ? ctrl.signal : undefined };
+    if (body) opt.body = JSON.stringify(body);
+    return fetch(path, opt).then(function (r) {
+      clearTimeout(timer);
+      return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; });
+    }, function (e) { clearTimeout(timer); throw e; });
+  }
+  function track(type) {
+    if (!S.act || S.act.preview) return;
+    api("/api/events", { activity_id: S.act.activity_id, type: type }).catch(function () {});
+  }
+  function toast(msg, ms) {
+    $toast.textContent = msg; $toast.hidden = false;
+    clearTimeout(toast._t); toast._t = setTimeout(function () { $toast.hidden = true; }, ms || 2600);
+  }
+
+  // ------------------------------------------------------------------ data helpers
+  function copy(k) {
+    var c = S.act.copy || {};
+    return (c[S.lang] && c[S.lang][k]) || (c[S.act.default_locale] && c[S.act.default_locale][k]) || "";
+  }
+  function tierName(tr) {
+    var i = tr.i18n || {};
+    return (i[S.lang] && i[S.lang].name) || (i[S.act.default_locale] && i[S.act.default_locale].name) || tr.prize_id;
+  }
+  function tierEmoji(tr) {
+    if (tr.display && tr.display.emoji) return tr.display.emoji;
+    return { coupon: "🎟️", free_shipping: "📦", points: "⭐", product: "🛍️", gift: "🎁" }[(tr.reward || {}).type] || "🎁";
+  }
+  function noPrizeText() {
+    var n = (S.act.no_prize || {}).i18n || {};
+    return (n[S.lang] && n[S.lang].text) || (n[S.act.default_locale] && n[S.act.default_locale].text) || t("cardKept");
+  }
+  function isQuiz() { return S.act.gameplay === "quiz" && S.bank; }
+  function tz() { return (S.act.time_window || {}).timezone || ""; }
+  function fmtTime(iso) {
+    try {
+      return new Date(iso).toLocaleString(S.lang === "zh" ? "zh-CN" : "en-US", { timeZone: tz() || undefined, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return iso; }
+  }
+  function remaining() {
+    if (S.act.preview) return S.previewLeft;
+    return S.me ? S.me.remaining_chances : S.act.limits.per_user_draws;
+  }
+  function winsCapped() {
+    var cap = S.act.limits.per_user_wins;
+    var wins = S.act.preview ? S.previewWins : (S.me ? S.me.wins : 0);
+    return cap !== null && cap !== undefined && wins >= cap;
+  }
+  function questions() {
+    var n = (S.act.gameplay_rules || {}).quiz_questions || 6;
+    return S.bank.questions.slice(0, Math.max(1, Math.min(n, S.bank.questions.length)));
+  }
+
+  // ------------------------------------------------------------------ boot
+  function boot() {
+    var uid = store("o4:uid");
+    if (!uid) { uid = "u_" + newId(); store("o4:uid", uid); }
+    S.uid = uid;
+    var q = S.draft ? "draft=" + encodeURIComponent(S.draft) : (S.aid ? "activity_id=" + encodeURIComponent(S.aid) : "");
+    api("/api/public/activity" + (q ? "?" + q : "")).then(function (r) {
+      if (r.status !== 200) throw new Error("no activity");
+      S.act = r.data;
+      applyTheme();
+      var langs = Object.keys(T);
+      var want = Q.get("lang") || store("o4:lang") || S.act.default_locale;
+      S.lang = langs.indexOf(want) >= 0 && (S.act.locales.indexOf(want) >= 0 || want === "en") ? want : (S.act.locales.indexOf("zh") >= 0 && want === "zh" ? "zh" : "en");
+      if (S.act.preview) S.previewLeft = S.act.limits.per_user_draws;
+      var jobs = [refreshMe()];
+      if (S.act.gameplay === "quiz") {
+        jobs.push(api("/api/content/" + ((S.act.gameplay_rules || {}).quiz_bank || "bf_persona_v1")).then(function (b) { if (b.status === 200) S.bank = b.data; }));
+        jobs.push(api("/api/public/persona_stats?activity_id=" + encodeURIComponent(S.act.activity_id)).then(function (p) { S.pstats = p.data || {}; }, function () {}));
+      }
+      return Promise.all(jobs);
+    }).then(function () {
+      var saved = store(key("persona"));
+      if (saved && S.bank && S.bank.personas[saved.key]) S.persona = saved;
+      track("view");
+      renderHome();
+      if (S.demo) renderDemo();
+    }).catch(function () {
+      $app.innerHTML = '<div class="card center" style="margin-top:30vh"><p>' + esc(t("unavailable")) + '</p><button class="cta" onclick="location.reload()">' + esc(t("reload")) + "</button></div>";
+    });
+  }
+  function refreshMe() {
+    if (!S.act || S.act.preview) return Promise.resolve();
+    return api("/api/me?activity_id=" + encodeURIComponent(S.act.activity_id) + "&user_id=" + encodeURIComponent(S.uid)).then(function (r) {
+      if (r.status === 200) S.me = r.data;
+    }, function () {});
+  }
+  function refreshAct() {
+    if (!S.act || S.act.preview) return Promise.resolve();
+    return api("/api/public/activity?activity_id=" + encodeURIComponent(S.act.activity_id)).then(function (r) {
+      if (r.status === 200) S.act = r.data;
+    }, function () {});
+  }
+  function applyTheme() {
+    var th = S.act.theme || {}, r = document.documentElement.style;
+    if (th.primary) r.setProperty("--primary", th.primary);
+    if (th.secondary) r.setProperty("--secondary", th.secondary);
+    if (th.background) r.setProperty("--bg", th.background);
+    if (th.text) r.setProperty("--text", th.text);
+    document.title = copy("title") || "Mystery box";
+  }
+  function setDir() {
+    var rtl = S.act.theme && S.act.theme.rtl && ["ar", "he", "fa", "ur"].indexOf(S.lang.split("-")[0]) >= 0;
+    document.documentElement.setAttribute("dir", rtl ? "rtl" : "ltr");
+    document.documentElement.setAttribute("lang", S.lang);
+  }
+
+  // ------------------------------------------------------------------ shared bits
+  function topbar() {
+    var ev = (S.act.meta && S.act.meta.event_en) || "Mystery box";
+    var hasZh = S.act.locales.indexOf("zh") >= 0;
+    return '<div class="topbar"><span class="chip dark">' + esc(ev) + "</span><div class=\"top-actions\">" +
+      (hasZh ? '<button class="iconbtn" data-act="lang" aria-label="Switch language">' + (S.lang === "zh" ? "EN" : "中") + "</button>" : "") +
+      '<button class="iconbtn" data-act="rules" aria-label="' + esc(t("rules")) + '">ⓘ</button></div></div>';
+  }
+  function chancesLine() {
+    var n = remaining(), total = S.act.limits.per_user_draws + (S.me && S.me.bonus_granted ? Object.values(S.me.bonus_granted).reduce(function (a, b) { return a + b; }, 0) : 0);
+    var daily = S.act.limits.reset_period === "daily";
+    if (n <= 0) return '<p class="chances">' + esc(daily ? t("noneDaily", { tz: tz() }) : t("noneEvent")) + "</p>";
+    var dots = "";
+    for (var i = 0; i < total; i++) dots += '<span class="dot' + (i < total - n ? " used" : "") + '"></span>';
+    return '<p class="chances">' + dots + "&nbsp; " + esc(t(daily ? "chancesDaily" : "chancesEvent", { n: n, t: total })) + "</p>";
+  }
+  function statusBanner() {
+    var a = S.act;
+    if (a.preview) return '<div class="banner preview"><span class="emo">👀</span><div>' + esc(t("preview")) +
+      (a.gameplay !== "quiz" ? "<br>" + esc(t("generic", { g: a.gameplay })) : "") + "</div></div>";
+    if (a.status === "not_started") {
+      var ms = new Date(a.time_window.start) - new Date(), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
+      var when = S.lang === "zh" ? (d > 0 ? d + " 天 " : "") + h + " 小时后" : "in " + (d > 0 ? d + "d " : "") + h + "h";
+      return '<div class="banner info"><span class="emo">⏰</span><div><b>' + esc(t("notStarted", { when: when })) + "</b>" +
+        esc(t("notStartedBody", { start: fmtTime(a.time_window.start), tz: tz() })) + "</div></div>";
+    }
+    if (a.status === "ended") return '<div class="banner stop"><span class="emo">🏁</span><div><b>' + esc(t("ended")) + "</b>" + esc(t("endedBody")) + "</div></div>";
+    if (a.sold_out) return '<div class="banner warn"><span class="emo">📭</span><div><b>' + esc(t("soldOut")) + "</b>" + esc(t("soldOutBody")) + "</div></div>";
+    return "";
+  }
+  function prizeList() {
+    var rows = S.act.tiers.map(function (tr) {
+      var left = S.act.preview ? tr.stock_total : tr.remaining, gone = left <= 0;
+      var w = tr.stock_total ? Math.max(0, Math.min(100, left / tr.stock_total * 100)) : 0;
+      return '<div class="prize' + (gone ? " gone" : "") + '"><div class="pe">' + tierEmoji(tr) + '</div><div><div class="pn">' + esc(tierName(tr)) +
+        (gone ? '<span class="tag">' + esc(t("gone")) + "</span>" : "") + '</div><div class="ps">' + esc(t("odds", { p: pct(tr.probability) })) +
+        '</div><div class="bar"><i style="width:' + w + '%"></i></div></div><div class="pl">' + t("left", { n: left, t: tr.stock_total }) + "</div></div>";
+    }).join("");
+    return '<div class="card"><h2>' + esc(isQuiz() ? t("prizesTitle") : t("prizesTitleGeneric")) + "</h2>" + rows +
+      '<p class="fineprint">' + esc(copy("rules")) + ' <button class="linkish" data-act="rules" style="text-decoration:underline;font-weight:700">' + esc(t("rules")) + "</button></p></div>";
+  }
+  function pendingBanner() {
+    if (S.act.preview || !store(key("pending"))) return "";
+    return '<div class="banner warn"><span class="emo">🔄</span><div><b>' + esc(t("pending")) + '</b><button class="btn2" style="margin-top:8px" data-act="resume">' + esc(t("pendingBtn")) + "</button></div></div>";
+  }
+  function bind(root) {
+    root.querySelectorAll("[data-act]").forEach(function (b) {
+      b.addEventListener("click", function (e) { e.preventDefault(); actions[b.getAttribute("data-act")](b); });
+    });
+  }
+
+  // ------------------------------------------------------------------ screens
+  function renderHome() {
+    setDir();
+    var a = S.act, open = a.status === "open" || a.preview;
+    var friend = "";
+    if (S.ref && S.bank && S.bank.personas[S.ref]) {
+      var fp = S.bank.personas[S.ref];
+      friend = '<div class="friend"><span class="emo">' + fp.emoji + "</span><div>" + esc(t("friend", { name: fp.name[S.lang] || fp.name.en })) + "</div></div>";
+    }
+    var cta;
+    if (isQuiz()) {
+      cta = S.persona ? '<button class="cta" data-act="card">' + esc(t("seeCard")) + "</button>" +
+        '<button class="ghost" data-act="start">' + esc(t("retake")) + "</button>"
+        : '<button class="cta" data-act="start"' + (a.status === "ended" || a.status === "not_started" ? " disabled" : "") + ">" + esc(copy("cta") || t("start")) + " →</button>";
+    } else {
+      cta = '<button class="cta" data-act="box"' + (!open || remaining() <= 0 ? " disabled" : "") + ">🎁 " + esc(copy("cta") || t("openBox")) + "</button>";
+    }
+    var html = topbar() + statusBanner() + pendingBanner() + friend +
+      '<div class="hero"><span class="badge">' + esc((a.meta && a.meta.event_en ? a.meta.event_en + " · " : "") + (S.lang === "zh" ? "限时" : "Exclusive")) + "</span>" +
+      "<h1>" + esc(copy("title")) + "</h1><p>" + esc(copy("subtitle")) + "</p></div>" +
+      (isQuiz() ? '<div class="steps"><div class="step"><span class="n">🤔</span>' + esc(t("how1")) + '</div><div class="step"><span class="n">🪪</span>' +
+        esc(t("how2")) + '</div><div class="step"><span class="n">🎁</span>' + esc(t("how3")) + "</div></div>" : "") +
+      prizeList() + cta + (open ? chancesLine() : "") + '<p class="footer">' + esc(t("footer")) + "</p>";
+    $app.innerHTML = html;
+    bind($app);
+  }
+
+  function renderQuiz(i) {
+    var qs = questions(), q = qs[i];
+    var html = topbar() + '<div class="qhead"><div class="progress"><i style="width:' + (i / qs.length * 100) + '%"></i></div><span class="qcount">' +
+      (i + 1) + " / " + qs.length + '</span></div><div class="qemoji">' + q.emoji + '</div><p class="qtext">' + esc(q.text[S.lang] || q.text.en) + "</p>" +
+      q.options.map(function (o, k) {
+        return '<button class="opt" data-k="' + k + '"><span class="oe">' + o.emoji + "</span><span>" + esc(o.text[S.lang] || o.text.en) + "</span></button>";
+      }).join("") + '<div class="reaction" id="reaction"></div>';
+    $app.innerHTML = html;
+    bind($app);
+    var locked = false;
+    $app.querySelectorAll(".opt").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (locked) return;
+        locked = true;
+        var k = +b.getAttribute("data-k");
+        S.answers[i] = k;
+        $app.querySelectorAll(".opt").forEach(function (x) { x.classList.add(x === b ? "picked" : "dim"); });
+        var r = q.options[k].reaction;
+        document.getElementById("reaction").textContent = r[S.lang] || r.en;
+        $app.querySelector(".progress > i").style.width = ((i + 1) / qs.length * 100) + "%";
+        setTimeout(function () { if (i + 1 < qs.length) renderQuiz(i + 1); else finishQuiz(); }, 850);
+      });
+    });
+  }
+
+  function computePersona() {
+    var qs = questions(), s = { pace: 0, wallet: 0, vibe: 0 }, max = { pace: 0, wallet: 0, vibe: 0 }, lastPace = 0;
+    qs.forEach(function (q, i) {
+      var o = q.options[S.answers[i] || 0];
+      Object.keys(o.scores).forEach(function (d) { s[d] += o.scores[d]; if (d === "pace") lastPace = o.scores[d]; });
+      Object.keys(q.options[0].scores).forEach(function (d) { max[d] += Math.abs(q.options[0].scores[d]); });
+    });
+    var code = [s.pace > 0 || (s.pace === 0 && lastPace > 0) ? "dash" : "plan", s.wallet > 0 ? "treat" : "deal", s.vibe > 0 ? "trend" : "classic"];
+    var k = Object.keys(S.bank.personas).filter(function (x) { return S.bank.personas[x].code.join() === code.join(); })[0];
+    function n(v, m) { return m ? v / m : 0; }
+    function clamp(v) { return Math.round(Math.max(8, Math.min(98, v))); }
+    var attrs = {
+      speed: clamp(50 + n(s.pace, max.pace) * 46), deal: clamp(50 - n(s.wallet, max.wallet) * 46),
+      trend: clamp(50 + n(s.vibe, max.vibe) * 46), disc: clamp(50 + (-n(s.pace, max.pace) - n(s.wallet, max.wallet)) / 2 * 46)
+    };
+    return { key: k, attrs: attrs, at: Date.now() };
+  }
+
+  function finishQuiz() {
+    $app.innerHTML = topbar() + '<div class="computing"><span class="big">🛍️</span><p>' + esc(t("computing")) + "</p></div>";
+    bind($app);
+    track("quiz_done");
+    setTimeout(function () {
+      S.persona = computePersona();
+      store(key("persona"), S.persona);
+      var col = store("o4:collection") || [];
+      if (col.indexOf(S.persona.key) < 0) col.push(S.persona.key);
+      store("o4:collection", col);
+      track("persona:" + S.persona.key);
+      S.pstats[S.persona.key] = (S.pstats[S.persona.key] || 0) + 1;
+      renderCard();
+    }, 1300);
+  }
+
+  function rarityText(k) {
+    var total = Object.keys(S.pstats).reduce(function (a, x) { return a + S.pstats[x]; }, 0);
+    if (total < 20) return t("rarityNew");
+    return t("rarity", { p: Math.max(1, Math.round((S.pstats[k] || 0) / total * 100)) });
+  }
+
+  function cardHTML() {
+    var p = S.bank.personas[S.persona.key], L = S.lang, a = S.persona.attrs;
+    var bars = [["a_speed", a.speed], ["a_deal", a.deal], ["a_trend", a.trend], ["a_disc", a.disc]].map(function (x) {
+      return '<div class="attr"><span>' + esc(t(x[0])) + '</span><span class="track"><i style="width:' + x[1] + '%"></i></span><span>' + x[1] + "</span></div>";
+    }).join("");
+    return '<div class="pcard" style="background:linear-gradient(135deg,' + p.color[0] + "," + p.color[1] + ')"><div class="you">' + esc(t("you")) +
+      '</div><div class="pemoji">' + p.emoji + "</div><h2>" + esc(p.name[L] || p.name.en) + '</h2><span class="rar">' + esc(rarityText(S.persona.key)) +
+      '</span><p class="praise">“' + esc(p.praise[L] || p.praise.en) + '”</p><div class="attrs">' + bars + '</div><div class="roast"><small>' + esc(t("roastLabel")) +
+      "</small>" + esc(p.roast[L] || p.roast.en) + '</div><div class="item"><div class="thumb">👕</div><div><div class="muted" style="font-size:11.5px;font-weight:800;text-transform:uppercase">' +
+      esc(t("item")) + '</div><div class="iname">' + esc(p.item.name[L] || p.item.name.en) + '</div><div class="iprice">$' + p.item.price_usd +
+      (p.item.orig_usd > p.item.price_usd ? "<s>$" + p.item.orig_usd + "</s>" : "") + " · " + esc(t("fictional")) + "</div></div></div></div>";
+  }
+
+  function renderCard() {
+    setDir();
+    var col = store("o4:collection") || [];
+    var open = S.act.status === "open" || S.act.preview;
+    var n = remaining();
+    var boxBtn = '<button class="cta" data-act="box"' + (!open || n <= 0 ? " disabled" : "") + ">🎁 " + esc(t("openBox")) + "</button>";
+    var html = topbar() + statusBanner() + pendingBanner() + cardHTML() + boxBtn + (open ? chancesLine() : "") +
+      (winsCapped() && open && n > 0 ? '<p class="muted center">' + esc(t("winCapNote")) + "</p>" : "") +
+      '<div class="row" style="margin-top:12px"><button class="btn2" data-act="poster">🖼️ ' + esc(t("savePoster")) + '</button><button class="btn2" data-act="share">↗ ' +
+      esc(t("share")) + '</button><button class="btn2" data-act="start">↻ ' + esc(t("retake")) + "</button></div>" +
+      '<p class="muted center" style="margin-top:18px">' + esc(t("collection", { n: col.length })) + '</p><div class="collection">' +
+      Object.keys(S.bank.personas).map(function (k) { return '<span class="' + (col.indexOf(k) >= 0 ? "" : "locked") + '" title="' + esc(S.bank.personas[k].name[S.lang] || "") + '">' + S.bank.personas[k].emoji + "</span>"; }).join("") +
+      '</div><p class="muted center">' + esc(t("sharePrompt")) + '</p><p class="footer">' + esc(t("footer")) + "</p>";
+    $app.innerHTML = html;
+    bind($app);
+    track("result_view");
+  }
+
+  // ------------------------------------------------------------------ mystery box
+  function showModal(html) {
+    $modal.innerHTML = '<div class="mbox" role="dialog" aria-modal="true">' + html + "</div>";
+    $modal.hidden = false;
+    bind($modal);
+  }
+  function closeModal() { $modal.hidden = true; $modal.innerHTML = ""; }
+
+  function openBoxModal() {
+    if (S.busy) return;
+    var n = remaining();
+    if (n <= 0) return showNoChances();
+    showModal('<button class="close" data-act="closeModal" aria-label="close">✕</button><p class="muted">' + esc(t("tapToOpen")) + '</p><button class="giftbox" id="gift" aria-label="' +
+      esc(t("openBox")) + '">🎁</button>' + (winsCapped() ? '<p class="muted">' + esc(t("winCapNote")) + "</p>" : "") +
+      '<button class="cta" id="openbtn">' + esc(t("openBox")) + "</button>");
+    document.getElementById("gift").addEventListener("click", doDraw);
+    document.getElementById("openbtn").addEventListener("click", doDraw);
+  }
+
+  function simulateDraw() {
+    if (S.previewLeft <= 0) return Promise.resolve({ status: 429, data: { error: "no_chances_left", remaining_chances: 0 } });
+    S.previewLeft -= 1;
+    var r = Math.random(), acc = 0, hit = null;
+    for (var i = 0; i < S.act.tiers.length; i++) { acc += S.act.tiers[i].probability; if (r < acc) { hit = S.act.tiers[i]; break; } }
+    var cap = S.act.limits.per_user_wins;
+    if (hit && cap !== null && S.previewWins >= cap) hit = null;
+    if (hit) S.previewWins += 1;
+    return Promise.resolve({ status: 200, data: { prize_id: hit ? hit.prize_id : null, remaining_chances: S.previewLeft, draw_no: S.act.limits.per_user_draws - S.previewLeft } });
+  }
+
+  function doDraw() {
+    if (S.busy) return;
+    S.busy = true;
+    var gift = document.getElementById("gift"), btn = document.getElementById("openbtn");
+    if (gift) { gift.classList.add("shake"); gift.disabled = true; }
+    if (btn) { btn.disabled = true; btn.textContent = t("opening"); }
+    var rid = store(key("pending"));
+    if (!rid && !S.act.preview) { rid = newId(); store(key("pending"), rid); }
+    var req;
+    if (S.act.preview) req = simulateDraw();
+    else if (S.failNext) {
+      S.failNext = false; updateDemo();
+      req = api("/api/draw", { user_id: S.uid, activity_id: S.act.activity_id, request_id: rid }).then(function () { throw new Error("simulated: response lost"); });
+    }
+    else req = api("/api/draw", { user_id: S.uid, activity_id: S.act.activity_id, request_id: rid });
+    Promise.all([req, wait(1100)]).then(function (res) {
+      var r = res[0];
+      if (r.status >= 500) { S.busy = false; return showError(true); }
+      if (!S.act.preview) store(key("pending"), null);
+      return Promise.all([refreshMe(), refreshAct()]).then(function () {
+        S.busy = false;
+        if (r.status === 200) showResult(r.data);
+        else if (r.status === 429) showNoChances();
+        else if (r.status === 403) { closeModal(); renderAfter(); }
+        else showError(false);
+      });
+    }, function () { S.busy = false; showError(false); });
+  }
+
+  function confetti() {
+    var c = document.createElement("div"), colors = ["#E4572E", "#F2C94C", "#3E8E7E", "#8E2DE2", "#2193B0", "#111"];
+    c.className = "confetti";
+    for (var i = 0; i < 70; i++) {
+      var p = document.createElement("i");
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
+      p.style.animationDelay = Math.random() * .4 + "s";
+      c.appendChild(p);
+    }
+    document.body.appendChild(c);
+    setTimeout(function () { c.remove(); }, 3800);
+  }
+
+  function nextStepHTML(n) {
+    var daily = S.act.limits.reset_period === "daily";
+    if (n > 0) return '<button class="cta" data-act="again">🎁 ' + esc(t("openAnother", { n: n })) + "</button>";
+    return '<p class="muted">' + esc(daily ? t("backTomorrow", { tz: tz() }) : t("allUsed")) + "</p>" +
+      (isQuiz() ? '<button class="cta" data-act="shareFromModal">↗ ' + esc(t("shareCard")) + "</button>" : '<button class="cta" data-act="closeModal">' + esc(t("done")) + "</button>");
+  }
+
+  function showResult(d) {
+    var n = d.remaining_chances, meta = '<p class="meta">' + esc(t("drawNo", { n: d.draw_no || "?", time: new Date().toLocaleTimeString() })) + (d.replayed ? " · " + esc(t("recovered")) : "") + "</p>";
+    if (d.prize_id) {
+      var tr = S.act.tiers.filter(function (x) { return x.prize_id === d.prize_id; })[0] || { prize_id: d.prize_id };
+      showModal('<button class="close" data-act="closeModal">✕</button><div class="giftbox open">' + tierEmoji(tr) + '</div><p class="muted" style="font-weight:800">' + esc(t("youGot")) +
+        '</p><div class="prizebig">' + esc(tierName(tr)) + '</div><div class="howto"><b>' + esc(t("howToUse")) + "</b><br>" + esc(copy("how_to_use")) + "</div>" + meta + nextStepHTML(n));
+      confetti();
+    } else {
+      var why = "";
+      if (d.no_prize_reason === "win_cap_reached") why = '<p class="muted">' + esc(t("capReached")) + "</p>";
+      showModal('<button class="close" data-act="closeModal">✕</button><div class="giftbox open">🫙</div><h3>' + esc(t("empty")) + "</h3><p>" + esc(noPrizeText()) + "</p>" +
+        (isQuiz() && S.persona ? '<p class="muted">' + S.bank.personas[S.persona.key].emoji + " " + esc(t("cardKept")) + "</p>" : "") + why + meta + nextStepHTML(n));
+    }
+  }
+
+  function showNoChances() {
+    var daily = S.act.limits.reset_period === "daily";
+    showModal('<button class="close" data-act="closeModal">✕</button><div class="giftbox">🗓️</div><h3>' + esc(t("noChancesTitle")) + "</h3><p>" +
+      esc(daily ? t("noneDaily", { tz: tz() }) : t("noneEvent")) + "</p>" + (isQuiz() ? '<button class="cta" data-act="shareFromModal">↗ ' + esc(t("shareCard")) + "</button>" : "") +
+      '<button class="ghost" data-act="closeModal">' + esc(t("done")) + "</button>");
+  }
+
+  function showError(server) {
+    showModal('<div class="giftbox">' + (server ? "🤧" : "📡") + "</div><h3>" + esc(t(server ? "serverErr" : "netErr")) + "</h3><p>" + esc(t(server ? "serverErrBody" : "netErrBody")) +
+      '</p><button class="cta" data-act="retry">↻ ' + esc(t("retry")) + '</button><button class="ghost" data-act="closeLater">' + esc(t("later")) + "</button>");
+  }
+
+  function renderAfter() { if (isQuiz() && S.persona) renderCard(); else renderHome(); }
+
+  // ------------------------------------------------------------------ rules sheet
+  function openRules() {
+    track("rules_open");
+    var a = S.act, lim = a.limits, psum = 0;
+    var rows = a.tiers.map(function (tr) {
+      psum += tr.probability;
+      return "<tr><td>" + tierEmoji(tr) + " " + esc(tierName(tr)) + '</td><td class="num">' + pct(tr.probability) + '</td><td class="num">' + tr.stock_total +
+        '</td><td class="num">' + (a.preview ? tr.stock_total : tr.remaining) + "</td></tr>";
+    }).join("") + "<tr><td>" + esc(t("noPrize")) + '</td><td class="num">' + pct(Math.max(0, 1 - psum)) + '</td><td class="num">—</td><td class="num">—</td></tr>';
+    var per = lim.reset_period === "daily" ? t("perDaily", { tz: tz() }) : t("perEvent");
+    var rules = [t("rule1", { n: lim.per_user_draws, per: per }), lim.per_user_wins === null ? t("ruleUnlimited") : t("ruleWins", { w: lim.per_user_wins }),
+      t("rule2"), t("rule3"), t("rule4"), t("rule5", { start: fmtTime(a.time_window.start), end: fmtTime(a.time_window.end), tz: tz() })];
+    var hist = (S.me && S.me.history || []).slice().reverse();
+    var tiersById = {};
+    a.tiers.forEach(function (x) { tiersById[x.prize_id] = x; });
+    $sheet.innerHTML = '<div class="sheet-body" role="dialog" aria-modal="true"><button class="close" style="position:sticky;float:right" data-act="closeSheet">✕</button><h3>' + esc(t("rules")) +
+      '</h3><table class="odds"><thead><tr><th>' + esc(t("colPrize")) + '</th><th class="num">' + esc(t("colOdds")) + '</th><th class="num">' + esc(t("colTotal")) +
+      '</th><th class="num">' + esc(t("colLeft")) + "</th></tr></thead><tbody>" + rows + '</tbody></table><ul class="rules">' +
+      rules.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul><h4>" + esc(t("myBoxes")) + '</h4><ul class="history">' +
+      (hist.length ? hist.map(function (h) {
+        var tr = h.prize_id && tiersById[h.prize_id];
+        return "<li><span>" + esc(fmtTime(h.at)) + "</span><b>" + (tr ? esc(t("won")) + " · " + esc(tierName(tr)) : esc(t("emptyR"))) + "</b></li>";
+      }).join("") : '<li class="muted">' + esc(t("noneYet")) + "</li>") + "</ul></div>";
+    $sheet.hidden = false;
+    bind($sheet);
+  }
+
+  // ------------------------------------------------------------------ poster & share
+  function wrap(ctx, text, x, y, maxW, lh) {
+    var words = /[\u4e00-\u9fff]/.test(text) ? text.split("") : text.split(" "), line = "", sep = /[\u4e00-\u9fff]/.test(text) ? "" : " ";
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + sep + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, y); line = words[i]; y += lh; } else line = test;
+    }
+    if (line) ctx.fillText(line, x, y);
+    return y + lh;
+  }
+  function makePoster() {
+    var p = S.bank.personas[S.persona.key], L = S.lang, W = 1080, H = 1350;
+    var c = document.createElement("canvas"); c.width = W; c.height = H;
+    var x = c.getContext("2d"), g = x.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, p.color[0]); g.addColorStop(1, p.color[1]);
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = "rgba(255,255,255,.14)"; x.beginPath(); x.arc(W - 80, H - 120, 330, 0, Math.PI * 2); x.fill();
+    var font = "system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif";
+    x.fillStyle = "#fff"; x.textBaseline = "top";
+    x.font = "800 34px " + font; x.fillText(((S.act.meta && S.act.meta.event_en) || "").toUpperCase() + "  ·  " + t("you").toUpperCase(), 80, 80);
+    x.font = "160px " + font; x.fillText(p.emoji, 80, 150);
+    x.font = "900 86px " + font; var y = wrap(x, p.name[L] || p.name.en, 80, 350, W - 160, 96);
+    x.font = "700 44px " + font; y = wrap(x, "“" + (p.praise[L] || p.praise.en) + "”", 80, y + 30, W - 160, 58);
+    var a = S.persona.attrs, bars = [["a_speed", a.speed], ["a_deal", a.deal], ["a_trend", a.trend], ["a_disc", a.disc]];
+    y += 30;
+    bars.forEach(function (b) {
+      x.font = "700 32px " + font; x.fillStyle = "#fff"; x.fillText(t(b[0]), 80, y);
+      x.fillStyle = "rgba(255,255,255,.3)"; x.fillRect(420, y + 8, 520, 22);
+      x.fillStyle = "#fff"; x.fillRect(420, y + 8, 520 * b[1] / 100, 22);
+      y += 56;
+    });
+    x.fillStyle = "rgba(0,0,0,.22)"; x.fillRect(80, y + 20, W - 160, 200);
+    x.fillStyle = "#fff"; x.font = "800 26px " + font; x.fillText(t("roastLabel").toUpperCase(), 110, y + 44);
+    x.font = "600 34px " + font; wrap(x, p.roast[L] || p.roast.en, 110, y + 88, W - 220, 46);
+    x.font = "800 38px " + font; x.fillText(copy("title"), 80, H - 130);
+    x.font = "600 28px " + font; x.fillText(location.host + "/play", 80, H - 80);
+    return c.toDataURL("image/png");
+  }
+  function openPoster() {
+    var url = makePoster();
+    track("poster_save");
+    showModal('<button class="close" data-act="closeModal">✕</button><h3>' + esc(t("posterTitle")) + '</h3><img class="poster-img" alt="poster" src="' + url + '"><p class="muted">' +
+      esc(t("posterHint")) + '</p><a class="cta" download="shopper-type.png" href="' + url + '" style="text-decoration:none">⬇ ' + esc(t("download")) + "</a>");
+  }
+  function share() {
+    var p = S.bank.personas[S.persona.key], name = p.name[S.lang] || p.name.en;
+    var text = (copy("share_text") || "{persona}").split("{persona}").join(name);
+    var url = location.origin + "/play?activity_id=" + encodeURIComponent(S.act.activity_id) + "&ref=" + S.persona.key;
+    track("share");
+    if (navigator.share) { navigator.share({ title: copy("title"), text: text, url: url }).catch(function () {}); return; }
+    var done = function () { toast(t("copied")); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, done); else done();
+  }
+
+  // ------------------------------------------------------------------ actions
+  var actions = {
+    lang: function () {
+      S.lang = S.lang === "zh" ? "en" : "zh";
+      store("o4:lang", S.lang);
+      if ($app.querySelector(".qtext")) renderQuiz(Math.min(S.answers.length, questions().length - 1)); else renderAfter();
+    },
+    rules: openRules,
+    start: function () { if (S.act.status === "ended" || S.act.status === "not_started") return; S.answers = []; track("quiz_start"); renderQuiz(0); },
+    card: renderCard,
+    box: openBoxModal,
+    again: function () { closeModal(); openBoxModal(); },
+    retry: function () { closeModal(); openBoxModal(); setTimeout(doDraw, 50); },
+    resume: function () { openBoxModal(); setTimeout(doDraw, 50); },
+    closeModal: function () { closeModal(); renderAfter(); },
+    closeLater: function () { closeModal(); renderAfter(); },
+    closeSheet: function () { $sheet.hidden = true; },
+    poster: openPoster,
+    share: share,
+    shareFromModal: function () { closeModal(); renderAfter(); if (S.persona) share(); }
+  };
+  $sheet.addEventListener("click", function (e) { if (e.target === $sheet) $sheet.hidden = true; });
+
+  // ------------------------------------------------------------------ demo panel (?demo=1)
+  function renderDemo() {
+    var d = document.getElementById("demo") || document.body.appendChild(el('<div id="demo" class="demo"></div>').firstChild);
+    d.innerHTML = "<b>Demo panel</b>user: " + esc(S.uid) + '<br><button id="d-new">New user</button><button id="d-fail" class="' + (S.failNext ? "on" : "") +
+      '">Fail next box: ' + (S.failNext ? "ON" : "off") + '</button><button id="d-forget">Forget my card</button>';
+    d.querySelector("#d-new").onclick = function () { store("o4:uid", null); store(key("persona"), null); store(key("pending"), null); location.reload(); };
+    d.querySelector("#d-fail").onclick = function () { S.failNext = !S.failNext; updateDemo(); };
+    d.querySelector("#d-forget").onclick = function () { store(key("persona"), null); store("o4:collection", null); S.persona = null; renderHome(); };
+  }
+  function updateDemo() { if (S.demo) renderDemo(); }
+
+  boot();
+})();

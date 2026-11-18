@@ -1,0 +1,101 @@
+{
+  "id": "bf_persona_v1",
+  "note": "Black Friday shopper persona bank. Product preset; AI may rewrite wording per activity. All items are from the brief's fictional catalog.",
+  "dimensions": {
+    "pace": {"en": ["Planner", "Dasher"], "zh": ["规划派", "手速派"]},
+    "wallet": {"en": ["Deal hunter", "Treat-yourself"], "zh": ["精打细算", "犒劳自己"]},
+    "vibe": {"en": ["Timeless", "Trend-first"], "zh": ["经典派", "潮流派"]}
+  },
+  "questions": [
+    {"id": "q1", "emoji": "🕛",
+     "text": {"en": "It's 11:58 PM. The Black Friday drop goes live at midnight. You're…", "zh": "晚上 11:58，黑五零点开抢。你正在……"},
+     "options": [
+       {"emoji": "🏃", "text": {"en": "Thumb on the button, cart already loaded", "zh": "手指悬在按钮上，购物车早就装好了"},
+        "scores": {"pace": 2}, "reaction": {"en": "Speedrun mode: on.", "zh": "开抢模式，已启动。"}},
+       {"emoji": "😴", "text": {"en": "Asleep. My price alerts will wake me if it's worth it", "zh": "睡了。真值得买，降价提醒会叫醒我"},
+        "scores": {"pace": -2}, "reaction": {"en": "Calm, collected, alerts set.", "zh": "稳，提醒都设好了。"}}
+     ]},
+    {"id": "q2", "emoji": "🧥",
+     "text": {"en": "The jacket you love is 30% off. One you only like is 70% off.", "zh": "你超爱的那件外套打 7 折，只是还行的那件打 3 折。"},
+     "options": [
+       {"emoji": "💖", "text": {"en": "The one I love. Life's short.", "zh": "买超爱的那件，人生苦短"},
+        "scores": {"wallet": 2, "vibe": 1}, "reaction": {"en": "Heart over math. Respect.", "zh": "心动大过算术，尊重。"}},
+       {"emoji": "🧮", "text": {"en": "70% off. Future me says thanks.", "zh": "买 3 折的，未来的我会感谢我"},
+        "scores": {"wallet": -2, "vibe": -1}, "reaction": {"en": "The math checks out.", "zh": "这账算得明明白白。"}}
+     ]},
+    {"id": "q3", "emoji": "🛒",
+     "text": {"en": "Pick the cart that looks most like yours.", "zh": "哪个购物车最像你的？"},
+     "options": [
+       {"emoji": "🌈", "text": {"en": "This season's colour, in three different cuts", "zh": "当季流行色，三种版型各来一件"},
+        "scores": {"vibe": 2}, "reaction": {"en": "Ahead of the group chat, as usual.", "zh": "又一次走在朋友圈前面。"}},
+       {"emoji": "🖤", "text": {"en": "The perfect black coat. Again.", "zh": "那件完美的黑色大衣，再来一件"},
+        "scores": {"vibe": -2}, "reaction": {"en": "If it works, it works.", "zh": "好用的东西，不需要换。"}}
+     ]},
+    {"id": "q4", "emoji": "⏳",
+     "text": {"en": "A pop-up says \"Only 2 left!\"", "zh": "弹窗提示：「仅剩 2 件！」"},
+     "options": [
+       {"emoji": "⚡", "text": {"en": "Bought. Questions later.", "zh": "先买了再说"},
+        "scores": {"pace": 2, "wallet": 1}, "reaction": {"en": "Reflexes of a cat.", "zh": "反应比猫还快。"}},
+       {"emoji": "🧐", "text": {"en": "Nice try, urgency badge.", "zh": "想催我？没用的"},
+        "scores": {"pace": -2, "wallet": -1}, "reaction": {"en": "Unshakeable.", "zh": "稳如泰山。"}}
+     ]},
+    {"id": "q5", "emoji": "🎉",
+     "text": {"en": "Your weekend party outfit is…", "zh": "周末聚会，你会穿……"},
+     "options": [
+       {"emoji": "✨", "text": {"en": "Something nobody's worn yet", "zh": "一件大家还没见过的新款"},
+        "scores": {"vibe": 2, "pace": 1}, "reaction": {"en": "Main-character energy.", "zh": "主角感拉满。"}},
+       {"emoji": "👌", "text": {"en": "The outfit that never fails", "zh": "那套从不翻车的老搭配"},
+        "scores": {"vibe": -2, "pace": -1}, "reaction": {"en": "Reliable is a style too.", "zh": "靠谱也是一种风格。"}}
+     ]},
+    {"id": "q6", "emoji": "📦",
+     "text": {"en": "Your cart is $4 short of free shipping.", "zh": "购物车还差 4 美元包邮。"},
+     "options": [
+       {"emoji": "🎀", "text": {"en": "Add the $30 top I was eyeing anyway", "zh": "顺手加上一直想买的那件 30 美元上衣"},
+        "scores": {"wallet": 2, "pace": 1}, "reaction": {"en": "Efficient. Sort of.", "zh": "也算是一种效率。"}},
+       {"emoji": "📎", "text": {"en": "Add a $4 hair clip. Problem solved.", "zh": "加个 4 美元的发夹，搞定"},
+        "scores": {"wallet": -2, "pace": -1}, "reaction": {"en": "Free shipping fears you.", "zh": "包邮门槛在你面前瑟瑟发抖。"}}
+     ]}
+  ],
+  "personas": {
+    "flash_ninja": {"code": ["dash", "deal", "trend"], "emoji": "🥷", "color": ["#FF5F6D", "#FFC371"],
+      "name": {"en": "The Flash-Sale Ninja", "zh": "闪购忍者"},
+      "praise": {"en": "You move faster than the countdown timer. Deals don't find you. You find them.", "zh": "你的手速比倒计时还快。不是好价找你，是你找到好价。"},
+      "roast": {"en": "Your add-to-cart thumb has its own fan club. Your banking app has questions.", "zh": "你的“加入购物车”手指已经有了自己的粉丝团，银行 App 有话想问你。"},
+      "item": {"id": "C008", "name": {"en": "Caramel Sequin Party Top", "zh": "焦糖色亮片派对上衣"}, "price_usd": 16.99, "orig_usd": 22.99}},
+    "bargain_sniper": {"code": ["dash", "deal", "classic"], "emoji": "🎯", "color": ["#11998E", "#38EF7D"],
+      "name": {"en": "The Bargain Sniper", "zh": "捡漏狙击手"},
+      "praise": {"en": "One shot, one steal. You can spot a real markdown from across the internet.", "zh": "一枪一个好价。真降价还是假折扣，你隔着屏幕都看得出来。"},
+      "roast": {"en": "You've bought the same tee in three different sales. Technically, it got cheaper every time.", "zh": "同一件 T 恤你在三次大促里各买了一件。严格来说，确实一次比一次便宜。"},
+      "item": {"id": "C011", "name": {"en": "Forest Green Heavyweight Cotton Tee", "zh": "墨绿重磅纯棉 T 恤"}, "price_usd": 11.99, "orig_usd": 14.99}},
+    "main_character": {"code": ["dash", "treat", "trend"], "emoji": "🌟", "color": ["#8E2DE2", "#F000FF"],
+      "name": {"en": "The Main-Character Shopper", "zh": "主角光环型买家"},
+      "praise": {"en": "You don't follow trends. You get there first and make it look easy.", "zh": "你不追潮流，你是第一个到场、还穿得毫不费力的那个人。"},
+      "roast": {"en": "Your cart is basically a mood board with a checkout button.", "zh": "你的购物车本质上是一块带结账按钮的灵感板。"},
+      "item": {"id": "C025", "name": {"en": "Light Grey Chunky Casual Sneakers", "zh": "浅灰厚底休闲运动鞋"}, "price_usd": 37.99, "orig_usd": 45.99}},
+    "treat_royal": {"code": ["dash", "treat", "classic"], "emoji": "👑", "color": ["#C9A227", "#F5E6A8"],
+      "name": {"en": "The Treat-Yourself Royal", "zh": "犒劳自己大赏"},
+      "praise": {"en": "You know what you like and you don't wait for permission. Iconic behaviour.", "zh": "你清楚自己喜欢什么，也从不等别人批准。很有派头。"},
+      "roast": {"en": "\"It's an investment piece.\" You, about your fourth coat.", "zh": "“这是投资款。”——你，在买第四件大衣的时候。"},
+      "item": {"id": "C010", "name": {"en": "Blush Wool-Blend Long Coat", "zh": "裸粉羊毛混纺长大衣"}, "price_usd": 48.99, "orig_usd": 73.99}},
+    "spreadsheet_trend": {"code": ["plan", "deal", "trend"], "emoji": "📊", "color": ["#2193B0", "#6DD5ED"],
+      "name": {"en": "The Spreadsheet Trendsetter", "zh": "表格控潮人"},
+      "praise": {"en": "On-trend and under budget. You cracked the code, and your price tracker is a work of art.", "zh": "又潮又省，你破解了密码。你的比价表堪称艺术品。"},
+      "roast": {"en": "You once made a pivot table to choose between two scarves.", "zh": "你曾经为了在两条丝巾之间做选择，做了一张数据透视表。"},
+      "item": {"id": "C033", "name": {"en": "Forest Green Satin Square Scarf", "zh": "墨绿缎面方巾"}, "price_usd": 9.99, "orig_usd": 11.99}},
+    "coupon_strategist": {"code": ["plan", "deal", "classic"], "emoji": "🧠", "color": ["#434343", "#8E9EAB"],
+      "name": {"en": "The Coupon Strategist", "zh": "满减军师"},
+      "praise": {"en": "You stack, you calculate, you win. Shipping fees fear you.", "zh": "叠券、算账、拿下。运费见了你都绕道走。"},
+      "roast": {"en": "You added a hair clip to dodge a shipping fee. You would absolutely do it again.", "zh": "你为了凑包邮加购过一个发夹，而且下次还会这么干。"},
+      "item": {"id": "C052", "name": {"en": "Black Desktop Organizer", "zh": "黑色桌面收纳架"}, "price_usd": 12.99, "orig_usd": 16.99}},
+    "wishlist_curator": {"code": ["plan", "treat", "trend"], "emoji": "🗂️", "color": ["#EE9CA7", "#FFDDE1"],
+      "name": {"en": "The Wishlist Curator", "zh": "心愿单策展人"},
+      "praise": {"en": "Your wishlist is so good it could be a magazine spread.", "zh": "你的心愿单精彩到可以直接当杂志内页。"},
+      "roast": {"en": "You have 47 things \"saved for later\". Later is now. Later has been now for a while.", "zh": "你有 47 件“稍后再买”。稍后，就是现在。而且已经是现在很久了。"},
+      "item": {"id": "C007", "name": {"en": "Navy Cropped Puffer Jacket", "zh": "藏青短款羽绒服"}, "price_usd": 54.99, "orig_usd": 65.99}},
+    "capsule_connoisseur": {"code": ["plan", "treat", "classic"], "emoji": "🧥", "color": ["#B79891", "#94716B"],
+      "name": {"en": "The Capsule Connoisseur", "zh": "极简衣橱鉴赏家"},
+      "praise": {"en": "Few pieces, all perfect. You buy once and wear it for years.", "zh": "件数不多，件件完美。买一次，穿很多年。"},
+      "roast": {"en": "You spent three weeks choosing a beige. It was the right beige.", "zh": "你花了三周挑一个米色。不得不说，挑得很对。"},
+      "item": {"id": "C003", "name": {"en": "Oatmeal Knit Cardigan", "zh": "燕麦色针织开衫"}, "price_usd": 18.99, "orig_usd": 28.99}}
+  }
+}

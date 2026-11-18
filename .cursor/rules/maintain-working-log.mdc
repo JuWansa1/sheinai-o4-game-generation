@@ -1,0 +1,19 @@
+---
+description: Keep the project working log and project context accurate
+alwaysApply: true
+---
+
+# Maintain the working log and project context
+
+- Read `PROJECT_CONTEXT.md` and `working_log.md` before substantial work.
+- After meaningful work, add a newest-first dated entry under "Recent entries" in `working_log.md` with:
+  - the outcome,
+  - files changed,
+  - verification performed,
+  - next step.
+- Keep these sections of `working_log.md` current: Active focus, Current state, Recommended next action, Questions / blockers, Recent entries.
+- Put stable facts (what the project is, folder map, how to build/run/test, conventions, policies) in `PROJECT_CONTEXT.md`; keep transient status in `working_log.md`.
+- Check Git status before changing or cleaning files. If the workspace is not a Git repository, say so and be extra careful with moves and deletions.
+- Don't delete apparently duplicate files or generated outputs without confirmation.
+- Never record credentials, secrets, or private contact details in either file.
+- Don't present guesses as facts; label uncertainty and record open questions under "Questions / blockers".
