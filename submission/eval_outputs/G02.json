@@ -1,0 +1,133 @@
+{
+  "task_id": "G02",
+  "input_text": "日本站双 12 做一个签到活动，连续签到 7 天后获得 1 次抽奖机会，奖品分两档：头奖是 1 元购指定商品（到手价 1 日元）共 50 份，二等奖是 500 积分共 1000 份，每人整场只能抽 1 次，活动从 12 月 6 日到 12 月 12 日，日语。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-team-1",
+    "activity_id": "jp_1212_checkin_2026",
+    "source_prompt": "日本站双 12 做一个签到活动，连续签到 7 天后获得 1 次抽奖机会，奖品分两档：头奖是 1 元购指定商品（到手价 1 日元）共 50 份，二等奖是 500 积分共 1000 份，每人整场只能抽 1 次，活动从 12 月 6 日到 12 月 12 日，日语。",
+    "gameplay": "checkin",
+    "region": "JP",
+    "locales": [
+      "ja"
+    ],
+    "default_locale": "ja",
+    "time_window": {
+      "start": "2026-12-06T00:00:00+09:00",
+      "end": "2026-12-12T23:59:59+09:00",
+      "timezone": "Asia/Tokyo"
+    },
+    "limits": {
+      "per_user_draws": 1,
+      "per_user_wins": 1,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_PRODUCT_1",
+        "probability": 0.0143,
+        "stock_total": 50,
+        "reward": {
+          "type": "product",
+          "value": 1,
+          "currency": "JPY"
+        },
+        "i18n": {
+          "ja": {
+            "name": "特集アイテム ¥1"
+          }
+        }
+      },
+      {
+        "prize_id": "T2_POINTS_500",
+        "probability": 0.2857,
+        "stock_total": 1000,
+        "reward": {
+          "type": "points",
+          "value": 500
+        },
+        "i18n": {
+          "ja": {
+            "name": "500ポイント"
+          }
+        }
+      }
+    ],
+    "gameplay_rules": {
+      "checkin_days_required": 7
+    },
+    "assumptions": [
+      {
+        "path": "time_window",
+        "value": "2026-12-06T00:00:00+09:00 ~ 2026-12-12T23:59:59+09:00（Asia/Tokyo）",
+        "reason": "需求给了日期，但未说明：时区按日本站默认时区 Asia/Tokyo；开始时刻按当地 00:00:00；结束时刻按当地 23:59:59"
+      },
+      {
+        "path": "limits.per_user_wins",
+        "value": "1",
+        "reason": "需求没说中奖上限；为控制成本、让更多人中奖，每人整场最多中 1 次"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.0143 / 0.2857",
+        "reason": "需求没给概率：总中奖率按 30% 设定，按各档库存占比分配，这样各档会在相近的时间发完、不会头奖先空"
+      }
+    ],
+    "compliance": {
+      "show_probabilities": true,
+      "share_rewards": false
+    },
+    "meta": {
+      "event": "双12",
+      "event_en": "12.12",
+      "style_hint": null
+    },
+    "copy": {
+      "ja": {
+        "title": "12.12 チェックインで、ちょっと特別なチャンス",
+        "subtitle": "7日間のチェックインで、1回だけ抽選に参加できます。",
+        "cta": "チェックインする",
+        "rules": "参加チャンスはお一人さま1回、イベント全体でリセットはありません。獲得上限は1回までです。確率と残数はルールページで公開しています。",
+        "how_to_use": "当選した特典はアカウント内で確認できます。500ポイントはそのまま使えます。特集アイテム ¥1 は案内に従って受け取り手続きを進めてください。",
+        "share_text": "7日チェックインで参加。今日はどの結果が出るかな？"
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "ja": {
+          "text": "今回は残念だけど、結果カードはそのまま保管してOK。次の機会にまたチェックしてみてね。"
+        }
+      }
+    },
+    "theme": {
+      "primary": "#111111",
+      "secondary": "#E8C07A",
+      "background": "#FFF8F0",
+      "text": "#1F1A17",
+      "style": "clean fashion, warm and playful",
+      "motifs": [
+        "sparkle",
+        "checkmark",
+        "ticket",
+        "gift box"
+      ],
+      "font_hint": "rounded sans-serif",
+      "rtl": false
+    },
+    "ai": {
+      "generated_by": "O4 one-sentence console",
+      "model": "gpt-5.4-mini",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "非中英文文案由 AI 生成，上线前建议请母语同事看一眼"
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G02.json"
+}

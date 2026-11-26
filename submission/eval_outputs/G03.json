@@ -1,0 +1,158 @@
+{
+  "task_id": "G03",
+  "input_text": "给美国站做一个黑五刮刮卡，奖品分三档：50 美元券 100 张、10 美元券 500 张、免邮券 2000 张，每人每天刮 2 次，每人最多中 1 次，活动从 11 月 27 日零点到 11 月 30 日结束，纽约时间。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-team-1",
+    "activity_id": "us_blackfriday_scratch_2026",
+    "source_prompt": "给美国站做一个黑五刮刮卡，奖品分三档：50 美元券 100 张、10 美元券 500 张、免邮券 2000 张，每人每天刮 2 次，每人最多中 1 次，活动从 11 月 27 日零点到 11 月 30 日结束，纽约时间。",
+    "gameplay": "scratch",
+    "region": "US",
+    "locales": [
+      "en"
+    ],
+    "default_locale": "en",
+    "time_window": {
+      "start": "2026-11-27T00:00:00-05:00",
+      "end": "2026-11-30T23:59:59-05:00",
+      "timezone": "America/New_York"
+    },
+    "limits": {
+      "per_user_draws": 2,
+      "per_user_wins": 1,
+      "reset_period": "daily"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_50",
+        "probability": 0.0115,
+        "stock_total": 100,
+        "reward": {
+          "type": "coupon",
+          "value": 50,
+          "currency": "USD",
+          "min_spend": 99
+        },
+        "i18n": {
+          "en": {
+            "name": "$50 off orders $99+"
+          }
+        }
+      },
+      {
+        "prize_id": "T2_COUPON_10",
+        "probability": 0.0577,
+        "stock_total": 500,
+        "reward": {
+          "type": "coupon",
+          "value": 10,
+          "currency": "USD",
+          "min_spend": 19
+        },
+        "i18n": {
+          "en": {
+            "name": "$10 off orders $19+"
+          }
+        }
+      },
+      {
+        "prize_id": "T3_FREESHIP",
+        "probability": 0.2308,
+        "stock_total": 2000,
+        "reward": {
+          "type": "free_shipping",
+          "value": 1
+        },
+        "i18n": {
+          "en": {
+            "name": "Free shipping"
+          }
+        }
+      }
+    ],
+    "gameplay_rules": {},
+    "assumptions": [
+      {
+        "path": "locales",
+        "value": "en",
+        "reason": "需求没说语言，按美国站主语言补全"
+      },
+      {
+        "path": "default_locale",
+        "value": "en",
+        "reason": "按美国站主语言补全"
+      },
+      {
+        "path": "time_window",
+        "value": "2026-11-27T00:00:00-05:00 ~ 2026-11-30T23:59:59-05:00（America/New_York）",
+        "reason": "需求给了日期，但未说明：结束时刻按当地 23:59:59"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.0115 / 0.0577 / 0.2308",
+        "reason": "需求没给概率：总中奖率按 30% 设定，按各档库存占比分配，这样各档会在相近的时间发完、不会头奖先空"
+      },
+      {
+        "path": "tiers[*].reward.min_spend",
+        "value": "99 / 19 / —",
+        "reason": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）"
+      }
+    ],
+    "compliance": {
+      "show_probabilities": true,
+      "share_rewards": false
+    },
+    "meta": {
+      "event": "黑五",
+      "event_en": "Black Friday",
+      "style_hint": null
+    },
+    "copy": {
+      "en": {
+        "title": "Black Friday Scratch Card",
+        "subtitle": "Scratch to see what you unlock from Nov 27–30.",
+        "cta": "Scratch now",
+        "rules": "You get 2 chances per user each day, and wins are capped at 1 per user. Odds and remaining quantities are public on the rules page.",
+        "how_to_use": "If you win a coupon, it will appear in your account and can be applied at checkout on eligible orders that meet the minimum spend. Free shipping is applied to your order automatically when available.",
+        "share_text": "I just scratched my Black Friday card — give it a try and see what shows up."
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "en": {
+          "text": "No prize this time — keep your result card and try again later."
+        }
+      }
+    },
+    "theme": {
+      "primary": "#FF4D2E",
+      "secondary": "#111111",
+      "background": "#FFF4E8",
+      "text": "#1A1A1A",
+      "style": "bold, festive, high-energy retail promo",
+      "motifs": [
+        "scratch-card sheen",
+        "confetti",
+        "sale tag",
+        "spark lines"
+      ],
+      "font_hint": "clean sans-serif, slightly condensed for punch",
+      "rtl": false
+    },
+    "ai": {
+      "generated_by": "O4 one-sentence console",
+      "model": "gpt-5.4-mini",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "非中英文文案由 AI 生成，上线前建议请母语同事看一眼"
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G03.json"
+}

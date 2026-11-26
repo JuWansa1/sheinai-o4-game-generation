@@ -1,0 +1,23 @@
+{
+  "task_id": "X02",
+  "input_text": "加拿大和法国站都做一个黑五转盘，奖品和配置一模一样，每人 3 次机会，法语英语都要支持。",
+  "calls": [
+    {
+      "called_at": "2026-11-26T01:28:56-08:00",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "extract_slots",
+      "raw_output": "{\n  \"sites\": [\n    {\n      \"region\": \"CA\",\n      \"said\": \"加拿大站\"\n    },\n    {\n      \"region\": \"FR\",\n      \"said\": \"法国站\"\n    }\n  ],\n  \"gameplay\": \"wheel\",\n  \"event\": \"黑五\",\n  \"locales\": [\n    \"fr\",\n    \"en\"\n  ],\n  \"default_locale\": null,\n  \"timezone\": null,\n  \"start\": null,\n  \"end\": null,\n  \"per_user_draws\": 3,\n  \"draws_scope\": \"whole\",\n  \"per_user_wins\": null,\n  \"wins_unlimited\": false,\n  \"tier_count\": null,\n  \"tier_order\": \"unspecified\",\n  \"tiers\": [],\n  \"gameplay_rules\": {},\n  \"style\": null,\n  \"budget\": null\n}"
+    }
+  ],
+  "validation": {
+    "passed": false,
+    "errors": [
+      "需求同时点名了 加拿大站、法国站。一个活动只能对应一个站点，需要拆成 2 场活动分别配置",
+      "需求没有给出奖品档位、内容、库存和概率（“一模一样”没有可参照的配置）"
+    ],
+    "warnings": []
+  },
+  "notes": [],
+  "output_file": "eval_outputs/X02.json",
+  "output_sha256": "05519d2a4f8bdd04f86aa62ccdd0fdd0f5ef14c1de08417fccf8699c5d80bf53"
+}

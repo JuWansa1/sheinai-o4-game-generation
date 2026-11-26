@@ -1,0 +1,125 @@
+{
+  "task_id": "G04",
+  "input_text": "巴西站周年庆做一个三人拼团开奖，团长多一次抽奖机会，奖品只有一档：100 巴西雷亚尔券，共 300 张，每人最多参与 1 次，不限中奖次数，活动从 12 月 1 日到 12 月 7 日，圣保罗时间，葡萄牙语。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-team-1",
+    "activity_id": "br_anniversary_group_buy_2026",
+    "source_prompt": "巴西站周年庆做一个三人拼团开奖，团长多一次抽奖机会，奖品只有一档：100 巴西雷亚尔券，共 300 张，每人最多参与 1 次，不限中奖次数，活动从 12 月 1 日到 12 月 7 日，圣保罗时间，葡萄牙语。",
+    "gameplay": "group_buy",
+    "region": "BR",
+    "locales": [
+      "pt"
+    ],
+    "default_locale": "pt",
+    "time_window": {
+      "start": "2026-12-01T00:00:00-03:00",
+      "end": "2026-12-07T23:59:59-03:00",
+      "timezone": "America/Sao_Paulo"
+    },
+    "limits": {
+      "per_user_draws": 1,
+      "per_user_wins": null,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_100",
+        "probability": 0.3,
+        "stock_total": 300,
+        "reward": {
+          "type": "coupon",
+          "value": 100,
+          "currency": "BRL",
+          "min_spend": 199
+        },
+        "i18n": {
+          "pt": {
+            "name": "Cupom de R$100"
+          }
+        }
+      }
+    ],
+    "gameplay_rules": {
+      "group_size": 3,
+      "leader_bonus_draws": 1
+    },
+    "assumptions": [
+      {
+        "path": "time_window",
+        "value": "2026-12-01T00:00:00-03:00 ~ 2026-12-07T23:59:59-03:00（America/Sao_Paulo）",
+        "reason": "需求给了日期，但未说明：开始时刻按当地 00:00:00；结束时刻按当地 23:59:59"
+      },
+      {
+        "path": "limits.reset_period",
+        "value": "none",
+        "reason": "需求说“每人 1 次”但没说“每天”，按整场活动累计"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.3",
+        "reason": "需求没给概率：总中奖率按 30% 设定，按各档库存占比分配，这样各档会在相近的时间发完、不会头奖先空"
+      },
+      {
+        "path": "tiers[*].reward.min_spend",
+        "value": "199",
+        "reason": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）"
+      }
+    ],
+    "compliance": {
+      "show_probabilities": true,
+      "share_rewards": false
+    },
+    "meta": {
+      "event": "周年庆",
+      "event_en": "Anniversary Sale",
+      "style_hint": null
+    },
+    "copy": {
+      "pt": {
+        "title": "Aniversário Sale: monte seu grupo e tente a sorte",
+        "subtitle": "Junte 3 pessoas, faça a compra em grupo e veja se o bônus aparece na sua rodada.",
+        "cta": "Entrar no grupo",
+        "rules": "Cada usuário tem 1 chance durante todo o evento, sem reset diário. O limite de ganho é ilimitado, e as chances, as quantidades restantes e as probabilidades ficam públicas na página de regras.",
+        "how_to_use": "Se você ganhar, o cupom entra em Minha Conta > Cupons e pode ser usado em pedidos a partir de R$199 no checkout.",
+        "share_text": "Chame 2 amigos e venha tentar no Aniversário Sale. Quem sabe o bônus não cai na sua rodada?"
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "pt": {
+          "text": "Dessa vez não veio prêmio, mas seu resultado fica salvo — você pode voltar e tentar de novo mais tarde dentro do evento."
+        }
+      }
+    },
+    "theme": {
+      "primary": "#E83E8C",
+      "secondary": "#FFB703",
+      "background": "#FFF4F8",
+      "text": "#2B1B2E",
+      "style": "festivo, moderno e leve",
+      "motifs": [
+        "confetes",
+        "faixas de celebração",
+        "cartão de cupom"
+      ],
+      "font_hint": "sans-serif arredondada, amigável e clara",
+      "rtl": false
+    },
+    "ai": {
+      "generated_by": "O4 one-sentence console",
+      "model": "gpt-5.4-mini",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "非中英文文案由 AI 生成，上线前建议请母语同事看一眼"
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G04.json"
+}

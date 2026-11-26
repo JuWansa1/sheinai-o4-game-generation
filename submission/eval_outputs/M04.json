@@ -1,0 +1,314 @@
+{
+  "task_id": "M04",
+  "input_text": "把 G05 的澳大利亚转盘复制一份给爱尔兰站用于年末大促，币种换成欧元，时间从 12 月 1 日到 12 月 7 日，都柏林时间，其余配置不变。",
+  "status": "reused",
+  "base_task": "G05",
+  "config": {
+    "schema_version": "o4-team-1",
+    "activity_id": "ie_yearend_wheel_2026",
+    "source_prompt": "把 G05 的澳大利亚转盘复制一份给爱尔兰站用于年末大促，币种换成欧元，时间从 12 月 1 日到 12 月 7 日，都柏林时间，其余配置不变。",
+    "gameplay": "wheel",
+    "region": "IE",
+    "locales": [
+      "en"
+    ],
+    "default_locale": "en",
+    "time_window": {
+      "start": "2026-12-01T00:00:00+00:00",
+      "end": "2026-12-07T23:59:59+00:00",
+      "timezone": "Europe/Dublin"
+    },
+    "limits": {
+      "per_user_draws": 5,
+      "per_user_wins": null,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_10",
+        "probability": 0.05,
+        "stock_total": 300,
+        "reward": {
+          "type": "coupon",
+          "value": 10,
+          "currency": "EUR",
+          "min_spend": 19
+        },
+        "i18n": {
+          "en": {
+            "name": "€10 coupon for orders €19+"
+          }
+        }
+      },
+      {
+        "prize_id": "T2_FREESHIP",
+        "probability": 0.25,
+        "stock_total": 1500,
+        "reward": {
+          "type": "free_shipping",
+          "value": 1
+        },
+        "i18n": {
+          "en": {
+            "name": "Free shipping (1x)"
+          }
+        }
+      }
+    ],
+    "gameplay_rules": {},
+    "assumptions": [
+      {
+        "path": "tiers[*].probability",
+        "value": "0.05 / 0.25",
+        "reason": "需求没给概率：总中奖率按 30% 设定，按各档库存占比分配，这样各档会在相近的时间发完、不会头奖先空"
+      },
+      {
+        "path": "tiers[*].reward.min_spend",
+        "value": "19 / —",
+        "reason": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）"
+      },
+      {
+        "path": "time_window",
+        "value": "2026-12-01T00:00:00+00:00 ~ 2026-12-07T23:59:59+00:00（Europe/Dublin）",
+        "reason": "复用时：开始时刻沿用原活动的当地 00:00:00；结束时刻沿用原活动的当地 23:59:59"
+      }
+    ],
+    "compliance": {
+      "show_probabilities": true,
+      "share_rewards": false
+    },
+    "meta": {
+      "event": "年末大促",
+      "event_en": "Year-End Sale",
+      "style_hint": null,
+      "reused_from": "au_midyear_wheel_2026"
+    },
+    "copy": {
+      "en": {
+        "title": "Spin the Year-End wheel",
+        "subtitle": "You’ve got 5 chances for the 2026-12-01 to 2026-12-07 event. See what lands and save it for checkout if you win.",
+        "cta": "Spin now",
+        "rules": "You have 5 chances for the whole event, and they don’t reset daily. There’s no win cap, and the odds plus remaining quantities are public on the rules page.",
+        "how_to_use": "If you win the €10 coupon, find it in Account > Coupons and use it on orders of €19+ at checkout. Free shipping is added to your account and applies when you place an eligible order.",
+        "share_text": "I gave the Year-End wheel a spin on the sale page — your turn? 🎡"
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "en": {
+          "text": "No luck this spin — keep your result card and try again later during the event."
+        }
+      }
+    },
+    "theme": {
+      "primary": "#D94B3D",
+      "secondary": "#F2B134",
+      "background": "#FFF8F1",
+      "text": "#2B1B17",
+      "style": "festive retail",
+      "motifs": [
+        "wheel",
+        "sparkles",
+        "gift tags"
+      ],
+      "font_hint": "clean rounded sans",
+      "rtl": false
+    },
+    "ai": {
+      "generated_by": "O4 one-sentence console",
+      "model": "gpt-5.4-mini",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "非中英文文案由 AI 生成，上线前建议请母语同事看一眼"
+    }
+  },
+  "changes": [
+    {
+      "path": "activity_id",
+      "before": "au_midyear_wheel_2026",
+      "after": "ie_yearend_wheel_2026"
+    },
+    {
+      "path": "source_prompt",
+      "before": "澳大利亚站年中清仓做一个转盘活动，奖品分两档：10 澳元券 300 张、免邮 1500 张，每人整场 5 次机会，不限中奖次数，活动从 6 月 15 日到 6 月 21 日，悉尼时间，英语。",
+      "after": "把 G05 的澳大利亚转盘复制一份给爱尔兰站用于年末大促，币种换成欧元，时间从 12 月 1 日到 12 月 7 日，都柏林时间，其余配置不变。"
+    },
+    {
+      "path": "region",
+      "before": "AU",
+      "after": "IE"
+    },
+    {
+      "path": "time_window.start",
+      "before": "2026-06-15T00:00:00+10:00",
+      "after": "2026-12-01T00:00:00+00:00"
+    },
+    {
+      "path": "time_window.end",
+      "before": "2026-06-21T23:59:59+10:00",
+      "after": "2026-12-07T23:59:59+00:00"
+    },
+    {
+      "path": "time_window.timezone",
+      "before": "Australia/Sydney",
+      "after": "Europe/Dublin"
+    },
+    {
+      "path": "tiers[0].reward.currency",
+      "before": "AUD",
+      "after": "EUR"
+    },
+    {
+      "path": "tiers[0].i18n.en.name",
+      "before": "A$10 off coupon",
+      "after": "€10 coupon for orders €19+"
+    },
+    {
+      "path": "tiers[1].i18n.en.name",
+      "before": "Free shipping",
+      "after": "Free shipping (1x)"
+    },
+    {
+      "path": "assumptions[0].path",
+      "before": "time_window",
+      "after": "tiers[*].probability"
+    },
+    {
+      "path": "assumptions[0].value",
+      "before": "2026-06-15T00:00:00+10:00 ~ 2026-06-21T23:59:59+10:00（Australia/Sydney）",
+      "after": "0.05 / 0.25"
+    },
+    {
+      "path": "assumptions[0].reason",
+      "before": "需求给了日期，但未说明：开始时刻按当地 00:00:00；结束时刻按当地 23:59:59",
+      "after": "需求没给概率：总中奖率按 30% 设定，按各档库存占比分配，这样各档会在相近的时间发完、不会头奖先空"
+    },
+    {
+      "path": "assumptions[1].path",
+      "before": "tiers[*].probability",
+      "after": "tiers[*].reward.min_spend"
+    },
+    {
+      "path": "assumptions[1].value",
+      "before": "0.05 / 0.25",
+      "after": "19 / —"
+    },
+    {
+      "path": "assumptions[1].reason",
+      "before": "需求没给概率：总中奖率按 30% 设定，按各档库存占比分配，这样各档会在相近的时间发完、不会头奖先空",
+      "after": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）"
+    },
+    {
+      "path": "assumptions[2].path",
+      "before": "tiers[*].reward.min_spend",
+      "after": "time_window"
+    },
+    {
+      "path": "assumptions[2].value",
+      "before": "19 / —",
+      "after": "2026-12-01T00:00:00+00:00 ~ 2026-12-07T23:59:59+00:00（Europe/Dublin）"
+    },
+    {
+      "path": "assumptions[2].reason",
+      "before": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）",
+      "after": "复用时：开始时刻沿用原活动的当地 00:00:00；结束时刻沿用原活动的当地 23:59:59"
+    },
+    {
+      "path": "meta.event",
+      "before": "年中清仓",
+      "after": "年末大促"
+    },
+    {
+      "path": "meta.event_en",
+      "before": "Mid-Year Clearance",
+      "after": "Year-End Sale"
+    },
+    {
+      "path": "meta.reused_from",
+      "before": null,
+      "after": "au_midyear_wheel_2026"
+    },
+    {
+      "path": "copy.en.title",
+      "before": "Mid-Year Clearance Lucky Wheel",
+      "after": "Spin the Year-End wheel"
+    },
+    {
+      "path": "copy.en.subtitle",
+      "before": "Spin for a shot at a little extra on the way to checkout.",
+      "after": "You’ve got 5 chances for the 2026-12-01 to 2026-12-07 event. See what lands and save it for checkout if you win."
+    },
+    {
+      "path": "copy.en.rules",
+      "before": "You have 5 chances in total during this event, and they don’t reset each day. There’s no win cap, and the odds plus remaining quantities are shown on the rules page.",
+      "after": "You have 5 chances for the whole event, and they don’t reset daily. There’s no win cap, and the odds plus remaining quantities are public on the rules page."
+    },
+    {
+      "path": "copy.en.how_to_use",
+      "before": "If you land the A$10 off coupon, it’ll appear in Account > Coupons and can be used on orders of A$19 or more before it expires. If you land free shipping, it will be applied to your account and used at checkout when eligible.",
+      "after": "If you win the €10 coupon, find it in Account > Coupons and use it on orders of €19+ at checkout. Free shipping is added to your account and applies when you place an eligible order."
+    },
+    {
+      "path": "copy.en.share_text",
+      "before": "I just spun the Mid-Year Clearance wheel — your turn to see what lands!",
+      "after": "I gave the Year-End wheel a spin on the sale page — your turn? 🎡"
+    },
+    {
+      "path": "no_prize.i18n.en.text",
+      "before": "No win this round, but your result card is still yours to keep. You can try again with another chance later in the event.",
+      "after": "No luck this spin — keep your result card and try again later during the event."
+    },
+    {
+      "path": "theme.primary",
+      "before": "#FF7A45",
+      "after": "#D94B3D"
+    },
+    {
+      "path": "theme.secondary",
+      "before": "#FFD166",
+      "after": "#F2B134"
+    },
+    {
+      "path": "theme.background",
+      "before": "#FFF7ED",
+      "after": "#FFF8F1"
+    },
+    {
+      "path": "theme.text",
+      "before": "#2B2B2B",
+      "after": "#2B1B17"
+    },
+    {
+      "path": "theme.style",
+      "before": "bright, breezy, clearance-fun",
+      "after": "festive retail"
+    },
+    {
+      "path": "theme.motifs",
+      "before": [
+        "spinning wheel",
+        "confetti",
+        "discount tags",
+        "light sparkles"
+      ],
+      "after": [
+        "wheel",
+        "sparkles",
+        "gift tags"
+      ]
+    },
+    {
+      "path": "theme.font_hint",
+      "before": "rounded sans-serif",
+      "after": "clean rounded sans"
+    }
+  ],
+  "manual_edits": [],
+  "log_ref": "ai_log/M04.json"
+}

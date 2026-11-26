@@ -1,0 +1,439 @@
+{
+  "task_id": "M03",
+  "input_text": "把 G01 的中东转盘复制一份给沙特阿拉伯站，币种换成沙特里亚尔，时间和次数保持不变，阿拉伯语和英语。",
+  "status": "reused",
+  "base_task": "G01",
+  "config": {
+    "schema_version": "o4-team-1",
+    "activity_id": "sa_g01_wheel_2026",
+    "source_prompt": "把 G01 的中东转盘复制一份给沙特阿拉伯站，币种换成沙特里亚尔，时间和次数保持不变，阿拉伯语和英语。",
+    "gameplay": "wheel",
+    "region": "SA",
+    "locales": [
+      "ar",
+      "en"
+    ],
+    "default_locale": "ar",
+    "time_window": {
+      "start": "2026-11-20T00:00:00+03:00",
+      "end": "2026-12-05T23:59:59+03:00",
+      "timezone": "Asia/Riyadh"
+    },
+    "limits": {
+      "per_user_draws": 3,
+      "per_user_wins": 1,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_50",
+        "probability": 0.01,
+        "stock_total": 100,
+        "reward": {
+          "type": "coupon",
+          "value": 50,
+          "currency": "SAR",
+          "min_spend": 99
+        },
+        "i18n": {
+          "ar": {
+            "name": "قسيمة 50 SAR"
+          },
+          "en": {
+            "name": "50 SAR coupon"
+          }
+        }
+      },
+      {
+        "prize_id": "T2_COUPON_15",
+        "probability": 0.05,
+        "stock_total": 500,
+        "reward": {
+          "type": "coupon",
+          "value": 15,
+          "currency": "SAR",
+          "min_spend": 29
+        },
+        "i18n": {
+          "ar": {
+            "name": "قسيمة 15 SAR"
+          },
+          "en": {
+            "name": "15 SAR coupon"
+          }
+        }
+      },
+      {
+        "prize_id": "T3_FREESHIP",
+        "probability": 0.15,
+        "stock_total": 1500,
+        "reward": {
+          "type": "free_shipping",
+          "value": 1
+        },
+        "i18n": {
+          "ar": {
+            "name": "شحن مجاني"
+          },
+          "en": {
+            "name": "Free shipping"
+          }
+        }
+      },
+      {
+        "prize_id": "T4_POINTS_100",
+        "probability": 0.3,
+        "stock_total": 3000,
+        "reward": {
+          "type": "points",
+          "value": 100
+        },
+        "i18n": {
+          "ar": {
+            "name": "100 نقطة"
+          },
+          "en": {
+            "name": "100 points"
+          }
+        }
+      }
+    ],
+    "gameplay_rules": {},
+    "assumptions": [
+      {
+        "path": "tiers[*].probability",
+        "value": "0.01 / 0.05 / 0.15 / 0.3",
+        "reason": "需求没给概率：按“头奖稀有、低档常见”的递减梯度补全，整体中奖率 51%"
+      },
+      {
+        "path": "tiers[*].stock_total",
+        "value": "100 / 500 / 1500 / 3000",
+        "reason": "需求没给库存：按预估 10000 次参与 × 各档概率估算，库存与概率匹配"
+      },
+      {
+        "path": "tiers[*].reward.min_spend",
+        "value": "99 / 29 / — / —",
+        "reason": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）"
+      },
+      {
+        "path": "default_locale",
+        "value": "ar",
+        "reason": "需求要求 ar、en，未指定默认语言，按沙特阿拉伯站主语言补全"
+      },
+      {
+        "path": "time_window",
+        "value": "2026-11-20T00:00:00+03:00 ~ 2026-12-05T23:59:59+03:00（Asia/Riyadh）",
+        "reason": "复用时：时区按沙特阿拉伯站默认时区 Asia/Riyadh；日期与时刻沿用原活动的当地时间"
+      }
+    ],
+    "compliance": {
+      "show_probabilities": true,
+      "share_rewards": false
+    },
+    "meta": {
+      "event": "G01的中东转盘",
+      "event_en": "G01的中东转盘",
+      "style_hint": null,
+      "reused_from": "mena_yearend_wheel_2026"
+    },
+    "copy": {
+      "ar": {
+        "title": "دوّر الحظ على G01",
+        "subtitle": "عندك 3 محاولات خلال كامل الفعالية، وكل محاولة ممكن تقرّبك من مكافأة لطيفة.",
+        "cta": "لفّ الآن",
+        "rules": "لك 3 فرص طوال الفعالية، والحد الأقصى للفوز هو 1. احتمالات الفوز والكميات المتبقية ظاهرة بوضوح في صفحة القواعد.",
+        "how_to_use": "إذا ربحت قسيمة، ستظهر في حسابك > القسائم، وتُطبَّق عند الدفع مع الحد الأدنى للطلب المذكور. أما الشحن المجاني أو النقاط فستُضاف إلى حسابك تلقائيًا.",
+        "share_text": "لفّ الحظ معي في G01 — يمكن تطلع لك قسيمة أو شحن مجاني أو نقاط!"
+      },
+      "en": {
+        "title": "Spin for a little luck on G01",
+        "subtitle": "You’ve got 3 tries for the whole event, and each spin could land you a nice surprise.",
+        "cta": "Spin now",
+        "rules": "You get 3 chances across the full event, and the win cap is 1. The odds and remaining quantities are public on the rules page.",
+        "how_to_use": "If you win a coupon, it’ll show up in Account > Coupons and apply at checkout with the listed minimum spend. Free shipping and points are added to your account automatically.",
+        "share_text": "I’m spinning G01 — maybe I’ll land a coupon, free shipping, or points!"
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "ar": {
+          "text": "ما طلع لك شيء هذه المرة؟ احتفِظ ببطاقتك وجرّب لاحقًا إذا بقيت لك فرص."
+        },
+        "en": {
+          "text": "Nothing this spin? Keep your result card and try again later if you still have chances left."
+        }
+      }
+    },
+    "theme": {
+      "primary": "#C89B3C",
+      "secondary": "#7A3E2E",
+      "background": "#FFF6EA",
+      "text": "#2B1B14",
+      "style": "modern festive, airy and playful",
+      "motifs": [
+        "spin wheel",
+        "sparkles",
+        "coin glints",
+        "soft confetti"
+      ],
+      "font_hint": "clean rounded sans",
+      "rtl": true
+    },
+    "ai": {
+      "generated_by": "O4 one-sentence console",
+      "model": "gpt-5.4-mini",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "非中英文文案由 AI 生成，上线前建议请母语同事看一眼"
+    }
+  },
+  "changes": [
+    {
+      "path": "activity_id",
+      "before": "mena_yearend_wheel_2026",
+      "after": "sa_g01_wheel_2026"
+    },
+    {
+      "path": "source_prompt",
+      "before": "给中东与北非站做一个年末大促幸运转盘，四档奖品从高到低依次是：50 美元券、15 美元券、免邮、100 积分，每人整场 3 次机会，最多中 1 次，活动 11 月 20 日至 12 月 5 日，阿拉伯语和英语。",
+      "after": "把 G01 的中东转盘复制一份给沙特阿拉伯站，币种换成沙特里亚尔，时间和次数保持不变，阿拉伯语和英语。"
+    },
+    {
+      "path": "region",
+      "before": "MENA",
+      "after": "SA"
+    },
+    {
+      "path": "tiers[0].reward.currency",
+      "before": "USD",
+      "after": "SAR"
+    },
+    {
+      "path": "tiers[0].i18n.ar.name",
+      "before": "قسيمة 50 USD",
+      "after": "قسيمة 50 SAR"
+    },
+    {
+      "path": "tiers[0].i18n.en.name",
+      "before": "USD 50 coupon",
+      "after": "50 SAR coupon"
+    },
+    {
+      "path": "tiers[1].reward.currency",
+      "before": "USD",
+      "after": "SAR"
+    },
+    {
+      "path": "tiers[1].i18n.ar.name",
+      "before": "قسيمة 15 USD",
+      "after": "قسيمة 15 SAR"
+    },
+    {
+      "path": "tiers[1].i18n.en.name",
+      "before": "USD 15 coupon",
+      "after": "15 SAR coupon"
+    },
+    {
+      "path": "assumptions[0].path",
+      "before": "default_locale",
+      "after": "tiers[*].probability"
+    },
+    {
+      "path": "assumptions[0].value",
+      "before": "ar",
+      "after": "0.01 / 0.05 / 0.15 / 0.3"
+    },
+    {
+      "path": "assumptions[0].reason",
+      "before": "需求要求 ar、en 多语言，未指定默认语言，按站点主语言 ar 补全",
+      "after": "需求没给概率：按“头奖稀有、低档常见”的递减梯度补全，整体中奖率 51%"
+    },
+    {
+      "path": "assumptions[1].path",
+      "before": "time_window",
+      "after": "tiers[*].stock_total"
+    },
+    {
+      "path": "assumptions[1].value",
+      "before": "2026-11-20T00:00:00+03:00 ~ 2026-12-05T23:59:59+03:00（Asia/Riyadh）",
+      "after": "100 / 500 / 1500 / 3000"
+    },
+    {
+      "path": "assumptions[1].reason",
+      "before": "需求给了日期，但未说明：时区按中东与北非站默认时区 Asia/Riyadh（该站点横跨多个时区，以站点主时区为准）；开始时刻按当地 00:00:00；结束时刻按当地 23:59:59",
+      "after": "需求没给库存：按预估 10000 次参与 × 各档概率估算，库存与概率匹配"
+    },
+    {
+      "path": "assumptions[2].path",
+      "before": "tiers[*].probability",
+      "after": "tiers[*].reward.min_spend"
+    },
+    {
+      "path": "assumptions[2].value",
+      "before": "0.01 / 0.05 / 0.15 / 0.3",
+      "after": "99 / 29 / — / —"
+    },
+    {
+      "path": "assumptions[2].reason",
+      "before": "需求没给概率：按“头奖稀有、低档常见”的递减梯度补全，整体中奖率 51%",
+      "after": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）"
+    },
+    {
+      "path": "assumptions[3].path",
+      "before": "tiers[*].stock_total",
+      "after": "default_locale"
+    },
+    {
+      "path": "assumptions[3].value",
+      "before": "100 / 500 / 1500 / 3000",
+      "after": "ar"
+    },
+    {
+      "path": "assumptions[3].reason",
+      "before": "需求没给库存：按预估 10000 次参与 × 各档概率估算，库存与概率匹配",
+      "after": "需求要求 ar、en，未指定默认语言，按沙特阿拉伯站主语言补全"
+    },
+    {
+      "path": "assumptions[4].path",
+      "before": "tiers[*].reward.min_spend",
+      "after": "time_window"
+    },
+    {
+      "path": "assumptions[4].value",
+      "before": "99 / 29 / — / —",
+      "after": "2026-11-20T00:00:00+03:00 ~ 2026-12-05T23:59:59+03:00（Asia/Riyadh）"
+    },
+    {
+      "path": "assumptions[4].reason",
+      "before": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）",
+      "after": "复用时：时区按沙特阿拉伯站默认时区 Asia/Riyadh；日期与时刻沿用原活动的当地时间"
+    },
+    {
+      "path": "meta.event",
+      "before": "年末大促",
+      "after": "G01的中东转盘"
+    },
+    {
+      "path": "meta.event_en",
+      "before": "Year-End Sale",
+      "after": "G01的中东转盘"
+    },
+    {
+      "path": "meta.reused_from",
+      "before": null,
+      "after": "mena_yearend_wheel_2026"
+    },
+    {
+      "path": "copy.ar.title",
+      "before": "دوّر حظك في تخفيضات نهاية السنة",
+      "after": "دوّر الحظ على G01"
+    },
+    {
+      "path": "copy.ar.subtitle",
+      "before": "عندك 3 محاولات خلال 2026-11-20 إلى 2026-12-05، ويمكنك الفوز بحد أقصى مرة واحدة.",
+      "after": "عندك 3 محاولات خلال كامل الفعالية، وكل محاولة ممكن تقرّبك من مكافأة لطيفة."
+    },
+    {
+      "path": "copy.ar.cta",
+      "before": "لفّ العجلة",
+      "after": "لفّ الآن"
+    },
+    {
+      "path": "copy.ar.rules",
+      "before": "لك 3 فرص طوال الحدث، وتُعاد المحاولات مع بداية الحدث فقط. حدّ الفوز الأقصى هو 1، واحتمالات الفوز والكميات المتبقية ظاهرة للجميع في صفحة القواعد.",
+      "after": "لك 3 فرص طوال الفعالية، والحد الأقصى للفوز هو 1. احتمالات الفوز والكميات المتبقية ظاهرة بوضوح في صفحة القواعد."
+    },
+    {
+      "path": "copy.ar.how_to_use",
+      "before": "إذا ربحت قسيمة، ستظهر في الحساب > القسائم، وتُطبَّق عند الدفع على الطلبات المطابقة للحد الأدنى المذكور. أما النقاط فتُضاف إلى حسابك تلقائيًا، والشحن المجاني يُطبَّق على الطلب المؤهل عند الدفع.",
+      "after": "إذا ربحت قسيمة، ستظهر في حسابك > القسائم، وتُطبَّق عند الدفع مع الحد الأدنى للطلب المذكور. أما الشحن المجاني أو النقاط فستُضاف إلى حسابك تلقائيًا."
+    },
+    {
+      "path": "copy.ar.share_text",
+      "before": "جرّب حظك في عجلة تخفيضات نهاية السنة — يمكن تطلع لك قسيمة أو نقاط أو شحن مجاني!",
+      "after": "لفّ الحظ معي في G01 — يمكن تطلع لك قسيمة أو شحن مجاني أو نقاط!"
+    },
+    {
+      "path": "copy.en.title",
+      "before": "Spin your luck in the Year-End Sale",
+      "after": "Spin for a little luck on G01"
+    },
+    {
+      "path": "copy.en.subtitle",
+      "before": "You get 3 tries from 2026-11-20 to 2026-12-05, with up to 1 win total.",
+      "after": "You’ve got 3 tries for the whole event, and each spin could land you a nice surprise."
+    },
+    {
+      "path": "copy.en.rules",
+      "before": "You have 3 chances for the whole event, and they do not reset daily. Win cap is 1, and odds plus remaining quantities are public on the rules page.",
+      "after": "You get 3 chances across the full event, and the win cap is 1. The odds and remaining quantities are public on the rules page."
+    },
+    {
+      "path": "copy.en.how_to_use",
+      "before": "If you win a coupon, it appears in Account > Coupons and can be applied at checkout on eligible orders that meet the minimum spend. Points are added to your account automatically, and free shipping is applied at checkout on an eligible order.",
+      "after": "If you win a coupon, it’ll show up in Account > Coupons and apply at checkout with the listed minimum spend. Free shipping and points are added to your account automatically."
+    },
+    {
+      "path": "copy.en.share_text",
+      "before": "Try your luck in the Year-End Sale wheel — you might land a coupon, points, or free shipping!",
+      "after": "I’m spinning G01 — maybe I’ll land a coupon, free shipping, or points!"
+    },
+    {
+      "path": "no_prize.i18n.ar.text",
+      "before": "ما صار نصيب هذه المرة، لكن نتيجتك محفوظة — جرّب لاحقًا أو احتفظ بكرت النتيجة لفرصتك القادمة.",
+      "after": "ما طلع لك شيء هذه المرة؟ احتفِظ ببطاقتك وجرّب لاحقًا إذا بقيت لك فرص."
+    },
+    {
+      "path": "no_prize.i18n.en.text",
+      "before": "No luck this round, but your result card is saved — come back later and try again.",
+      "after": "Nothing this spin? Keep your result card and try again later if you still have chances left."
+    },
+    {
+      "path": "theme.primary",
+      "before": "#C65A1E",
+      "after": "#C89B3C"
+    },
+    {
+      "path": "theme.secondary",
+      "before": "#F2B134",
+      "after": "#7A3E2E"
+    },
+    {
+      "path": "theme.text",
+      "before": "#2B1E14",
+      "after": "#2B1B14"
+    },
+    {
+      "path": "theme.style",
+      "before": "warm festive retail",
+      "after": "modern festive, airy and playful"
+    },
+    {
+      "path": "theme.motifs",
+      "before": [
+        "lucky wheel",
+        "confetti",
+        "sparkles"
+      ],
+      "after": [
+        "spin wheel",
+        "sparkles",
+        "coin glints",
+        "soft confetti"
+      ]
+    },
+    {
+      "path": "theme.font_hint",
+      "before": "rounded modern sans",
+      "after": "clean rounded sans"
+    }
+  ],
+  "manual_edits": [],
+  "log_ref": "ai_log/M03.json"
+}

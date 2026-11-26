@@ -1,0 +1,132 @@
+{
+  "task_id": "G05",
+  "input_text": "澳大利亚站年中清仓做一个转盘活动，奖品分两档：10 澳元券 300 张、免邮 1500 张，每人整场 5 次机会，不限中奖次数，活动从 6 月 15 日到 6 月 21 日，悉尼时间，英语。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-team-1",
+    "activity_id": "au_midyear_wheel_2026",
+    "source_prompt": "澳大利亚站年中清仓做一个转盘活动，奖品分两档：10 澳元券 300 张、免邮 1500 张，每人整场 5 次机会，不限中奖次数，活动从 6 月 15 日到 6 月 21 日，悉尼时间，英语。",
+    "gameplay": "wheel",
+    "region": "AU",
+    "locales": [
+      "en"
+    ],
+    "default_locale": "en",
+    "time_window": {
+      "start": "2026-06-15T00:00:00+10:00",
+      "end": "2026-06-21T23:59:59+10:00",
+      "timezone": "Australia/Sydney"
+    },
+    "limits": {
+      "per_user_draws": 5,
+      "per_user_wins": null,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_10",
+        "probability": 0.05,
+        "stock_total": 300,
+        "reward": {
+          "type": "coupon",
+          "value": 10,
+          "currency": "AUD",
+          "min_spend": 19
+        },
+        "i18n": {
+          "en": {
+            "name": "A$10 off coupon"
+          }
+        }
+      },
+      {
+        "prize_id": "T2_FREESHIP",
+        "probability": 0.25,
+        "stock_total": 1500,
+        "reward": {
+          "type": "free_shipping",
+          "value": 1
+        },
+        "i18n": {
+          "en": {
+            "name": "Free shipping"
+          }
+        }
+      }
+    ],
+    "gameplay_rules": {},
+    "assumptions": [
+      {
+        "path": "time_window",
+        "value": "2026-06-15T00:00:00+10:00 ~ 2026-06-21T23:59:59+10:00（Australia/Sydney）",
+        "reason": "需求给了日期，但未说明：开始时刻按当地 00:00:00；结束时刻按当地 23:59:59"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.05 / 0.25",
+        "reason": "需求没给概率：总中奖率按 30% 设定，按各档库存占比分配，这样各档会在相近的时间发完、不会头奖先空"
+      },
+      {
+        "path": "tiers[*].reward.min_spend",
+        "value": "19 / —",
+        "reason": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）"
+      }
+    ],
+    "compliance": {
+      "show_probabilities": true,
+      "share_rewards": false
+    },
+    "meta": {
+      "event": "年中清仓",
+      "event_en": "Mid-Year Clearance",
+      "style_hint": null
+    },
+    "copy": {
+      "en": {
+        "title": "Mid-Year Clearance Lucky Wheel",
+        "subtitle": "Spin for a shot at a little extra on the way to checkout.",
+        "cta": "Spin now",
+        "rules": "You have 5 chances in total during this event, and they don’t reset each day. There’s no win cap, and the odds plus remaining quantities are shown on the rules page.",
+        "how_to_use": "If you land the A$10 off coupon, it’ll appear in Account > Coupons and can be used on orders of A$19 or more before it expires. If you land free shipping, it will be applied to your account and used at checkout when eligible.",
+        "share_text": "I just spun the Mid-Year Clearance wheel — your turn to see what lands!"
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "en": {
+          "text": "No win this round, but your result card is still yours to keep. You can try again with another chance later in the event."
+        }
+      }
+    },
+    "theme": {
+      "primary": "#FF7A45",
+      "secondary": "#FFD166",
+      "background": "#FFF7ED",
+      "text": "#2B2B2B",
+      "style": "bright, breezy, clearance-fun",
+      "motifs": [
+        "spinning wheel",
+        "confetti",
+        "discount tags",
+        "light sparkles"
+      ],
+      "font_hint": "rounded sans-serif",
+      "rtl": false
+    },
+    "ai": {
+      "generated_by": "O4 one-sentence console",
+      "model": "gpt-5.4-mini",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "非中英文文案由 AI 生成，上线前建议请母语同事看一眼"
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G05.json"
+}

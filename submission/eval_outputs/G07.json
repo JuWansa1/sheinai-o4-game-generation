@@ -1,0 +1,135 @@
+{
+  "task_id": "G07",
+  "input_text": "新加坡站会员日做一个导购测试，答完 5 道穿搭题后抽一次奖，分享结果额外再抽 1 次，奖品分两档从高到低：30 新加坡元券 200 张、免邮 1000 张，每人整场限 1 次基础参与机会，不限中奖次数，活动 12 月 8 日至 12 月 10 日，英语。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-team-1",
+    "activity_id": "sg_memberday_quiz_2026",
+    "source_prompt": "新加坡站会员日做一个导购测试，答完 5 道穿搭题后抽一次奖，分享结果额外再抽 1 次，奖品分两档从高到低：30 新加坡元券 200 张、免邮 1000 张，每人整场限 1 次基础参与机会，不限中奖次数，活动 12 月 8 日至 12 月 10 日，英语。",
+    "gameplay": "quiz",
+    "region": "SG",
+    "locales": [
+      "en"
+    ],
+    "default_locale": "en",
+    "time_window": {
+      "start": "2026-12-08T00:00:00+08:00",
+      "end": "2026-12-10T23:59:59+08:00",
+      "timezone": "Asia/Singapore"
+    },
+    "limits": {
+      "per_user_draws": 1,
+      "per_user_wins": null,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_30",
+        "probability": 0.05,
+        "stock_total": 200,
+        "reward": {
+          "type": "coupon",
+          "value": 30,
+          "currency": "SGD",
+          "min_spend": 59
+        },
+        "i18n": {
+          "en": {
+            "name": "S$30 coupon"
+          }
+        }
+      },
+      {
+        "prize_id": "T2_FREESHIP",
+        "probability": 0.25,
+        "stock_total": 1000,
+        "reward": {
+          "type": "free_shipping",
+          "value": 1
+        },
+        "i18n": {
+          "en": {
+            "name": "Free shipping x1"
+          }
+        }
+      }
+    ],
+    "gameplay_rules": {
+      "quiz_questions": 5,
+      "share_bonus_draws": 1,
+      "quiz_bank": "bf_persona_v1"
+    },
+    "assumptions": [
+      {
+        "path": "time_window",
+        "value": "2026-12-08T00:00:00+08:00 ~ 2026-12-10T23:59:59+08:00（Asia/Singapore）",
+        "reason": "需求给了日期，但未说明：时区按新加坡站默认时区 Asia/Singapore；开始时刻按当地 00:00:00；结束时刻按当地 23:59:59"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.05 / 0.25",
+        "reason": "需求没给概率：总中奖率按 30% 设定，按各档库存占比分配，这样各档会在相近的时间发完、不会头奖先空"
+      },
+      {
+        "path": "tiers[*].reward.min_spend",
+        "value": "59 / —",
+        "reason": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）"
+      }
+    ],
+    "compliance": {
+      "show_probabilities": true,
+      "share_rewards": true
+    },
+    "meta": {
+      "event": "会员日",
+      "event_en": "Member Day",
+      "style_hint": null
+    },
+    "copy": {
+      "en": {
+        "title": "Member Day Style Quiz",
+        "subtitle": "Answer 5 quick style questions and see what lands in your card.",
+        "cta": "Start the quiz",
+        "rules": "You get 1 chance for the whole event, and shares can unlock 1 extra draw. This event has an unlimited win cap, and the odds plus remaining quantities are shown on the rules page.",
+        "how_to_use": "If you win a coupon, it’ll appear in Account > Coupons and can be used at checkout on orders of S$59+ before it expires. Free shipping is applied to your account and shows up automatically on eligible checkout orders.",
+        "share_text": "I’m taking the Member Day style quiz—come try your luck too!"
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "en": {
+          "text": "No win this round, but your result card is saved—come back during Member Day and give it another try."
+        }
+      }
+    },
+    "theme": {
+      "primary": "#FF6B8B",
+      "secondary": "#7C5CFF",
+      "background": "#FFF7FB",
+      "text": "#1F1F2B",
+      "style": "fresh fashion quiz",
+      "motifs": [
+        "sparkles",
+        "quiz cards",
+        "soft confetti"
+      ],
+      "font_hint": "clean rounded sans",
+      "rtl": false
+    },
+    "ai": {
+      "generated_by": "O4 one-sentence console",
+      "model": "gpt-5.4-mini",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "非中英文文案由 AI 生成，上线前建议请母语同事看一眼"
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G07.json"
+}

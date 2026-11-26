@@ -1,0 +1,148 @@
+{
+  "task_id": "G08",
+  "input_text": "墨西哥站返校季做一个惊喜盲盒，每人每天可以开 1 个，整场最多中 1 次，奖品分三档从高到低：100 墨西哥比索券 150 张、30 比索券 600 张、积分 200 点共 3000 份，活动从 8 月 10 日到 8 月 20 日，西班牙语。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-team-1",
+    "activity_id": "mx_backtoschool_mystery_box_2026",
+    "source_prompt": "墨西哥站返校季做一个惊喜盲盒，每人每天可以开 1 个，整场最多中 1 次，奖品分三档从高到低：100 墨西哥比索券 150 张、30 比索券 600 张、积分 200 点共 3000 份，活动从 8 月 10 日到 8 月 20 日，西班牙语。",
+    "gameplay": "mystery_box",
+    "region": "MX",
+    "locales": [
+      "es"
+    ],
+    "default_locale": "es",
+    "time_window": {
+      "start": "2026-08-10T00:00:00-06:00",
+      "end": "2026-08-20T23:59:59-06:00",
+      "timezone": "America/Mexico_City"
+    },
+    "limits": {
+      "per_user_draws": 1,
+      "per_user_wins": 1,
+      "reset_period": "daily"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_100",
+        "probability": 0.012,
+        "stock_total": 150,
+        "reward": {
+          "type": "coupon",
+          "value": 100,
+          "currency": "MXN",
+          "min_spend": 199
+        },
+        "i18n": {
+          "es": {
+            "name": "Cupón de MX$100"
+          }
+        }
+      },
+      {
+        "prize_id": "T2_COUPON_30",
+        "probability": 0.048,
+        "stock_total": 600,
+        "reward": {
+          "type": "coupon",
+          "value": 30,
+          "currency": "MXN",
+          "min_spend": 59
+        },
+        "i18n": {
+          "es": {
+            "name": "Cupón de MX$30"
+          }
+        }
+      },
+      {
+        "prize_id": "T3_POINTS_200",
+        "probability": 0.24,
+        "stock_total": 3000,
+        "reward": {
+          "type": "points",
+          "value": 200
+        },
+        "i18n": {
+          "es": {
+            "name": "200 puntos"
+          }
+        }
+      }
+    ],
+    "gameplay_rules": {},
+    "assumptions": [
+      {
+        "path": "time_window",
+        "value": "2026-08-10T00:00:00-06:00 ~ 2026-08-20T23:59:59-06:00（America/Mexico_City）",
+        "reason": "需求给了日期，但未说明：时区按墨西哥站默认时区 America/Mexico_City（该站点横跨多个时区，以站点主时区为准）；开始时刻按当地 00:00:00；结束时刻按当地 23:59:59"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.012 / 0.048 / 0.24",
+        "reason": "需求没给概率：总中奖率按 30% 设定，按各档库存占比分配，这样各档会在相近的时间发完、不会头奖先空"
+      },
+      {
+        "path": "tiers[*].reward.min_spend",
+        "value": "199 / 59 / —",
+        "reason": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）"
+      }
+    ],
+    "compliance": {
+      "show_probabilities": true,
+      "share_rewards": false
+    },
+    "meta": {
+      "event": "返校季",
+      "event_en": "Back to School",
+      "style_hint": null
+    },
+    "copy": {
+      "es": {
+        "title": "Abre tu caja sorpresa de Back to School",
+        "subtitle": "Tienes 1 intento al día del 2026-08-10 al 2026-08-20. A ver qué cae hoy.",
+        "cta": "Abrir caja",
+        "rules": "Cada usuario tiene 1 oportunidad al día, y se renueva diariamente. El límite de premio por usuario es 1; las probabilidades y las cantidades restantes están publicadas en la página de reglas.",
+        "how_to_use": "Si ganas un cupón, se guarda en tu cuenta y se aplica al pagar en compras que cumplan el mínimo de gasto. Si te tocan puntos, se acreditan en tu saldo de la cuenta.",
+        "share_text": "Yo ya abrí mi caja sorpresa de Back to School. ¿Te animas a probar la tuya?"
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "es": {
+          "text": "Esta vez no salió premio, pero tu resultado sigue ahí. Puedes volver a intentarlo cuando se renueve tu oportunidad diaria."
+        }
+      }
+    },
+    "theme": {
+      "primary": "#FF6B4A",
+      "secondary": "#FFD166",
+      "background": "#FFF8F0",
+      "text": "#2D2A32",
+      "style": "Back to School divertido, fresco y ligeramente juguetón",
+      "motifs": [
+        "cuaderno",
+        "estrellitas",
+        "stickers",
+        "lápiz"
+      ],
+      "font_hint": "Redondeada, legible y amigable",
+      "rtl": false
+    },
+    "ai": {
+      "generated_by": "O4 one-sentence console",
+      "model": "gpt-5.4-mini",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "非中英文文案由 AI 生成，上线前建议请母语同事看一眼"
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G08.json"
+}

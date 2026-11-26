@@ -1,0 +1,28 @@
+{
+  "task_id": "G08",
+  "input_text": "墨西哥站返校季做一个惊喜盲盒，每人每天可以开 1 个，整场最多中 1 次，奖品分三档从高到低：100 墨西哥比索券 150 张、30 比索券 600 张、积分 200 点共 3000 份，活动从 8 月 10 日到 8 月 20 日，西班牙语。",
+  "calls": [
+    {
+      "called_at": "2026-11-26T01:28:26-08:00",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "extract_slots",
+      "raw_output": "{\n  \"sites\": [\n    {\n      \"region\": \"MX\",\n      \"said\": \"墨西哥站\"\n    }\n  ],\n  \"gameplay\": \"mystery_box\",\n  \"event\": \"返校季\",\n  \"locales\": [\n    \"es\"\n  ],\n  \"default_locale\": \"es\",\n  \"timezone\": null,\n  \"start\": {\n    \"date\": \"2026-08-10\",\n    \"time\": null\n  },\n  \"end\": {\n    \"date\": \"2026-08-20\",\n    \"time\": null\n  },\n  \"per_user_draws\": 1,\n  \"draws_scope\": \"daily\",\n  \"per_user_wins\": 1,\n  \"wins_unlimited\": false,\n  \"tier_count\": 3,\n  \"tier_order\": \"explicit\",\n  \"tiers\": [\n    {\n      \"label\": \"100 墨西哥比索券\",\n      \"reward_type\": \"coupon\",\n      \"value\": 100,\n      \"currency\": \"MXN\",\n      \"min_spend\": null,\n      \"stock_total\": 150,\n      \"probability\": null\n    },\n    {\n      \"label\": \"30 比索券\",\n      \"reward_type\": \"coupon\",\n      \"value\": 30,\n      \"currency\": \"MXN\",\n      \"min_spend\": null,\n      \"stock_total\": 600,\n      \"probability\": null\n    },\n    {\n      \"label\": \"积分 200 点\",\n      \"reward_type\": \"points\",\n      \"value\": 200,\n      \"currency\": null,\n      \"min_spend\": null,\n      \"stock_total\": 3000,\n      \"probability\": null\n    }\n  ],\n  \"gameplay_rules\": {},\n  \"style\": null,\n  \"budget\": null\n}"
+    },
+    {
+      "called_at": "2026-11-26T01:28:29-08:00",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "write_copy",
+      "raw_output": "{\n  \"copy\": {\n    \"es\": {\n      \"title\": \"Abre tu caja sorpresa de Back to School\",\n      \"subtitle\": \"Tienes 1 intento al día del 2026-08-10 al 2026-08-20. A ver qué cae hoy.\",\n      \"cta\": \"Abrir caja\",\n      \"rules\": \"Cada usuario tiene 1 oportunidad al día, y se renueva diariamente. El límite de premio por usuario es 1; las probabilidades y las cantidades restantes están publicadas en la página de reglas.\",\n      \"how_to_use\": \"Si ganas un cupón, se guarda en tu cuenta y se aplica al pagar en compras que cumplan el mínimo de gasto. Si te tocan puntos, se acreditan en tu saldo de la cuenta.\",\n      \"share_text\": \"Yo ya abrí mi caja sorpresa de Back to School. ¿Te animas a probar la tuya?\"\n    }\n  },\n  \"no_prize\": {\n    \"es\": \"Esta vez no salió premio, pero tu resultado sigue ahí. Puedes volver a intentarlo cuando se renueve tu oportunidad diaria.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_100\": {\n      \"es\": \"Cupón de MX$100\"\n    },\n    \"T2_COUPON_30\": {\n      \"es\": \"Cupón de MX$30\"\n    },\n    \"T3_POINTS_200\": {\n      \"es\": \"200 puntos\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"Back to School divertido, fresco y ligeramente juguetón\",\n    \"primary\": \"#FF6B4A\",\n    \"secondary\": \"#FFD166\",\n    \"background\": \"#FFF8F0\",\n    \"text\": \"#2D2A32\",\n    \"motifs\": [\n      \"cuaderno\",\n      \"estrellitas\",\n      \"stickers\",\n      \"lápiz\",\n      \"caja sorpresa\"\n    ],\n    \"font_hint\": \"Redondeada, legible y amigable\"\n  }\n}"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [
+      "活动时间（2026-08-10 至 2026-08-20）已经过去；如果指的是明年，请改成 2027 年"
+    ]
+  },
+  "notes": [],
+  "output_file": "eval_outputs/G08.json",
+  "output_sha256": "dfcacfec65fc018e51660b978bed852fc919db0a1087f3891f1ff4cbd12c9dc3"
+}

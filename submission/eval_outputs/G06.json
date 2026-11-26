@@ -1,0 +1,124 @@
+{
+  "task_id": "G06",
+  "input_text": "英国站新年倒计时做一个好友助力活动，邀请满 3 个好友助力才能抽一次奖，奖品是 20 英镑券共 400 张，每人整场 1 次机会，活动从 12 月 26 日到 12 月 31 日，英语。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-team-1",
+    "activity_id": "gb_newyear_assist_2026",
+    "source_prompt": "英国站新年倒计时做一个好友助力活动，邀请满 3 个好友助力才能抽一次奖，奖品是 20 英镑券共 400 张，每人整场 1 次机会，活动从 12 月 26 日到 12 月 31 日，英语。",
+    "gameplay": "assist",
+    "region": "GB",
+    "locales": [
+      "en"
+    ],
+    "default_locale": "en",
+    "time_window": {
+      "start": "2026-12-26T00:00:00+00:00",
+      "end": "2026-12-31T23:59:59+00:00",
+      "timezone": "Europe/London"
+    },
+    "limits": {
+      "per_user_draws": 1,
+      "per_user_wins": 1,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_20",
+        "probability": 0.3,
+        "stock_total": 400,
+        "reward": {
+          "type": "coupon",
+          "value": 20,
+          "currency": "GBP",
+          "min_spend": 39
+        },
+        "i18n": {
+          "en": {
+            "name": "£20 off orders £39+"
+          }
+        }
+      }
+    ],
+    "gameplay_rules": {
+      "invite_required": 3
+    },
+    "assumptions": [
+      {
+        "path": "time_window",
+        "value": "2026-12-26T00:00:00+00:00 ~ 2026-12-31T23:59:59+00:00（Europe/London）",
+        "reason": "需求给了日期，但未说明：时区按英国站默认时区 Europe/London；开始时刻按当地 00:00:00；结束时刻按当地 23:59:59"
+      },
+      {
+        "path": "limits.per_user_wins",
+        "value": "1",
+        "reason": "需求没说中奖上限；为控制成本、让更多人中奖，每人整场最多中 1 次"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.3",
+        "reason": "需求没给概率：总中奖率按 30% 设定，按各档库存占比分配，这样各档会在相近的时间发完、不会头奖先空"
+      },
+      {
+        "path": "tiers[*].reward.min_spend",
+        "value": "39",
+        "reason": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）"
+      }
+    ],
+    "compliance": {
+      "show_probabilities": true,
+      "share_rewards": false
+    },
+    "meta": {
+      "event": "新年倒计时",
+      "event_en": "New Year Countdown",
+      "style_hint": null
+    },
+    "copy": {
+      "en": {
+        "title": "New Year Countdown",
+        "subtitle": "Bring 3 friends in for a friend boost and see what you unlock.",
+        "cta": "Play now",
+        "rules": "You get 1 chance for the whole event, and the win cap is 1 prize per user. Odds and remaining quantities are public on the rules page.",
+        "how_to_use": "If you win, your £20 off order £39+ coupon lands in Account > Coupons. Add items worth £39 or more, then apply it at checkout before you pay.",
+        "share_text": "Got a friend boost going for the New Year Countdown — want to help out?"
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "en": {
+          "text": "No win this time — keep your result card handy and try again later."
+        }
+      }
+    },
+    "theme": {
+      "primary": "#1D4ED8",
+      "secondary": "#F59E0B",
+      "background": "#F8FAFC",
+      "text": "#0F172A",
+      "style": "festive winter countdown",
+      "motifs": [
+        "snowflake sparkles",
+        "countdown timer",
+        "gift card"
+      ],
+      "font_hint": "clean rounded sans",
+      "rtl": false
+    },
+    "ai": {
+      "generated_by": "O4 one-sentence console",
+      "model": "gpt-5.4-mini",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "非中英文文案由 AI 生成，上线前建议请母语同事看一眼"
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G06.json"
+}

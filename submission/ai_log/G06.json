@@ -1,0 +1,26 @@
+{
+  "task_id": "G06",
+  "input_text": "英国站新年倒计时做一个好友助力活动，邀请满 3 个好友助力才能抽一次奖，奖品是 20 英镑券共 400 张，每人整场 1 次机会，活动从 12 月 26 日到 12 月 31 日，英语。",
+  "calls": [
+    {
+      "called_at": "2026-11-26T01:28:13-08:00",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "extract_slots",
+      "raw_output": "{\n  \"sites\": [\n    {\n      \"region\": \"GB\",\n      \"said\": \"英国站\"\n    }\n  ],\n  \"gameplay\": \"assist\",\n  \"event\": \"新年倒计时\",\n  \"locales\": [\n    \"en\"\n  ],\n  \"default_locale\": \"en\",\n  \"timezone\": null,\n  \"start\": {\n    \"date\": \"2026-12-26\",\n    \"time\": null\n  },\n  \"end\": {\n    \"date\": \"2026-12-31\",\n    \"time\": null\n  },\n  \"per_user_draws\": 1,\n  \"draws_scope\": \"whole\",\n  \"per_user_wins\": null,\n  \"wins_unlimited\": false,\n  \"tier_count\": null,\n  \"tier_order\": \"unspecified\",\n  \"tiers\": [\n    {\n      \"label\": \"20 英镑券\",\n      \"reward_type\": \"coupon\",\n      \"value\": 20,\n      \"currency\": \"GBP\",\n      \"min_spend\": null,\n      \"stock_total\": 400,\n      \"probability\": null\n    }\n  ],\n  \"gameplay_rules\": {\n    \"invite_required\": 3\n  },\n  \"style\": null,\n  \"budget\": null\n}"
+    },
+    {
+      "called_at": "2026-11-26T01:28:15-08:00",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "write_copy",
+      "raw_output": "{\n  \"copy\": {\n    \"en\": {\n      \"title\": \"New Year Countdown\",\n      \"subtitle\": \"Bring 3 friends in for a friend boost and see what you unlock.\",\n      \"cta\": \"Play now\",\n      \"rules\": \"You get 1 chance for the whole event, and the win cap is 1 prize per user. Odds and remaining quantities are public on the rules page.\",\n      \"how_to_use\": \"If you win, your £20 off order £39+ coupon lands in Account > Coupons. Add items worth £39 or more, then apply it at checkout before you pay.\",\n      \"share_text\": \"Got a friend boost going for the New Year Countdown — want to help out?\"\n    }\n  },\n  \"no_prize\": {\n    \"en\": \"No win this time — keep your result card handy and try again later.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_20\": {\n      \"en\": \"£20 off orders £39+\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"festive winter countdown\",\n    \"primary\": \"#1D4ED8\",\n    \"secondary\": \"#F59E0B\",\n    \"background\": \"#F8FAFC\",\n    \"text\": \"#0F172A\",\n    \"motifs\": [\"snowflake sparkles\", \"countdown timer\", \"gift card\"],\n    \"font_hint\": \"clean rounded sans\"\n  }\n}"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": []
+  },
+  "notes": [],
+  "output_file": "eval_outputs/G06.json",
+  "output_sha256": "a40ff0973d04eda51b3448c912af65bdf4246495a925ea637bf7ab0fe7ec742b"
+}

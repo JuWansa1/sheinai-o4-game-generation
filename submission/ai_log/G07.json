@@ -1,0 +1,28 @@
+{
+  "task_id": "G07",
+  "input_text": "新加坡站会员日做一个导购测试，答完 5 道穿搭题后抽一次奖，分享结果额外再抽 1 次，奖品分两档从高到低：30 新加坡元券 200 张、免邮 1000 张，每人整场限 1 次基础参与机会，不限中奖次数，活动 12 月 8 日至 12 月 10 日，英语。",
+  "calls": [
+    {
+      "called_at": "2026-11-26T01:28:20-08:00",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "extract_slots",
+      "raw_output": "{\n  \"sites\": [\n    {\n      \"region\": \"SG\",\n      \"said\": \"新加坡站\"\n    }\n  ],\n  \"gameplay\": \"quiz\",\n  \"event\": \"会员日\",\n  \"locales\": [\n    \"en\"\n  ],\n  \"default_locale\": \"en\",\n  \"timezone\": null,\n  \"start\": {\n    \"date\": \"2026-12-08\",\n    \"time\": null\n  },\n  \"end\": {\n    \"date\": \"2026-12-10\",\n    \"time\": null\n  },\n  \"per_user_draws\": 1,\n  \"draws_scope\": \"whole\",\n  \"per_user_wins\": null,\n  \"wins_unlimited\": true,\n  \"tier_count\": 2,\n  \"tier_order\": \"explicit\",\n  \"tiers\": [\n    {\n      \"label\": \"30 新加坡元券\",\n      \"reward_type\": \"coupon\",\n      \"value\": 30,\n      \"currency\": \"SGD\",\n      \"min_spend\": null,\n      \"stock_total\": 200,\n      \"probability\": null\n    },\n    {\n      \"label\": \"免邮\",\n      \"reward_type\": \"free_shipping\",\n      \"value\": 1,\n      \"currency\": null,\n      \"min_spend\": null,\n      \"stock_total\": 1000,\n      \"probability\": null\n    }\n  ],\n  \"gameplay_rules\": {\n    \"quiz_questions\": 5,\n    \"share_bonus_draws\": 1\n  },\n  \"style\": null,\n  \"budget\": null\n}"
+    },
+    {
+      "called_at": "2026-11-26T01:28:22-08:00",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "write_copy",
+      "raw_output": "{\"copy\":{\"en\":{\"title\":\"Member Day Style Quiz\",\"subtitle\":\"Answer 5 quick style questions and see what lands in your card.\",\"cta\":\"Start the quiz\",\"rules\":\"You get 1 chance for the whole event, and shares can unlock 1 extra draw. This event has an unlimited win cap, and the odds plus remaining quantities are shown on the rules page.\",\"how_to_use\":\"If you win a coupon, it’ll appear in Account > Coupons and can be used at checkout on orders of S$59+ before it expires. Free shipping is applied to your account and shows up automatically on eligible checkout orders.\",\"share_text\":\"I’m taking the Member Day style quiz—come try your luck too!\"}},\"no_prize\":{\"en\":\"No win this round, but your result card is saved—come back during Member Day and give it another try.\"},\"tier_names\":{\"T1_COUPON_30\":{\"en\":\"S$30 coupon\"},\"T2_FREESHIP\":{\"en\":\"Free shipping x1\"}},\"theme\":{\"style\":\"fresh fashion quiz\",\"primary\":\"#FF6B8B\",\"secondary\":\"#7C5CFF\",\"background\":\"#FFF7FB\",\"text\":\"#1F1F2B\",\"motifs\":[\"sparkles\",\"quiz cards\",\"soft confetti\"],\"font_hint\":\"clean rounded sans\"}}"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [
+      "分享后奖励抽奖次数，可能被平台视为诱导分享；建议只把分享做成可选，并在规则页说明"
+    ]
+  },
+  "notes": [],
+  "output_file": "eval_outputs/G07.json",
+  "output_sha256": "20721d28bde8201e6e4c0fcd0b676964f4af9591920b8bccb601f8434b2d8e58"
+}

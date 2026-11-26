@@ -1,0 +1,24 @@
+{
+  "task_id": "X01",
+  "input_text": "德国站双 12 做转盘，头奖中奖率 60%、二等奖 30%、三等奖 20%，每人 3 次机会，活动 12 月 10 日到 12 月 12 日。",
+  "status": "blocked",
+  "config": null,
+  "issues": [
+    {
+      "path": "tiers[*].probability",
+      "type": "invalid",
+      "message": "各档中奖概率合计 110%（头奖 60% + 二等奖 30% + 三等奖 20%），超过 100%，配置无法成立"
+    },
+    {
+      "path": "tiers[*].reward",
+      "type": "ambiguous",
+      "message": "需求没有说明各档奖品是什么"
+    }
+  ],
+  "questions": [
+    "各档中奖概率合计不能超过 100%。请重新给出头奖、二等奖、三等奖的概率（例如 1% / 5% / 20%，其余为未中奖）。",
+    "各档奖品分别是什么（券面值、免邮或积分）？各准备多少份？"
+  ],
+  "manual_edits": [],
+  "log_ref": "ai_log/X01.json"
+}
