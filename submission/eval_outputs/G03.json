@@ -35,7 +35,7 @@
         },
         "i18n": {
           "en": {
-            "name": "$50 off orders $99+"
+            "name": "USD 50 coupon"
           }
         }
       },
@@ -51,7 +51,7 @@
         },
         "i18n": {
           "en": {
-            "name": "$10 off orders $19+"
+            "name": "USD 10 coupon"
           }
         }
       },
@@ -110,33 +110,32 @@
     "copy": {
       "en": {
         "title": "Black Friday Scratch Card",
-        "subtitle": "Scratch to see what you unlock from Nov 27–30.",
+        "subtitle": "Scratch for a shot at a Black Friday surprise, Nov 27–30.",
         "cta": "Scratch now",
-        "rules": "You get 2 chances per user each day, and wins are capped at 1 per user. Odds and remaining quantities are public on the rules page.",
-        "how_to_use": "If you win a coupon, it will appear in your account and can be applied at checkout on eligible orders that meet the minimum spend. Free shipping is applied to your order automatically when available.",
-        "share_text": "I just scratched my Black Friday card — give it a try and see what shows up."
+        "rules": "You get 2 chances per day, and chances reset daily. You can win up to 1 prize total; odds and remaining quantities are posted on the rules page.",
+        "how_to_use": "If you win a coupon, it will show in Account > Coupons and can be used at checkout on eligible orders that meet the minimum spend. Free shipping is applied to eligible checkout orders automatically from your account perks.",
+        "share_text": "I just scratched my Black Friday card—your turn ✨"
       }
     },
     "no_prize": {
       "i18n": {
         "en": {
-          "text": "No prize this time — keep your result card and try again later."
+          "text": "No win this time—keep your result card handy and try again later for another scratch."
         }
       }
     },
     "theme": {
-      "primary": "#FF4D2E",
-      "secondary": "#111111",
-      "background": "#FFF4E8",
+      "primary": "#111111",
+      "secondary": "#FF8A00",
+      "background": "#F5F1EA",
       "text": "#1A1A1A",
-      "style": "bold, festive, high-energy retail promo",
+      "style": "dark festive retail",
       "motifs": [
-        "scratch-card sheen",
-        "confetti",
-        "sale tag",
-        "spark lines"
+        "scratch-card shimmer",
+        "gift box spark",
+        "sale-tag confetti"
       ],
-      "font_hint": "clean sans-serif, slightly condensed for punch",
+      "font_hint": "clean sans-serif",
       "rtl": false
     },
     "ai": {

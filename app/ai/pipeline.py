@@ -99,8 +99,10 @@ REUSE_SYSTEM = """你是活动配置系统的“复用参数抽取器”。运�
 {"target_sites": [{"region": "站点代码", "said": "原文"}], "currency": "ISO 4217 或 null", "locales": ["语言代码"] 或 null,
  "timezone": "IANA 时区名 或 null", "start": {"date": "YYYY-MM-DD", "time": null} 或 null, "end": {"date": "YYYY-MM-DD", "time": null} 或 null,
  "event": "新的活动节点原文 或 null", "keep_time": true/false/null, "keep_limits": true/false/null, "other_changes_zh": "需求里提到的其他改动，没有写 null"}
+ 
 站点代码：""" + SITE_LIST + """。语言：阿拉伯语 ar，英语 en，法语 fr，西班牙语 es，葡萄牙语 pt。没写年份按 2026 年。
-时区只有写明城市或时区才填（都柏林时间 Europe/Dublin 等）。“时间保持不变”→ keep_time true；“次数保持不变 / 其余配置不变”→ keep_limits true。"""
+时区只有写明城市或时区才填（都柏林时间 Europe/Dublin 等）。“时间保持不变”→ keep_time true；“次数保持不变 / 其余配置不变”→ keep_limits true。
+event 只填需求里明确提出的新活动节点（节日或大促名，如 黑五、双12、年末大促、情人节）。用来指代被复制的原活动的说法（活动编号、“XX 站的转盘”、“这个活动”、“上次那个”等）不是节点；需求没提新节点时 event 填 null，系统会沿用原活动的节点。"""
 
 EVENTS = {
     "黑五": ("blackfriday", "Black Friday", "11-27", "11-30"), "黑色星期五": ("blackfriday", "Black Friday", "11-27", "11-30"),
@@ -132,6 +134,17 @@ def _event(slots_event):
             return {"name": k, "slug": v[0], "en": v[1], "start": v[2], "end": v[3]}
     return {"name": key, "slug": re.sub(r"[^a-z0-9]+", "", key.lower()) or "promo", "en": key, "start": None, "end": None}
 
+def _reuse_event(value):
+    _REF_RE = re.compile(r"[A-Za-z]+\d+|这个|这场|那个|那场|上次|之前|原活动|该活动|的|"
+                     r"转盘|刮刮|签到|拼团|测试|盲盒|日历|助力|wheel|scratch|quiz|box", re.I)
+    _EVENT_TAIL_RE = re.compile(r"(节|日|季|促|庆|周|购|清仓|倒计时|sale|day|week|festival|season)$", re.I)
+    ev = _event(value)
+    if not ev or ev["name"] in EVENTS:
+        return ev
+    name = ev["name"]
+    if _REF_RE.search(name) or not _EVENT_TAIL_RE.search(name):
+        return None
+    return ev
 
 def _fmt_num(v):
     if isinstance(v, float) and v.is_integer():
@@ -650,8 +663,9 @@ class Pipeline(object):
 
     def reuse(self, base, text):
         calls = []
-        out = self._try(lambda: self.llm.json_call(REUSE_SYSTEM, "原活动：%s（站点 %s，%s，%s ~ %s，时区 %s，语言 %s）\n\n复用需求：%s" % (
-            base.get("activity_id"), base.get("region"), base.get("gameplay"), base["time_window"]["start"],
+        out = self._try(lambda: self.llm.json_call(REUSE_SYSTEM, "原活动：%s（活动节点 %s，站点 %s，%s，%s ~ %s，时区 %s，语言 %s）\n\n复用需求：%s" % (
+            base.get("activity_id"), (base.get("meta") or {}).get("event") or "未知",
+            base.get("region"), base.get("gameplay"), base["time_window"]["start"],
             base["time_window"]["end"], base["time_window"]["timezone"], ",".join(base.get("locales") or []), text),
             "reuse_params", calls), lambda: offline.reuse_params(base, text))
         regions = [norm_region((x or {}).get("region")) for x in out.get("target_sites") or []]
@@ -711,7 +725,7 @@ class Pipeline(object):
         new["time_window"] = {"start": local_iso(sd, stime, tz), "end": local_iso(ed, etime, tz), "timezone": tz}
         if not tz_given or not (st.get("time") and en.get("time")):
             A.append({"path": "time_window", "value": "", "reason": "复用时：" + "；".join(filled)})
-        ev = _event(out.get("event")) if out.get("event") else None
+        ev = _reuse_event(out.get("event"))
         meta = new.setdefault("meta", {})
         if ev:
             meta["event"], meta["event_en"] = ev["name"], ev["en"]

@@ -49,7 +49,7 @@
         },
         "i18n": {
           "en": {
-            "name": "Free shipping x1"
+            "name": "Free shipping"
           }
         }
       }
@@ -87,33 +87,34 @@
     },
     "copy": {
       "en": {
-        "title": "Member Day Style Quiz",
-        "subtitle": "Answer 5 quick style questions and see what lands in your card.",
-        "cta": "Start the quiz",
-        "rules": "You get 1 chance for the whole event, and shares can unlock 1 extra draw. This event has an unlimited win cap, and the odds plus remaining quantities are shown on the rules page.",
-        "how_to_use": "If you win a coupon, it’ll appear in Account > Coupons and can be used at checkout on orders of S$59+ before it expires. Free shipping is applied to your account and shows up automatically on eligible checkout orders.",
-        "share_text": "I’m taking the Member Day style quiz—come try your luck too!"
+        "title": "Member Day style quiz",
+        "subtitle": "Answer 5 quick style questions and see what you get.",
+        "cta": "Start quiz",
+        "rules": "You have 1 chance during the event, and it resets only for the whole event. You can get 1 extra draw by sharing, the win cap is unlimited, and the odds plus remaining quantities are public on the rules page.",
+        "how_to_use": "If you win the S$30 coupon, you’ll find it in your account rewards and can use it at checkout on orders of S$59 or more. Free shipping is applied from your rewards when you check out an eligible order.",
+        "share_text": "I just took the Member Day style quiz—want to try your look?"
       }
     },
     "no_prize": {
       "i18n": {
         "en": {
-          "text": "No win this round, but your result card is saved—come back during Member Day and give it another try."
+          "text": "No match this time — keep your result card and try again later. Your next style vibe might land next round."
         }
       }
     },
     "theme": {
-      "primary": "#FF6B8B",
+      "primary": "#FF6B8A",
       "secondary": "#7C5CFF",
       "background": "#FFF7FB",
-      "text": "#1F1F2B",
-      "style": "fresh fashion quiz",
+      "text": "#2B2240",
+      "style": "fresh, playful fashion",
       "motifs": [
         "sparkles",
-        "quiz cards",
-        "soft confetti"
+        "outfit cards",
+        "soft confetti",
+        "question bubbles"
       ],
-      "font_hint": "clean rounded sans",
+      "font_hint": "rounded sans-serif",
       "rtl": false
     },
     "ai": {

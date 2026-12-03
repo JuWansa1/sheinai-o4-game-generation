@@ -3,30 +3,32 @@
   "input_text": "把 G05 的澳大利亚转盘复制一份给爱尔兰站用于年末大促，币种换成欧元，时间从 12 月 1 日到 12 月 7 日，都柏林时间，其余配置不变。",
   "calls": [
     {
-      "called_at": "2026-11-26T01:28:46-08:00",
+      "called_at": "2026-12-03T04:16:58-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "route_intent",
       "raw_output": "{\"kind\":\"reuse\"}"
     },
     {
-      "called_at": "2026-11-26T01:28:47-08:00",
+      "called_at": "2026-12-03T04:16:59-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "reuse_params",
-      "raw_output": "{\n  \"target_sites\": [\n    {\n      \"region\": \"IE\",\n      \"said\": \"爱尔兰站\"\n    }\n  ],\n  \"currency\": \"EUR\",\n  \"locales\": [\n    \"en\"\n  ],\n  \"timezone\": \"Europe/Dublin\",\n  \"start\": {\n    \"date\": \"2026-12-01\",\n    \"time\": null\n  },\n  \"end\": {\n    \"date\": \"2026-12-07\",\n    \"time\": null\n  },\n  \"event\": \"年末大促\",\n  \"keep_time\": null,\n  \"keep_limits\": true,\n  \"other_changes_zh\": \"币种换成欧元；其余配置不变\"\n}"
+      "raw_output": "{\n  \"target_sites\": [\n    {\n      \"region\": \"IE\",\n      \"said\": \"爱尔兰站\"\n    }\n  ],\n  \"currency\": \"EUR\",\n  \"locales\": [\n    \"en\"\n  ],\n  \"timezone\": \"Europe/Dublin\",\n  \"start\": {\n    \"date\": \"2026-12-01\",\n    \"time\": null\n  },\n  \"end\": {\n    \"date\": \"2026-12-07\",\n    \"time\": null\n  },\n  \"event\": \"年末大促\",\n  \"keep_time\": false,\n  \"keep_limits\": true,\n  \"other_changes_zh\": null\n}"
     },
     {
-      "called_at": "2026-11-26T01:28:50-08:00",
+      "called_at": "2026-12-03T04:17:03-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "write_copy",
-      "raw_output": "{\"copy\":{\"en\":{\"title\":\"Spin the Year-End wheel\",\"subtitle\":\"You’ve got 5 chances for the 2026-12-01 to 2026-12-07 event. See what lands and save it for checkout if you win.\",\"cta\":\"Spin now\",\"rules\":\"You have 5 chances for the whole event, and they don’t reset daily. There’s no win cap, and the odds plus remaining quantities are public on the rules page.\",\"how_to_use\":\"If you win the €10 coupon, find it in Account > Coupons and use it on orders of €19+ at checkout. Free shipping is added to your account and applies when you place an eligible order.\",\"share_text\":\"I gave the Year-End wheel a spin on the sale page — your turn? 🎡\"}},\"no_prize\":{\"en\":\"No luck this spin — keep your result card and try again later during the event.\"},\"tier_names\":{\"T1_COUPON_10\":{\"en\":\"€10 coupon for orders €19+\"},\"T2_FREESHIP\":{\"en\":\"Free shipping (1x)\"}},\"theme\":{\"style\":\"festive retail\",\"primary\":\"#D94B3D\",\"secondary\":\"#F2B134\",\"background\":\"#FFF8F1\",\"text\":\"#2B1B17\",\"motifs\":[\"wheel\",\"sparkles\",\"gift tags\"],\"font_hint\":\"clean rounded sans\"}}"
+      "raw_output": "{\"copy\":{\"en\":{\"title\":\"Year-End Sale Lucky Wheel\",\"subtitle\":\"Spin up to 5 times during the event and see what lands.\",\"cta\":\"Spin now\",\"rules\":\"You get 5 chances for the whole event, and the win cap is unlimited. Odds and remaining quantities for each prize are public on the rules page.\",\"how_to_use\":\"If you win a coupon, it’ll land in your Account and can be applied at checkout on orders of €19 or more. If you win free shipping, it will be ready to use on eligible checkout orders.\",\"share_text\":\"I just spun the Year-End Sale lucky wheel — worth a try if you’re shopping this week.\"}},\"no_prize\":{\"en\":\"No prize this spin — no worries, keep your result card and try again later while the event is still on.\"},\"tier_names\":{\"T1_COUPON_10\":{\"en\":\"€10 coupon\"},\"T2_FREESHIP\":{\"en\":\"Free shipping\"}},\"theme\":{\"style\":\"winter festive, clean and playful\",\"primary\":\"#C24E3A\",\"secondary\":\"#F2C94C\",\"background\":\"#FFF8F2\",\"text\":\"#2B2B2B\",\"motifs\":[\"wheel\",\"sparkles\",\"confetti\",\"gift ribbon\"],\"font_hint\":\"rounded sans-serif\"}}"
     }
   ],
   "validation": {
     "passed": true,
     "errors": [],
-    "warnings": []
+    "warnings": [
+      "活动开始时间早于现在，发布后立即生效"
+    ]
   },
   "notes": [],
   "output_file": "eval_outputs/M04.json",
-  "output_sha256": "59cdeaac516b14a2320194d4a9a8054aac87301cd901cfcf9272b074a6e9dd4d"
+  "output_sha256": "80eb13707e13c4b19c4e67e9eb9344e1c2c9b36fb2a2fe8b93a5a4b5090cb064"
 }

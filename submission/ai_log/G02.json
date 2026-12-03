@@ -3,16 +3,16 @@
   "input_text": "日本站双 12 做一个签到活动，连续签到 7 天后获得 1 次抽奖机会，奖品分两档：头奖是 1 元购指定商品（到手价 1 日元）共 50 份，二等奖是 500 积分共 1000 份，每人整场只能抽 1 次，活动从 12 月 6 日到 12 月 12 日，日语。",
   "calls": [
     {
-      "called_at": "2026-11-26T01:27:45-08:00",
+      "called_at": "2026-12-03T04:15:47-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "extract_slots",
       "raw_output": "{\n  \"sites\": [\n    {\n      \"region\": \"JP\",\n      \"said\": \"日本站\"\n    }\n  ],\n  \"gameplay\": \"checkin\",\n  \"event\": \"双 12\",\n  \"locales\": [\n    \"ja\"\n  ],\n  \"default_locale\": \"ja\",\n  \"timezone\": null,\n  \"start\": {\n    \"date\": \"2026-12-06\",\n    \"time\": null\n  },\n  \"end\": {\n    \"date\": \"2026-12-12\",\n    \"time\": null\n  },\n  \"per_user_draws\": 1,\n  \"draws_scope\": \"whole\",\n  \"per_user_wins\": null,\n  \"wins_unlimited\": false,\n  \"tier_count\": 2,\n  \"tier_order\": \"explicit\",\n  \"tiers\": [\n    {\n      \"label\": \"头奖\",\n      \"reward_type\": \"product\",\n      \"value\": 1,\n      \"currency\": \"JPY\",\n      \"min_spend\": null,\n      \"stock_total\": 50,\n      \"probability\": null\n    },\n    {\n      \"label\": \"二等奖\",\n      \"reward_type\": \"points\",\n      \"value\": 500,\n      \"currency\": null,\n      \"min_spend\": null,\n      \"stock_total\": 1000,\n      \"probability\": null\n    }\n  ],\n  \"gameplay_rules\": {\n    \"checkin_days_required\": 7\n  },\n  \"style\": null,\n  \"budget\": null\n}"
     },
     {
-      "called_at": "2026-11-26T01:27:49-08:00",
+      "called_at": "2026-12-03T04:15:52-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "write_copy",
-      "raw_output": "{\n  \"copy\": {\n    \"ja\": {\n      \"title\": \"12.12 チェックインで、ちょっと特別なチャンス\",\n      \"subtitle\": \"7日間のチェックインで、1回だけ抽選に参加できます。\",\n      \"cta\": \"チェックインする\",\n      \"rules\": \"参加チャンスはお一人さま1回、イベント全体でリセットはありません。獲得上限は1回までです。確率と残数はルールページで公開しています。\",\n      \"how_to_use\": \"当選した特典はアカウント内で確認できます。500ポイントはそのまま使えます。特集アイテム ¥1 は案内に従って受け取り手続きを進めてください。\",\n      \"share_text\": \"7日チェックインで参加。今日はどの結果が出るかな？\"\n    }\n  },\n  \"no_prize\": {\n    \"ja\": \"今回は残念だけど、結果カードはそのまま保管してOK。次の機会にまたチェックしてみてね。\"\n  },\n  \"tier_names\": {\n    \"T1_PRODUCT_1\": {\n      \"ja\": \"特集アイテム ¥1\"\n    },\n    \"T2_POINTS_500\": {\n      \"ja\": \"500ポイント\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"clean fashion, warm and playful\",\n    \"primary\": \"#111111\",\n    \"secondary\": \"#E8C07A\",\n    \"background\": \"#FFF8F0\",\n    \"text\": \"#1F1A17\",\n    \"motifs\": [\"sparkle\", \"checkmark\", \"ticket\", \"gift box\"],\n    \"font_hint\": \"rounded sans-serif\"\n  }\n}"
+      "raw_output": "{\n  \"copy\": {\n    \"ja\": {\n      \"title\": \"12.12 チェックインで、ちょっと嬉しいごほうび\",\n      \"subtitle\": \"7日間のデイリーチェックインで、1回だけ抽選に参加できます。\",\n      \"cta\": \"チェックインしてみる\",\n      \"rules\": \"お一人さまの参加回数はイベント中1回までで、当選は最大1回です。確率と残数はルールページで公開しており、残数は賞品ごとに変動します。\",\n      \"how_to_use\": \"当選した賞品はアカウント内で確認できます。500 points はそのままアカウントに付与され、1 JPYの商品は案内に従って受け取り手続きを進めてください。\",\n      \"share_text\": \"12.12のチェックイン、結果どうだった？ちょっとした運試し、気軽に参加してみてね。\"\n    }\n  },\n  \"no_prize\": {\n    \"ja\": \"今回はごほうびに届かなかったみたい。結果カードはそのまま残るので、また次の機会に気軽にチェックインしてみてね。\"\n  },\n  \"tier_names\": {\n    \"T1_PRODUCT_1\": {\n      \"ja\": \"1 JPYの商品\"\n    },\n    \"T2_POINTS_500\": {\n      \"ja\": \"500 points\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"clean, festive, lightweight\",\n    \"primary\": \"#E84C6A\",\n    \"secondary\": \"#FFB84D\",\n    \"background\": \"#FFF7F2\",\n    \"text\": \"#2B2B2B\",\n    \"motifs\": [\n      \"sparkles\",\n      \"gift boxes\",\n      \"checkmark badges\"\n    ],\n    \"font_hint\": \"rounded sans-serif\"\n  }\n}"
     }
   ],
   "validation": {
@@ -22,5 +22,5 @@
   },
   "notes": [],
   "output_file": "eval_outputs/G02.json",
-  "output_sha256": "d935d70cfaff5173e7993644f92a8bb28523e1192fe0632814dba56a8ec0c3cf"
+  "output_sha256": "710271d8440bed0e26c8572f9b00145afbfde109dae743056355024320b2d6e9"
 }

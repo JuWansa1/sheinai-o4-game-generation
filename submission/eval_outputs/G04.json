@@ -77,33 +77,33 @@
     },
     "copy": {
       "pt": {
-        "title": "Aniversário Sale: monte seu grupo e tente a sorte",
-        "subtitle": "Junte 3 pessoas, faça a compra em grupo e veja se o bônus aparece na sua rodada.",
-        "cta": "Entrar no grupo",
-        "rules": "Cada usuário tem 1 chance durante todo o evento, sem reset diário. O limite de ganho é ilimitado, e as chances, as quantidades restantes e as probabilidades ficam públicas na página de regras.",
-        "how_to_use": "Se você ganhar, o cupom entra em Minha Conta > Cupons e pode ser usado em pedidos a partir de R$199 no checkout.",
-        "share_text": "Chame 2 amigos e venha tentar no Aniversário Sale. Quem sabe o bônus não cai na sua rodada?"
+        "title": "Aniversário Sale: bora montar seu trio",
+        "subtitle": "Entre 1 e 7 de dezembro de 2026, junte 3 pessoas no group buy e veja o que aparece na sua jogada.",
+        "cta": "Entrar no jogo",
+        "rules": "Cada pessoa tem 1 chance durante todo o evento, sem renovação diária. O limite de ganhadores é ilimitado, e as chances de saída e quantidades restantes ficam públicas na página de regras.",
+        "how_to_use": "Se você ganhar o cupom, ele entra em Conta > Cupons e pode ser usado no checkout em pedidos de R$199 ou mais.",
+        "share_text": "Fechando trio no Aniversário Sale — vem comigo ver se pinta um cupom!"
       }
     },
     "no_prize": {
       "i18n": {
         "pt": {
-          "text": "Dessa vez não veio prêmio, mas seu resultado fica salvo — você pode voltar e tentar de novo mais tarde dentro do evento."
+          "text": "Sem prêmio desta vez — mas seu resultado fica salvo, e você pode tentar outra rodada quando voltar ao jogo."
         }
       }
     },
     "theme": {
-      "primary": "#E83E8C",
-      "secondary": "#FFB703",
-      "background": "#FFF4F8",
-      "text": "#2B1B2E",
-      "style": "festivo, moderno e leve",
+      "primary": "#E85D75",
+      "secondary": "#FFB347",
+      "background": "#FFF7F2",
+      "text": "#2B2B2B",
+      "style": "festive retail, warm and playful",
       "motifs": [
-        "confetes",
-        "faixas de celebração",
-        "cartão de cupom"
+        "confetti",
+        "shopping bag",
+        "gift box"
       ],
-      "font_hint": "sans-serif arredondada, amigável e clara",
+      "font_hint": "rounded sans-serif",
       "rtl": false
     },
     "ai": {

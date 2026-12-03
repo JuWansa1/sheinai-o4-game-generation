@@ -36,7 +36,7 @@
         },
         "i18n": {
           "en": {
-            "name": "€10 coupon for orders €19+"
+            "name": "€10 coupon"
           }
         }
       },
@@ -50,7 +50,7 @@
         },
         "i18n": {
           "en": {
-            "name": "Free shipping (1x)"
+            "name": "Free shipping"
           }
         }
       }
@@ -85,33 +85,34 @@
     },
     "copy": {
       "en": {
-        "title": "Spin the Year-End wheel",
-        "subtitle": "You’ve got 5 chances for the 2026-12-01 to 2026-12-07 event. See what lands and save it for checkout if you win.",
+        "title": "Year-End Sale Lucky Wheel",
+        "subtitle": "Spin up to 5 times during the event and see what lands.",
         "cta": "Spin now",
-        "rules": "You have 5 chances for the whole event, and they don’t reset daily. There’s no win cap, and the odds plus remaining quantities are public on the rules page.",
-        "how_to_use": "If you win the €10 coupon, find it in Account > Coupons and use it on orders of €19+ at checkout. Free shipping is added to your account and applies when you place an eligible order.",
-        "share_text": "I gave the Year-End wheel a spin on the sale page — your turn? 🎡"
+        "rules": "You get 5 chances for the whole event, and the win cap is unlimited. Odds and remaining quantities for each prize are public on the rules page.",
+        "how_to_use": "If you win a coupon, it’ll land in your Account and can be applied at checkout on orders of €19 or more. If you win free shipping, it will be ready to use on eligible checkout orders.",
+        "share_text": "I just spun the Year-End Sale lucky wheel — worth a try if you’re shopping this week."
       }
     },
     "no_prize": {
       "i18n": {
         "en": {
-          "text": "No luck this spin — keep your result card and try again later during the event."
+          "text": "No prize this spin — no worries, keep your result card and try again later while the event is still on."
         }
       }
     },
     "theme": {
-      "primary": "#D94B3D",
-      "secondary": "#F2B134",
-      "background": "#FFF8F1",
-      "text": "#2B1B17",
-      "style": "festive retail",
+      "primary": "#C24E3A",
+      "secondary": "#F2C94C",
+      "background": "#FFF8F2",
+      "text": "#2B2B2B",
+      "style": "winter festive, clean and playful",
       "motifs": [
         "wheel",
         "sparkles",
-        "gift tags"
+        "confetti",
+        "gift ribbon"
       ],
-      "font_hint": "clean rounded sans",
+      "font_hint": "rounded sans-serif",
       "rtl": false
     },
     "ai": {
@@ -166,13 +167,8 @@
     },
     {
       "path": "tiers[0].i18n.en.name",
-      "before": "A$10 off coupon",
-      "after": "€10 coupon for orders €19+"
-    },
-    {
-      "path": "tiers[1].i18n.en.name",
-      "before": "Free shipping",
-      "after": "Free shipping (1x)"
+      "before": "A$10 coupon",
+      "after": "€10 coupon"
     },
     {
       "path": "assumptions[0].path",
@@ -237,76 +233,71 @@
     {
       "path": "copy.en.title",
       "before": "Mid-Year Clearance Lucky Wheel",
-      "after": "Spin the Year-End wheel"
+      "after": "Year-End Sale Lucky Wheel"
     },
     {
       "path": "copy.en.subtitle",
-      "before": "Spin for a shot at a little extra on the way to checkout.",
-      "after": "You’ve got 5 chances for the 2026-12-01 to 2026-12-07 event. See what lands and save it for checkout if you win."
+      "before": "Spin for a little extra on your next order.",
+      "after": "Spin up to 5 times during the event and see what lands."
     },
     {
       "path": "copy.en.rules",
-      "before": "You have 5 chances in total during this event, and they don’t reset each day. There’s no win cap, and the odds plus remaining quantities are shown on the rules page.",
-      "after": "You have 5 chances for the whole event, and they don’t reset daily. There’s no win cap, and the odds plus remaining quantities are public on the rules page."
+      "before": "You get 5 chances for the whole event, and there’s no win cap during Mid-Year Clearance. Odds and remaining quantities are public on the rules page.",
+      "after": "You get 5 chances for the whole event, and the win cap is unlimited. Odds and remaining quantities for each prize are public on the rules page."
     },
     {
       "path": "copy.en.how_to_use",
-      "before": "If you land the A$10 off coupon, it’ll appear in Account > Coupons and can be used on orders of A$19 or more before it expires. If you land free shipping, it will be applied to your account and used at checkout when eligible.",
-      "after": "If you win the €10 coupon, find it in Account > Coupons and use it on orders of €19+ at checkout. Free shipping is added to your account and applies when you place an eligible order."
+      "before": "If you win the A$10 coupon, it will land in Account > Coupons and can be used at checkout on orders A$19+ before it expires. If you win free shipping, it will be applied at checkout when available.",
+      "after": "If you win a coupon, it’ll land in your Account and can be applied at checkout on orders of €19 or more. If you win free shipping, it will be ready to use on eligible checkout orders."
     },
     {
       "path": "copy.en.share_text",
-      "before": "I just spun the Mid-Year Clearance wheel — your turn to see what lands!",
-      "after": "I gave the Year-End wheel a spin on the sale page — your turn? 🎡"
+      "before": "I’m spinning the Mid-Year Clearance wheel on AU — wish me luck!",
+      "after": "I just spun the Year-End Sale lucky wheel — worth a try if you’re shopping this week."
     },
     {
       "path": "no_prize.i18n.en.text",
-      "before": "No win this round, but your result card is still yours to keep. You can try again with another chance later in the event.",
-      "after": "No luck this spin — keep your result card and try again later during the event."
+      "before": "Not a win this time — keep your result card and try again later during the event.",
+      "after": "No prize this spin — no worries, keep your result card and try again later while the event is still on."
     },
     {
       "path": "theme.primary",
       "before": "#FF7A45",
-      "after": "#D94B3D"
+      "after": "#C24E3A"
     },
     {
       "path": "theme.secondary",
-      "before": "#FFD166",
-      "after": "#F2B134"
+      "before": "#FFD666",
+      "after": "#F2C94C"
     },
     {
       "path": "theme.background",
       "before": "#FFF7ED",
-      "after": "#FFF8F1"
-    },
-    {
-      "path": "theme.text",
-      "before": "#2B2B2B",
-      "after": "#2B1B17"
+      "after": "#FFF8F2"
     },
     {
       "path": "theme.style",
-      "before": "bright, breezy, clearance-fun",
-      "after": "festive retail"
+      "before": "fresh, playful clearance",
+      "after": "winter festive, clean and playful"
     },
     {
       "path": "theme.motifs",
       "before": [
-        "spinning wheel",
-        "confetti",
-        "discount tags",
-        "light sparkles"
+        "wheel",
+        "sparkles",
+        "sale tags"
       ],
       "after": [
         "wheel",
         "sparkles",
-        "gift tags"
+        "confetti",
+        "gift ribbon"
       ]
     },
     {
       "path": "theme.font_hint",
-      "before": "rounded sans-serif",
-      "after": "clean rounded sans"
+      "before": "rounded sans",
+      "after": "rounded sans-serif"
     }
   ],
   "manual_edits": [],

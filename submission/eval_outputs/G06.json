@@ -77,32 +77,32 @@
     "copy": {
       "en": {
         "title": "New Year Countdown",
-        "subtitle": "Bring 3 friends in for a friend boost and see what you unlock.",
-        "cta": "Play now",
-        "rules": "You get 1 chance for the whole event, and the win cap is 1 prize per user. Odds and remaining quantities are public on the rules page.",
-        "how_to_use": "If you win, your £20 off order £39+ coupon lands in Account > Coupons. Add items worth £39 or more, then apply it at checkout before you pay.",
-        "share_text": "Got a friend boost going for the New Year Countdown — want to help out?"
+        "subtitle": "A little friend boost can turn into £20 off £39+.",
+        "cta": "Boost my shot",
+        "rules": "Each user gets 1 chance for the whole event, with a win cap of 1. You’ll need 3 friend boosts to play, and the odds plus remaining quantity are shown on the rules page.",
+        "how_to_use": "If you win, your £20 off orders £39+ coupon will appear in Account > Coupons. Add items worth £39 or more at checkout, then select the coupon before paying.",
+        "share_text": "I’m in the New Year Countdown—send me a friend boost and I might unlock £20 off £39+."
       }
     },
     "no_prize": {
       "i18n": {
         "en": {
-          "text": "No win this time — keep your result card handy and try again later."
+          "text": "Not a win this time, but your result card can still be handy—keep it and check back later for another try."
         }
       }
     },
     "theme": {
-      "primary": "#1D4ED8",
-      "secondary": "#F59E0B",
-      "background": "#F8FAFC",
-      "text": "#0F172A",
-      "style": "festive winter countdown",
+      "primary": "#1F4E79",
+      "secondary": "#F4C542",
+      "background": "#FFF8E8",
+      "text": "#1F2937",
+      "style": "festive, upbeat, modern",
       "motifs": [
-        "snowflake sparkles",
-        "countdown timer",
-        "gift card"
+        "countdown clock",
+        "sparkle confetti",
+        "gift tag"
       ],
-      "font_hint": "clean rounded sans",
+      "font_hint": "clean sans serif",
       "rtl": false
     },
     "ai": {

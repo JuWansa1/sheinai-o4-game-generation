@@ -35,7 +35,7 @@
         },
         "i18n": {
           "en": {
-            "name": "A$10 off coupon"
+            "name": "A$10 coupon"
           }
         }
       },
@@ -84,33 +84,32 @@
     "copy": {
       "en": {
         "title": "Mid-Year Clearance Lucky Wheel",
-        "subtitle": "Spin for a shot at a little extra on the way to checkout.",
+        "subtitle": "Spin for a little extra on your next order.",
         "cta": "Spin now",
-        "rules": "You have 5 chances in total during this event, and they don’t reset each day. There’s no win cap, and the odds plus remaining quantities are shown on the rules page.",
-        "how_to_use": "If you land the A$10 off coupon, it’ll appear in Account > Coupons and can be used on orders of A$19 or more before it expires. If you land free shipping, it will be applied to your account and used at checkout when eligible.",
-        "share_text": "I just spun the Mid-Year Clearance wheel — your turn to see what lands!"
+        "rules": "You get 5 chances for the whole event, and there’s no win cap during Mid-Year Clearance. Odds and remaining quantities are public on the rules page.",
+        "how_to_use": "If you win the A$10 coupon, it will land in Account > Coupons and can be used at checkout on orders A$19+ before it expires. If you win free shipping, it will be applied at checkout when available.",
+        "share_text": "I’m spinning the Mid-Year Clearance wheel on AU — wish me luck!"
       }
     },
     "no_prize": {
       "i18n": {
         "en": {
-          "text": "No win this round, but your result card is still yours to keep. You can try again with another chance later in the event."
+          "text": "Not a win this time — keep your result card and try again later during the event."
         }
       }
     },
     "theme": {
       "primary": "#FF7A45",
-      "secondary": "#FFD166",
+      "secondary": "#FFD666",
       "background": "#FFF7ED",
       "text": "#2B2B2B",
-      "style": "bright, breezy, clearance-fun",
+      "style": "fresh, playful clearance",
       "motifs": [
-        "spinning wheel",
-        "confetti",
-        "discount tags",
-        "light sparkles"
+        "wheel",
+        "sparkles",
+        "sale tags"
       ],
-      "font_hint": "rounded sans-serif",
+      "font_hint": "rounded sans",
       "rtl": false
     },
     "ai": {

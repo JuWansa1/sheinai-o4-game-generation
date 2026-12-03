@@ -3,22 +3,22 @@
   "input_text": "把 G01 的中东转盘复制一份给沙特阿拉伯站，币种换成沙特里亚尔，时间和次数保持不变，阿拉伯语和英语。",
   "calls": [
     {
-      "called_at": "2026-11-26T01:28:38-08:00",
+      "called_at": "2026-12-03T04:16:49-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "route_intent",
       "raw_output": "{\"kind\":\"reuse\"}"
     },
     {
-      "called_at": "2026-11-26T01:28:39-08:00",
+      "called_at": "2026-12-03T04:16:50-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "reuse_params",
-      "raw_output": "{\"target_sites\":[{\"region\":\"SA\",\"said\":\"沙特阿拉伯站\"}],\"currency\":\"SAR\",\"locales\":[\"ar\",\"en\"],\"timezone\":null,\"start\":null,\"end\":null,\"event\":\"G01 的中东转盘\",\"keep_time\":true,\"keep_limits\":true,\"other_changes_zh\":null}"
+      "raw_output": "{\n  \"target_sites\": [\n    {\n      \"region\": \"SA\",\n      \"said\": \"沙特阿拉伯站\"\n    }\n  ],\n  \"currency\": \"SAR\",\n  \"locales\": [\n    \"ar\",\n    \"en\"\n  ],\n  \"timezone\": null,\n  \"start\": null,\n  \"end\": null,\n  \"event\": null,\n  \"keep_time\": true,\n  \"keep_limits\": true,\n  \"other_changes_zh\": null\n}"
     },
     {
-      "called_at": "2026-11-26T01:28:41-08:00",
+      "called_at": "2026-12-03T04:16:53-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "write_copy",
-      "raw_output": "{\n  \"copy\": {\n    \"ar\": {\n      \"title\": \"دوّر الحظ على G01\",\n      \"subtitle\": \"عندك 3 محاولات خلال كامل الفعالية، وكل محاولة ممكن تقرّبك من مكافأة لطيفة.\",\n      \"cta\": \"لفّ الآن\",\n      \"rules\": \"لك 3 فرص طوال الفعالية، والحد الأقصى للفوز هو 1. احتمالات الفوز والكميات المتبقية ظاهرة بوضوح في صفحة القواعد.\",\n      \"how_to_use\": \"إذا ربحت قسيمة، ستظهر في حسابك > القسائم، وتُطبَّق عند الدفع مع الحد الأدنى للطلب المذكور. أما الشحن المجاني أو النقاط فستُضاف إلى حسابك تلقائيًا.\",\n      \"share_text\": \"لفّ الحظ معي في G01 — يمكن تطلع لك قسيمة أو شحن مجاني أو نقاط!\"\n    },\n    \"en\": {\n      \"title\": \"Spin for a little luck on G01\",\n      \"subtitle\": \"You’ve got 3 tries for the whole event, and each spin could land you a nice surprise.\",\n      \"cta\": \"Spin now\",\n      \"rules\": \"You get 3 chances across the full event, and the win cap is 1. The odds and remaining quantities are public on the rules page.\",\n      \"how_to_use\": \"If you win a coupon, it’ll show up in Account > Coupons and apply at checkout with the listed minimum spend. Free shipping and points are added to your account automatically.\",\n      \"share_text\": \"I’m spinning G01 — maybe I’ll land a coupon, free shipping, or points!\"\n    }\n  },\n  \"no_prize\": {\n    \"ar\": \"ما طلع لك شيء هذه المرة؟ احتفِظ ببطاقتك وجرّب لاحقًا إذا بقيت لك فرص.\",\n    \"en\": \"Nothing this spin? Keep your result card and try again later if you still have chances left.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_50\": {\n      \"ar\": \"قسيمة 50 SAR\",\n      \"en\": \"50 SAR coupon\"\n    },\n    \"T2_COUPON_15\": {\n      \"ar\": \"قسيمة 15 SAR\",\n      \"en\": \"15 SAR coupon\"\n    },\n    \"T3_FREESHIP\": {\n      \"ar\": \"شحن مجاني\",\n      \"en\": \"Free shipping\"\n    },\n    \"T4_POINTS_100\": {\n      \"ar\": \"100 نقطة\",\n      \"en\": \"100 points\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"modern festive, airy and playful\",\n    \"primary\": \"#C89B3C\",\n    \"secondary\": \"#7A3E2E\",\n    \"background\": \"#FFF6EA\",\n    \"text\": \"#2B1B14\",\n    \"motifs\": [\n      \"spin wheel\",\n      \"sparkles\",\n      \"coin glints\",\n      \"soft confetti\"\n    ],\n    \"font_hint\": \"clean rounded sans\"\n  }\n}"
+      "raw_output": "{\n  \"copy\": {\n    \"ar\": {\n      \"title\": \"لفّ الحظ في التخفيضات السنوية\",\n      \"subtitle\": \"عندك 3 فرص خلال الفعالية من 2026-11-20 إلى 2026-12-05. جرب اللفة وشوف حظك.\",\n      \"cta\": \"لفّ الآن\",\n      \"rules\": \"لكل مستخدم 3 فرص طوال الفعالية، والحد الأقصى للفوز 1. احتمالات الفوز والكميات المتبقية معروضة بوضوح في صفحة القواعد.\",\n      \"how_to_use\": \"إذا ربحت قسيمة، ستجدها في الحساب > القسائم. استخدمها عند الدفع على طلبات تطابق الحد الأدنى للشراء المذكور مع القسيمة.\",\n      \"share_text\": \"لفّ عجلة الحظ في Year-End Sale وشوف إذا يطلع لك واحد من الجوائز المتاحة.\"\n    },\n    \"en\": {\n      \"title\": \"Spin the wheel for Year-End Sale\",\n      \"subtitle\": \"You’ve got 3 chances during 2026-11-20 to 2026-12-05. Give the wheel a spin and see what lands.\",\n      \"cta\": \"Spin now\",\n      \"rules\": \"Each user gets 3 chances for the whole event, with a win cap of 1. Odds and remaining quantities are public on the rules page.\",\n      \"how_to_use\": \"If you win a coupon, it will show up in Account > Coupons. Apply it at checkout on eligible orders that meet the coupon’s minimum spend.\",\n      \"share_text\": \"Spin the Year-End Sale wheel and see if one of the listed prizes lands for you.\"\n    }\n  },\n  \"no_prize\": {\n    \"ar\": \"ما صار لك هذا الدور، ولا يزال عندك فرصة لاحقًا خلال الفعالية. احتفظ ببطاقة النتيجة وارجع جرّب مرة ثانية.\",\n    \"en\": \"No prize this time, but you can try again later during the event. Keep your result card and spin again when you’re ready.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_50\": {\n      \"ar\": \"قسيمة 50 SAR\",\n      \"en\": \"50 SAR coupon\"\n    },\n    \"T2_COUPON_15\": {\n      \"ar\": \"قسيمة 15 SAR\",\n      \"en\": \"15 SAR coupon\"\n    },\n    \"T3_FREESHIP\": {\n      \"ar\": \"شحن مجاني\",\n      \"en\": \"Free shipping\"\n    },\n    \"T4_POINTS_100\": {\n      \"ar\": \"100 نقطة\",\n      \"en\": \"100 points\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"festive year-end fashion promo, lucky wheel\",\n    \"primary\": \"#C89B3C\",\n    \"secondary\": \"#8B1E3F\",\n    \"background\": \"#FFF7ED\",\n    \"text\": \"#1F1A17\",\n    \"motifs\": [\"sparkles\", \"wheel\", \"confetti\", \"shopping bags\"],\n    \"font_hint\": \"clean modern sans-serif\"\n  }\n}"
     }
   ],
   "validation": {
@@ -30,5 +30,5 @@
   },
   "notes": [],
   "output_file": "eval_outputs/M03.json",
-  "output_sha256": "2b51f2f4f76bd08af9ff7000c29466d0ab439afecfafec28e179789260a6281b"
+  "output_sha256": "93bf1619d39c40a0daa91aed13eeef88141d7174e14c4ed50f370c20fe3a564b"
 }

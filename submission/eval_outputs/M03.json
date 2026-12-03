@@ -5,7 +5,7 @@
   "base_task": "G01",
   "config": {
     "schema_version": "o4-team-1",
-    "activity_id": "sa_g01_wheel_2026",
+    "activity_id": "sa_yearend_wheel_2026",
     "source_prompt": "把 G01 的中东转盘复制一份给沙特阿拉伯站，币种换成沙特里亚尔，时间和次数保持不变，阿拉伯语和英语。",
     "gameplay": "wheel",
     "region": "SA",
@@ -131,52 +131,52 @@
       "share_rewards": false
     },
     "meta": {
-      "event": "G01的中东转盘",
-      "event_en": "G01的中东转盘",
+      "event": "年末大促",
+      "event_en": "Year-End Sale",
       "style_hint": null,
       "reused_from": "mena_yearend_wheel_2026"
     },
     "copy": {
       "ar": {
-        "title": "دوّر الحظ على G01",
-        "subtitle": "عندك 3 محاولات خلال كامل الفعالية، وكل محاولة ممكن تقرّبك من مكافأة لطيفة.",
+        "title": "لفّ الحظ في التخفيضات السنوية",
+        "subtitle": "عندك 3 فرص خلال الفعالية من 2026-11-20 إلى 2026-12-05. جرب اللفة وشوف حظك.",
         "cta": "لفّ الآن",
-        "rules": "لك 3 فرص طوال الفعالية، والحد الأقصى للفوز هو 1. احتمالات الفوز والكميات المتبقية ظاهرة بوضوح في صفحة القواعد.",
-        "how_to_use": "إذا ربحت قسيمة، ستظهر في حسابك > القسائم، وتُطبَّق عند الدفع مع الحد الأدنى للطلب المذكور. أما الشحن المجاني أو النقاط فستُضاف إلى حسابك تلقائيًا.",
-        "share_text": "لفّ الحظ معي في G01 — يمكن تطلع لك قسيمة أو شحن مجاني أو نقاط!"
+        "rules": "لكل مستخدم 3 فرص طوال الفعالية، والحد الأقصى للفوز 1. احتمالات الفوز والكميات المتبقية معروضة بوضوح في صفحة القواعد.",
+        "how_to_use": "إذا ربحت قسيمة، ستجدها في الحساب > القسائم. استخدمها عند الدفع على طلبات تطابق الحد الأدنى للشراء المذكور مع القسيمة.",
+        "share_text": "لفّ عجلة الحظ في Year-End Sale وشوف إذا يطلع لك واحد من الجوائز المتاحة."
       },
       "en": {
-        "title": "Spin for a little luck on G01",
-        "subtitle": "You’ve got 3 tries for the whole event, and each spin could land you a nice surprise.",
+        "title": "Spin the wheel for Year-End Sale",
+        "subtitle": "You’ve got 3 chances during 2026-11-20 to 2026-12-05. Give the wheel a spin and see what lands.",
         "cta": "Spin now",
-        "rules": "You get 3 chances across the full event, and the win cap is 1. The odds and remaining quantities are public on the rules page.",
-        "how_to_use": "If you win a coupon, it’ll show up in Account > Coupons and apply at checkout with the listed minimum spend. Free shipping and points are added to your account automatically.",
-        "share_text": "I’m spinning G01 — maybe I’ll land a coupon, free shipping, or points!"
+        "rules": "Each user gets 3 chances for the whole event, with a win cap of 1. Odds and remaining quantities are public on the rules page.",
+        "how_to_use": "If you win a coupon, it will show up in Account > Coupons. Apply it at checkout on eligible orders that meet the coupon’s minimum spend.",
+        "share_text": "Spin the Year-End Sale wheel and see if one of the listed prizes lands for you."
       }
     },
     "no_prize": {
       "i18n": {
         "ar": {
-          "text": "ما طلع لك شيء هذه المرة؟ احتفِظ ببطاقتك وجرّب لاحقًا إذا بقيت لك فرص."
+          "text": "ما صار لك هذا الدور، ولا يزال عندك فرصة لاحقًا خلال الفعالية. احتفظ ببطاقة النتيجة وارجع جرّب مرة ثانية."
         },
         "en": {
-          "text": "Nothing this spin? Keep your result card and try again later if you still have chances left."
+          "text": "No prize this time, but you can try again later during the event. Keep your result card and spin again when you’re ready."
         }
       }
     },
     "theme": {
       "primary": "#C89B3C",
-      "secondary": "#7A3E2E",
-      "background": "#FFF6EA",
-      "text": "#2B1B14",
-      "style": "modern festive, airy and playful",
+      "secondary": "#8B1E3F",
+      "background": "#FFF7ED",
+      "text": "#1F1A17",
+      "style": "festive year-end fashion promo, lucky wheel",
       "motifs": [
-        "spin wheel",
         "sparkles",
-        "coin glints",
-        "soft confetti"
+        "wheel",
+        "confetti",
+        "shopping bags"
       ],
-      "font_hint": "clean rounded sans",
+      "font_hint": "clean modern sans-serif",
       "rtl": true
     },
     "ai": {
@@ -197,7 +197,7 @@
     {
       "path": "activity_id",
       "before": "mena_yearend_wheel_2026",
-      "after": "sa_g01_wheel_2026"
+      "after": "sa_yearend_wheel_2026"
     },
     {
       "path": "source_prompt",
@@ -216,7 +216,7 @@
     },
     {
       "path": "tiers[0].i18n.ar.name",
-      "before": "قسيمة 50 USD",
+      "before": "كوبون 50 دولار",
       "after": "قسيمة 50 SAR"
     },
     {
@@ -231,7 +231,7 @@
     },
     {
       "path": "tiers[1].i18n.ar.name",
-      "before": "قسيمة 15 USD",
+      "before": "كوبون 15 دولار",
       "after": "قسيمة 15 SAR"
     },
     {
@@ -315,123 +315,118 @@
       "after": "复用时：时区按沙特阿拉伯站默认时区 Asia/Riyadh；日期与时刻沿用原活动的当地时间"
     },
     {
-      "path": "meta.event",
-      "before": "年末大促",
-      "after": "G01的中东转盘"
-    },
-    {
-      "path": "meta.event_en",
-      "before": "Year-End Sale",
-      "after": "G01的中东转盘"
-    },
-    {
       "path": "meta.reused_from",
       "before": null,
       "after": "mena_yearend_wheel_2026"
     },
     {
       "path": "copy.ar.title",
-      "before": "دوّر حظك في تخفيضات نهاية السنة",
-      "after": "دوّر الحظ على G01"
+      "before": "دوّر حظك في عرض نهاية السنة",
+      "after": "لفّ الحظ في التخفيضات السنوية"
     },
     {
       "path": "copy.ar.subtitle",
-      "before": "عندك 3 محاولات خلال 2026-11-20 إلى 2026-12-05، ويمكنك الفوز بحد أقصى مرة واحدة.",
-      "after": "عندك 3 محاولات خلال كامل الفعالية، وكل محاولة ممكن تقرّبك من مكافأة لطيفة."
+      "before": "عندك 3 محاولات طوال فترة الفعالية من 2026-11-20 إلى 2026-12-05.",
+      "after": "عندك 3 فرص خلال الفعالية من 2026-11-20 إلى 2026-12-05. جرب اللفة وشوف حظك."
     },
     {
       "path": "copy.ar.cta",
-      "before": "لفّ العجلة",
+      "before": "جرّب الآن",
       "after": "لفّ الآن"
     },
     {
       "path": "copy.ar.rules",
-      "before": "لك 3 فرص طوال الحدث، وتُعاد المحاولات مع بداية الحدث فقط. حدّ الفوز الأقصى هو 1، واحتمالات الفوز والكميات المتبقية ظاهرة للجميع في صفحة القواعد.",
-      "after": "لك 3 فرص طوال الفعالية، والحد الأقصى للفوز هو 1. احتمالات الفوز والكميات المتبقية ظاهرة بوضوح في صفحة القواعد."
+      "before": "لك 3 فرص طوال الفعالية، ويمكنك الفوز بحدّ أقصى مرة واحدة فقط. نسب الفوز والكميات المتبقية ظاهرة للجميع في صفحة القواعد.",
+      "after": "لكل مستخدم 3 فرص طوال الفعالية، والحد الأقصى للفوز 1. احتمالات الفوز والكميات المتبقية معروضة بوضوح في صفحة القواعد."
     },
     {
       "path": "copy.ar.how_to_use",
-      "before": "إذا ربحت قسيمة، ستظهر في الحساب > القسائم، وتُطبَّق عند الدفع على الطلبات المطابقة للحد الأدنى المذكور. أما النقاط فتُضاف إلى حسابك تلقائيًا، والشحن المجاني يُطبَّق على الطلب المؤهل عند الدفع.",
-      "after": "إذا ربحت قسيمة، ستظهر في حسابك > القسائم، وتُطبَّق عند الدفع مع الحد الأدنى للطلب المذكور. أما الشحن المجاني أو النقاط فستُضاف إلى حسابك تلقائيًا."
+      "before": "إذا فزت بكوبون، ستجده في حسابك > الكوبونات، ويُطبَّق عند الدفع بحسب الحد الأدنى للطلب المذكور. أما الشحن المجاني أو النقاط فستظهر في حسابك تلقائيًا حسب نوع الجائزة.",
+      "after": "إذا ربحت قسيمة، ستجدها في الحساب > القسائم. استخدمها عند الدفع على طلبات تطابق الحد الأدنى للشراء المذكور مع القسيمة."
     },
     {
       "path": "copy.ar.share_text",
-      "before": "جرّب حظك في عجلة تخفيضات نهاية السنة — يمكن تطلع لك قسيمة أو نقاط أو شحن مجاني!",
-      "after": "لفّ الحظ معي في G01 — يمكن تطلع لك قسيمة أو شحن مجاني أو نقاط!"
+      "before": "لفّ الحظ معي في عرض نهاية السنة — يمكن تكون الجولة الجاية هي الحظ!",
+      "after": "لفّ عجلة الحظ في Year-End Sale وشوف إذا يطلع لك واحد من الجوائز المتاحة."
     },
     {
       "path": "copy.en.title",
-      "before": "Spin your luck in the Year-End Sale",
-      "after": "Spin for a little luck on G01"
+      "before": "Spin into the Year-End Sale",
+      "after": "Spin the wheel for Year-End Sale"
     },
     {
       "path": "copy.en.subtitle",
-      "before": "You get 3 tries from 2026-11-20 to 2026-12-05, with up to 1 win total.",
-      "after": "You’ve got 3 tries for the whole event, and each spin could land you a nice surprise."
+      "before": "You’ve got 3 chances during 2026-11-20 to 2026-12-05.",
+      "after": "You’ve got 3 chances during 2026-11-20 to 2026-12-05. Give the wheel a spin and see what lands."
     },
     {
       "path": "copy.en.rules",
-      "before": "You have 3 chances for the whole event, and they do not reset daily. Win cap is 1, and odds plus remaining quantities are public on the rules page.",
-      "after": "You get 3 chances across the full event, and the win cap is 1. The odds and remaining quantities are public on the rules page."
+      "before": "You have 3 chances for the whole event, and you can win at most 1 prize. Odds and remaining quantities are public on the rules page.",
+      "after": "Each user gets 3 chances for the whole event, with a win cap of 1. Odds and remaining quantities are public on the rules page."
     },
     {
       "path": "copy.en.how_to_use",
-      "before": "If you win a coupon, it appears in Account > Coupons and can be applied at checkout on eligible orders that meet the minimum spend. Points are added to your account automatically, and free shipping is applied at checkout on an eligible order.",
-      "after": "If you win a coupon, it’ll show up in Account > Coupons and apply at checkout with the listed minimum spend. Free shipping and points are added to your account automatically."
+      "before": "If you win a coupon, it will land in Account > Coupons and apply at checkout once the minimum spend is met. Free shipping or points will be added to your account automatically, depending on the prize.",
+      "after": "If you win a coupon, it will show up in Account > Coupons. Apply it at checkout on eligible orders that meet the coupon’s minimum spend."
     },
     {
       "path": "copy.en.share_text",
-      "before": "Try your luck in the Year-End Sale wheel — you might land a coupon, points, or free shipping!",
-      "after": "I’m spinning G01 — maybe I’ll land a coupon, free shipping, or points!"
+      "before": "Spinning with me in the Year-End Sale — maybe the next round is yours.",
+      "after": "Spin the Year-End Sale wheel and see if one of the listed prizes lands for you."
     },
     {
       "path": "no_prize.i18n.ar.text",
-      "before": "ما صار نصيب هذه المرة، لكن نتيجتك محفوظة — جرّب لاحقًا أو احتفظ بكرت النتيجة لفرصتك القادمة.",
-      "after": "ما طلع لك شيء هذه المرة؟ احتفِظ ببطاقتك وجرّب لاحقًا إذا بقيت لك فرص."
+      "before": "لا حظ هذه المرة، لكن احتفظ ببطاقة النتيجة وارجع لاحقًا — قد تكون الجولة التالية أفضل.",
+      "after": "ما صار لك هذا الدور، ولا يزال عندك فرصة لاحقًا خلال الفعالية. احتفظ ببطاقة النتيجة وارجع جرّب مرة ثانية."
     },
     {
       "path": "no_prize.i18n.en.text",
-      "before": "No luck this round, but your result card is saved — come back later and try again.",
-      "after": "Nothing this spin? Keep your result card and try again later if you still have chances left."
+      "before": "No luck this round, but keep your result card and come back later — the next spin could be better.",
+      "after": "No prize this time, but you can try again later during the event. Keep your result card and spin again when you’re ready."
     },
     {
       "path": "theme.primary",
-      "before": "#C65A1E",
+      "before": "#C48A3A",
       "after": "#C89B3C"
     },
     {
       "path": "theme.secondary",
-      "before": "#F2B134",
-      "after": "#7A3E2E"
+      "before": "#7A4E2D",
+      "after": "#8B1E3F"
+    },
+    {
+      "path": "theme.background",
+      "before": "#FFF7EF",
+      "after": "#FFF7ED"
     },
     {
       "path": "theme.text",
-      "before": "#2B1E14",
-      "after": "#2B1B14"
+      "before": "#2B1B14",
+      "after": "#1F1A17"
     },
     {
       "path": "theme.style",
-      "before": "warm festive retail",
-      "after": "modern festive, airy and playful"
+      "before": "festive, modern, playful",
+      "after": "festive year-end fashion promo, lucky wheel"
     },
     {
       "path": "theme.motifs",
       "before": [
         "lucky wheel",
-        "confetti",
-        "sparkles"
+        "sparkles",
+        "gift confetti"
       ],
       "after": [
-        "spin wheel",
         "sparkles",
-        "coin glints",
-        "soft confetti"
+        "wheel",
+        "confetti",
+        "shopping bags"
       ]
     },
     {
       "path": "theme.font_hint",
-      "before": "rounded modern sans",
-      "after": "clean rounded sans"
+      "before": "clean rounded sans-serif",
+      "after": "clean modern sans-serif"
     }
   ],
   "manual_edits": [],

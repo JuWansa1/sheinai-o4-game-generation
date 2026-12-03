@@ -35,7 +35,7 @@
         },
         "i18n": {
           "es": {
-            "name": "Cupón de MX$100"
+            "name": "Cupón de MXN 100"
           }
         }
       },
@@ -51,7 +51,7 @@
         },
         "i18n": {
           "es": {
-            "name": "Cupón de MX$30"
+            "name": "Cupón de MXN 30"
           }
         }
       },
@@ -99,34 +99,34 @@
     },
     "copy": {
       "es": {
-        "title": "Abre tu caja sorpresa de Back to School",
-        "subtitle": "Tienes 1 intento al día del 2026-08-10 al 2026-08-20. A ver qué cae hoy.",
-        "cta": "Abrir caja",
-        "rules": "Cada usuario tiene 1 oportunidad al día, y se renueva diariamente. El límite de premio por usuario es 1; las probabilidades y las cantidades restantes están publicadas en la página de reglas.",
-        "how_to_use": "Si ganas un cupón, se guarda en tu cuenta y se aplica al pagar en compras que cumplan el mínimo de gasto. Si te tocan puntos, se acreditan en tu saldo de la cuenta.",
-        "share_text": "Yo ya abrí mi caja sorpresa de Back to School. ¿Te animas a probar la tuya?"
+        "title": "Caja misteriosa de regreso a clases",
+        "subtitle": "Abre tu caja y descubre si te toca cupón o puntos para tu próxima compra.",
+        "cta": "Abrir mi caja",
+        "rules": "Tienes 1 oportunidad por día y el límite de premio es 1 por usuario durante el evento. Las probabilidades y las cantidades restantes se muestran en la página de reglas.",
+        "how_to_use": "Si ganas un cupón, se guardará en tu cuenta y podrás usarlo al pagar en compras que cumplan el mínimo indicado. Si te tocan puntos, se sumarán a tu saldo automáticamente.",
+        "share_text": "Ya abrí mi caja misteriosa de regreso a clases. ¿A ti qué te sale?"
       }
     },
     "no_prize": {
       "i18n": {
         "es": {
-          "text": "Esta vez no salió premio, pero tu resultado sigue ahí. Puedes volver a intentarlo cuando se renueve tu oportunidad diaria."
+          "text": "Esta vez no salió premio, pero puedes conservar tu tarjeta de resultado y volver a intentarlo más tarde."
         }
       }
     },
     "theme": {
-      "primary": "#FF6B4A",
-      "secondary": "#FFD166",
-      "background": "#FFF8F0",
-      "text": "#2D2A32",
-      "style": "Back to School divertido, fresco y ligeramente juguetón",
+      "primary": "#FF7A00",
+      "secondary": "#2D9CDB",
+      "background": "#FFF7E8",
+      "text": "#1F2937",
+      "style": "back_to_school_playful",
       "motifs": [
+        "caja misteriosa",
+        "mochila",
         "cuaderno",
-        "estrellitas",
-        "stickers",
-        "lápiz"
+        "estrellas"
       ],
-      "font_hint": "Redondeada, legible y amigable",
+      "font_hint": "rounded sans",
       "rtl": false
     },
     "ai": {
