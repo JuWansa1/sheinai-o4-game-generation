@@ -17,7 +17,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from ..core import configkit as ck
-from ..core.sites import CURRENCY_ZH, RTL_LANGS, SITES, local_iso, norm_region, parse_ts, site, valid_tz
+from ..core.sites import CURRENCY_ZH, RTL_LANGS, SITES, USD_RATE, local_iso, norm_region, parse_ts, site, valid_tz
 from . import offline
 from .llm import LLM, AIUnavailable
 
@@ -159,6 +159,18 @@ def _nice(n):
     return int(round(n / mag) * mag)
 
 
+def _rate_note(src, dst):
+    return "1 %s ≈ %s %s" % (src, _fmt_num(round(USD_RATE[dst] / USD_RATE[src], 4)), dst)
+
+
+def _convert(amount, src, dst):
+    if not isinstance(amount, (int, float)) or not src or src == dst:
+        return amount
+    if src not in USD_RATE or dst not in USD_RATE:
+        return None
+    return _nice(amount / USD_RATE[src] * USD_RATE[dst])
+
+
 def _prize_id(i, r):
     t = (r or {}).get("type") or "prize"
     v = (r or {}).get("value")
@@ -205,6 +217,9 @@ def refresh_assumption_values(cfg):
             m = re.match(r"^tiers\[(\d+)\]\.(probability|stock_total)$", p)
             if m and int(m.group(1)) < len(tiers):
                 a["value"] = _fmt_num(tiers[int(m.group(1))].get(m.group(2)))
+            m = re.match(r"^tiers\[(\d+)\]\.reward$", p)
+            if m and int(m.group(1)) < len(tiers):
+                a["value"] = ck.reward_label_zh(tiers[int(m.group(1))].get("reward"))
             m = re.match(r"^tiers\[(\d+)\]$", p)
             if m and int(m.group(1)) < len(tiers):
                 t = tiers[int(m.group(1))]
@@ -679,12 +694,36 @@ class Pipeline(object):
         new = copy.deepcopy(base)
         new["source_prompt"] = text
         new["region"] = target["region"]
-        cur = out.get("currency") or target["currency"]
-        for t in new["tiers"]:
-            r = t.get("reward") or {}
-            if r.get("type") in ("coupon", "product"):
-                r["currency"] = target["currency"] if cur != target["currency"] else cur
         A = [a for a in new.get("assumptions") or [] if a.get("path") not in ("time_window", "time_window.timezone", "locales", "default_locale")]
+        # 币种：活动只能用目标站点的币种；需求点名了别的币种就追问，否则按参考汇率换算面值和门槛
+        dst = target["currency"]
+        want = str(out.get("currency") or "").strip().upper()
+        if want in USD_RATE and want != dst:
+            q = "需求要求用 %s，但%s的币种是 %s，活动只能用站点币种。按 %s 设置奖品可以吗？" % (want, target["name_zh"], dst, dst)
+            return {"status": "clarification_required", "config": None, "calls": calls, "questions": [q],
+                    "issues": [{"path": "tiers[*].reward.currency", "type": "conflict", "message": q}],
+                    "validation": {"passed": False, "errors": [q]}}
+        for i, t in enumerate(new["tiers"]):
+            r = t.get("reward") or {}
+            src = r.get("currency")
+            if r.get("type") not in ("coupon", "product") or not src or src == dst:
+                continue
+            nv, nm = _convert(r.get("value"), src, dst), _convert(r.get("min_spend"), src, dst)
+            if nv is None:
+                q = "没有 %s→%s 的参考汇率，第 %d 档奖品在%s应该是多少 %s？" % (src, dst, i + 1, target["name_zh"], dst)
+                return {"status": "clarification_required", "config": None, "calls": calls, "questions": [q],
+                        "issues": [{"path": "tiers[%d].reward" % i, "type": "ambiguous", "message": q}],
+                        "validation": {"passed": False, "errors": [q]}}
+            before = ck.reward_label_zh(r)
+            r["value"], r["currency"] = nv, dst
+            if r.get("min_spend") is not None:
+                r["min_spend"] = nm
+            t["prize_id"] = _prize_id(i, r)
+            A = [a for a in A if a.get("path") != "tiers[%d].reward" % i]
+            A.append({"path": "tiers[%d].reward" % i, "value": ck.reward_label_zh(r),
+                      "reason": "复用到%s，币种由 %s 换成 %s：原「%s」按参考汇率（%s）换算%s并取整，请运营确认"
+                                % (target["name_zh"], src, dst, before, _rate_note(src, dst),
+                                   "面值和门槛" if r.get("min_spend") is not None else "面值")})
         locs = [l for l in (_locale_norm(x) for x in (out.get("locales") or [])) if l]
         if locs:
             new["locales"] = list(dict.fromkeys(locs))

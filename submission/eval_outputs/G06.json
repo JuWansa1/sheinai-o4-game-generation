@@ -77,32 +77,32 @@
     "copy": {
       "en": {
         "title": "New Year Countdown",
-        "subtitle": "A little friend boost can turn into £20 off £39+.",
-        "cta": "Boost my shot",
-        "rules": "Each user gets 1 chance for the whole event, with a win cap of 1. You’ll need 3 friend boosts to play, and the odds plus remaining quantity are shown on the rules page.",
-        "how_to_use": "If you win, your £20 off orders £39+ coupon will appear in Account > Coupons. Add items worth £39 or more at checkout, then select the coupon before paying.",
-        "share_text": "I’m in the New Year Countdown—send me a friend boost and I might unlock £20 off £39+."
+        "subtitle": "Bring 3 friends to boost your chance, then see what the countdown brings.",
+        "cta": "Play now",
+        "rules": "You get 1 chance per user for the whole event, with a win cap of 1. The odds and remaining quantity are shown on the rules page.",
+        "how_to_use": "If you win, your £20 off orders £39+ coupon will be added to your account. Head to Account > Coupons, then use it at checkout on an order of £39 or more.",
+        "share_text": "I’m jumping into the New Year Countdown—bring 3 friends and see if a prize lands for you too."
       }
     },
     "no_prize": {
       "i18n": {
         "en": {
-          "text": "Not a win this time, but your result card can still be handy—keep it and check back later for another try."
+          "text": "No prize this round, but your result card is still worth keeping. Try again later and see what the next countdown brings."
         }
       }
     },
     "theme": {
-      "primary": "#1F4E79",
-      "secondary": "#F4C542",
-      "background": "#FFF8E8",
-      "text": "#1F2937",
-      "style": "festive, upbeat, modern",
+      "primary": "#1E3A8A",
+      "secondary": "#F59E0B",
+      "background": "#F8FAFC",
+      "text": "#0F172A",
+      "style": "fresh festive",
       "motifs": [
-        "countdown clock",
-        "sparkle confetti",
-        "gift tag"
+        "confetti",
+        "spark",
+        "countdown circles"
       ],
-      "font_hint": "clean sans serif",
+      "font_hint": "clean sans-serif",
       "rtl": false
     },
     "ai": {

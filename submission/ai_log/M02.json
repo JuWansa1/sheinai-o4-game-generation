@@ -3,10 +3,10 @@
   "input_text": "G07 新加坡导购测试正在进行中，现在把每人基础参与机会从 1 次改为 2 次。",
   "calls": [
     {
-      "called_at": "2026-12-03T04:16:48-08:00",
+      "called_at": "2026-12-03T05:01:49-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "change_list",
-      "raw_output": "{\"ops\":[{\"op\":\"set\",\"path\":\"limits.per_user_draws\",\"value\":2}],\"summary_zh\":\"将每人基础参与机会从 1 次调整为 2 次。\",\"questions\":[]}"
+      "raw_output": "{\"ops\":[{\"op\":\"set\",\"path\":\"limits.per_user_draws\",\"value\":2}],\"summary_zh\":\"将每人基础参与机会从 1 次改为 2 次。\",\"questions\":[]}"
     }
   ],
   "validation": {
@@ -20,5 +20,5 @@
     "活动进行中修改在真实服务上执行：导入 G07（时间窗口临时覆盖当前时间）→ 130 次成功参与 → 快照 → 一句话修改 → 二次确认 → 审批 → 热更新发布 → 快照；输出的 config 是把同一份改动清单应用到 G07 原配置的结果（时间窗口保持 G07 原值）"
   ],
   "output_file": "eval_outputs/M02.json",
-  "output_sha256": "978e7f805114501a9d32a7b27b318e79025354029bc063099f54909344516f3e"
+  "output_sha256": "33da4f3f257730021840c47d9890b4672413c58551e8d1158732316b0a3b1b11"
 }

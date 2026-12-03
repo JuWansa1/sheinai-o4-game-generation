@@ -3,16 +3,16 @@
   "input_text": "澳大利亚站年中清仓做一个转盘活动，奖品分两档：10 澳元券 300 张、免邮 1500 张，每人整场 5 次机会，不限中奖次数，活动从 6 月 15 日到 6 月 21 日，悉尼时间，英语。",
   "calls": [
     {
-      "called_at": "2026-12-03T04:16:13-08:00",
+      "called_at": "2026-12-03T05:01:15-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "extract_slots",
       "raw_output": "{\n  \"sites\": [\n    {\n      \"region\": \"AU\",\n      \"said\": \"澳大利亚站\"\n    }\n  ],\n  \"gameplay\": \"wheel\",\n  \"event\": \"年中清仓\",\n  \"locales\": [\n    \"en\"\n  ],\n  \"default_locale\": \"en\",\n  \"timezone\": \"Australia/Sydney\",\n  \"start\": {\n    \"date\": \"2026-06-15\",\n    \"time\": null\n  },\n  \"end\": {\n    \"date\": \"2026-06-21\",\n    \"time\": null\n  },\n  \"per_user_draws\": 5,\n  \"draws_scope\": \"whole\",\n  \"per_user_wins\": null,\n  \"wins_unlimited\": true,\n  \"tier_count\": 2,\n  \"tier_order\": \"explicit\",\n  \"tiers\": [\n    {\n      \"label\": \"10 澳元券\",\n      \"reward_type\": \"coupon\",\n      \"value\": 10,\n      \"currency\": \"AUD\",\n      \"min_spend\": null,\n      \"stock_total\": 300,\n      \"probability\": null\n    },\n    {\n      \"label\": \"免邮\",\n      \"reward_type\": \"free_shipping\",\n      \"value\": 1,\n      \"currency\": null,\n      \"min_spend\": null,\n      \"stock_total\": 1500,\n      \"probability\": null\n    }\n  ],\n  \"gameplay_rules\": {},\n  \"style\": null,\n  \"budget\": null\n}"
     },
     {
-      "called_at": "2026-12-03T04:16:17-08:00",
+      "called_at": "2026-12-03T05:01:19-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "write_copy",
-      "raw_output": "{\"copy\":{\"en\":{\"title\":\"Mid-Year Clearance Lucky Wheel\",\"subtitle\":\"Spin for a little extra on your next order.\",\"cta\":\"Spin now\",\"rules\":\"You get 5 chances for the whole event, and there’s no win cap during Mid-Year Clearance. Odds and remaining quantities are public on the rules page.\",\"how_to_use\":\"If you win the A$10 coupon, it will land in Account > Coupons and can be used at checkout on orders A$19+ before it expires. If you win free shipping, it will be applied at checkout when available.\",\"share_text\":\"I’m spinning the Mid-Year Clearance wheel on AU — wish me luck!\"}},\"no_prize\":{\"en\":\"Not a win this time — keep your result card and try again later during the event.\"},\"tier_names\":{\"T1_COUPON_10\":{\"en\":\"A$10 coupon\"},\"T2_FREESHIP\":{\"en\":\"Free shipping\"}},\"theme\":{\"style\":\"fresh, playful clearance\",\"primary\":\"#FF7A45\",\"secondary\":\"#FFD666\",\"background\":\"#FFF7ED\",\"text\":\"#2B2B2B\",\"motifs\":[\"wheel\",\"sparkles\",\"sale tags\"],\"font_hint\":\"rounded sans\"}}"
+      "raw_output": "{\n  \"copy\": {\n    \"en\": {\n      \"title\": \"Spin the Mid-Year Clearance Wheel\",\n      \"subtitle\": \"You've got 5 chances across the event, from 2026-06-15 to 2026-06-21 (Australia/Sydney).\",\n      \"cta\": \"Spin now\",\n      \"rules\": \"Each user gets 5 chances for the whole event, with no daily reset. There’s no win cap, and the odds plus remaining quantities are shown on the rules page.\",\n      \"how_to_use\": \"If you land a coupon, it goes to your Account and can be applied at checkout on eligible orders of A$19+.\",\n      \"share_text\": \"I just spun the Mid-Year Clearance Wheel — your turn to try!\"\n    }\n  },\n  \"no_prize\": {\n    \"en\": \"No prize this spin — keep your result card and try again later in the event.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_10\": {\n      \"en\": \"A$10 coupon\"\n    },\n    \"T2_FREESHIP\": {\n      \"en\": \"Free shipping\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"bright retail promo, light and playful\",\n    \"primary\": \"#FF6B6B\",\n    \"secondary\": \"#FFD166\",\n    \"background\": \"#FFF8F1\",\n    \"text\": \"#2B2B2B\",\n    \"motifs\": [\"wheel\", \"sparkles\", \"confetti\", \"shopping bag\"],\n    \"font_hint\": \"rounded sans-serif\"\n  }\n}"
     }
   ],
   "validation": {
@@ -24,5 +24,5 @@
   },
   "notes": [],
   "output_file": "eval_outputs/G05.json",
-  "output_sha256": "c3b79359cacc8addc9e6877f0a1a69a072734c646f373774c4cc028f89c33519"
+  "output_sha256": "6995dd1505496dea0211ec955b96408de82d0a9a495b822f3e8323c166eef05f"
 }

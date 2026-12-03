@@ -26,40 +26,40 @@
     },
     "tiers": [
       {
-        "prize_id": "T1_COUPON_50",
+        "prize_id": "T1_COUPON_190",
         "probability": 0.01,
         "stock_total": 100,
         "reward": {
           "type": "coupon",
-          "value": 50,
+          "value": 190,
           "currency": "SAR",
-          "min_spend": 99
+          "min_spend": 370
         },
         "i18n": {
           "ar": {
-            "name": "قسيمة 50 SAR"
+            "name": "قسيمة 190 ريال سعودي"
           },
           "en": {
-            "name": "50 SAR coupon"
+            "name": "190 SAR coupon"
           }
         }
       },
       {
-        "prize_id": "T2_COUPON_15",
+        "prize_id": "T2_COUPON_56",
         "probability": 0.05,
         "stock_total": 500,
         "reward": {
           "type": "coupon",
-          "value": 15,
+          "value": 56,
           "currency": "SAR",
-          "min_spend": 29
+          "min_spend": 110
         },
         "i18n": {
           "ar": {
-            "name": "قسيمة 15 SAR"
+            "name": "قسيمة 56 ريال سعودي"
           },
           "en": {
-            "name": "15 SAR coupon"
+            "name": "56 SAR coupon"
           }
         }
       },
@@ -112,8 +112,18 @@
       },
       {
         "path": "tiers[*].reward.min_spend",
-        "value": "99 / 29 / — / —",
+        "value": "370 / 110 / — / —",
         "reason": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）"
+      },
+      {
+        "path": "tiers[0].reward",
+        "value": "190 沙特里亚尔券（满 370 可用）",
+        "reason": "复用到沙特阿拉伯站，币种由 USD 换成 SAR：原「50 美元券（满 99 可用）」按参考汇率（1 USD ≈ 3.75 SAR）换算面值和门槛并取整，请运营确认"
+      },
+      {
+        "path": "tiers[1].reward",
+        "value": "56 沙特里亚尔券（满 110 可用）",
+        "reason": "复用到沙特阿拉伯站，币种由 USD 换成 SAR：原「15 美元券（满 29 可用）」按参考汇率（1 USD ≈ 3.75 SAR）换算面值和门槛并取整，请运营确认"
       },
       {
         "path": "default_locale",
@@ -138,45 +148,44 @@
     },
     "copy": {
       "ar": {
-        "title": "لفّ الحظ في التخفيضات السنوية",
-        "subtitle": "عندك 3 فرص خلال الفعالية من 2026-11-20 إلى 2026-12-05. جرب اللفة وشوف حظك.",
+        "title": "لفّة الحظ مع تخفيضات نهاية السنة",
+        "subtitle": "جرّب حظك على عجلة الحظ خلال 20 نوفمبر إلى 5 ديسمبر 2026",
         "cta": "لفّ الآن",
-        "rules": "لكل مستخدم 3 فرص طوال الفعالية، والحد الأقصى للفوز 1. احتمالات الفوز والكميات المتبقية معروضة بوضوح في صفحة القواعد.",
-        "how_to_use": "إذا ربحت قسيمة، ستجدها في الحساب > القسائم. استخدمها عند الدفع على طلبات تطابق الحد الأدنى للشراء المذكور مع القسيمة.",
-        "share_text": "لفّ عجلة الحظ في Year-End Sale وشوف إذا يطلع لك واحد من الجوائز المتاحة."
+        "rules": "لك 3 فرص خلال فترة الحدث كاملة، ويمكنك الفوز مرة واحدة كحد أقصى. نسب الفوز والكميات المتبقية ظاهرة للجميع في صفحة القواعد.",
+        "how_to_use": "إذا ربحت قسيمة، ستظهر في حسابك > القسائم، وتُستخدم عند الدفع إذا وصلت قيمة الطلب إلى الحد الأدنى المذكور. أما النقاط أو الشحن المجاني فسيُضافان إلى حسابك تلقائيًا وفق نوع الجائزة.",
+        "share_text": "لفّ عجلة الحظ مع تخفيضات نهاية السنة—يمكن تطلع لك قسيمة، شحن مجاني، أو نقاط."
       },
       "en": {
-        "title": "Spin the wheel for Year-End Sale",
-        "subtitle": "You’ve got 3 chances during 2026-11-20 to 2026-12-05. Give the wheel a spin and see what lands.",
+        "title": "Spin for Year-End surprises",
+        "subtitle": "Try your luck on the wheel from Nov 20 to Dec 5, 2026",
         "cta": "Spin now",
-        "rules": "Each user gets 3 chances for the whole event, with a win cap of 1. Odds and remaining quantities are public on the rules page.",
-        "how_to_use": "If you win a coupon, it will show up in Account > Coupons. Apply it at checkout on eligible orders that meet the coupon’s minimum spend.",
-        "share_text": "Spin the Year-End Sale wheel and see if one of the listed prizes lands for you."
+        "rules": "You get 3 chances for the full event, and you can win at most once. Win odds and remaining stock are public on the rules page.",
+        "how_to_use": "If you win a coupon, it will appear in Account > Coupons and can be used at checkout when your order meets the minimum spend. Points and free shipping will be added to your account automatically based on the prize type.",
+        "share_text": "Spin the Year-End Sale wheel—your turn could land on a coupon, free shipping, or points."
       }
     },
     "no_prize": {
       "i18n": {
         "ar": {
-          "text": "ما صار لك هذا الدور، ولا يزال عندك فرصة لاحقًا خلال الفعالية. احتفظ ببطاقة النتيجة وارجع جرّب مرة ثانية."
+          "text": "هذه اللفة ما طلّعت لك جائزة هذه المرة—احتفظ ببطاقة النتيجة، وقد تعود المحاولة لاحقًا."
         },
         "en": {
-          "text": "No prize this time, but you can try again later during the event. Keep your result card and spin again when you’re ready."
+          "text": "No prize this time—save your result card and try again later."
         }
       }
     },
     "theme": {
-      "primary": "#C89B3C",
-      "secondary": "#8B1E3F",
-      "background": "#FFF7ED",
+      "primary": "#C98A2E",
+      "secondary": "#7A3EF0",
+      "background": "#FFF7EA",
       "text": "#1F1A17",
-      "style": "festive year-end fashion promo, lucky wheel",
+      "style": "festive, premium, playful",
       "motifs": [
         "sparkles",
-        "wheel",
-        "confetti",
-        "shopping bags"
+        "wheel segments",
+        "gift ribbons"
       ],
-      "font_hint": "clean modern sans-serif",
+      "font_hint": "modern sans-serif with clean Arabic support",
       "rtl": true
     },
     "ai": {
@@ -210,19 +219,44 @@
       "after": "SA"
     },
     {
+      "path": "tiers[0].prize_id",
+      "before": "T1_COUPON_50",
+      "after": "T1_COUPON_190"
+    },
+    {
+      "path": "tiers[0].reward.value",
+      "before": 50,
+      "after": 190
+    },
+    {
       "path": "tiers[0].reward.currency",
       "before": "USD",
       "after": "SAR"
     },
     {
+      "path": "tiers[0].reward.min_spend",
+      "before": 99,
+      "after": 370
+    },
+    {
       "path": "tiers[0].i18n.ar.name",
       "before": "كوبون 50 دولار",
-      "after": "قسيمة 50 SAR"
+      "after": "قسيمة 190 ريال سعودي"
     },
     {
       "path": "tiers[0].i18n.en.name",
       "before": "USD 50 coupon",
-      "after": "50 SAR coupon"
+      "after": "190 SAR coupon"
+    },
+    {
+      "path": "tiers[1].prize_id",
+      "before": "T2_COUPON_15",
+      "after": "T2_COUPON_56"
+    },
+    {
+      "path": "tiers[1].reward.value",
+      "before": 15,
+      "after": 56
     },
     {
       "path": "tiers[1].reward.currency",
@@ -230,14 +264,19 @@
       "after": "SAR"
     },
     {
+      "path": "tiers[1].reward.min_spend",
+      "before": 29,
+      "after": 110
+    },
+    {
       "path": "tiers[1].i18n.ar.name",
       "before": "كوبون 15 دولار",
-      "after": "قسيمة 15 SAR"
+      "after": "قسيمة 56 ريال سعودي"
     },
     {
       "path": "tiers[1].i18n.en.name",
       "before": "USD 15 coupon",
-      "after": "15 SAR coupon"
+      "after": "56 SAR coupon"
     },
     {
       "path": "assumptions[0].path",
@@ -277,7 +316,7 @@
     {
       "path": "assumptions[2].value",
       "before": "0.01 / 0.05 / 0.15 / 0.3",
-      "after": "99 / 29 / — / —"
+      "after": "370 / 110 / — / —"
     },
     {
       "path": "assumptions[2].reason",
@@ -287,32 +326,50 @@
     {
       "path": "assumptions[3].path",
       "before": "tiers[*].stock_total",
-      "after": "default_locale"
+      "after": "tiers[0].reward"
     },
     {
       "path": "assumptions[3].value",
       "before": "100 / 500 / 1500 / 3000",
-      "after": "ar"
+      "after": "190 沙特里亚尔券（满 370 可用）"
     },
     {
       "path": "assumptions[3].reason",
       "before": "需求没给库存：按预估 10000 次参与 × 各档概率估算，库存与概率匹配",
-      "after": "需求要求 ar、en，未指定默认语言，按沙特阿拉伯站主语言补全"
+      "after": "复用到沙特阿拉伯站，币种由 USD 换成 SAR：原「50 美元券（满 99 可用）」按参考汇率（1 USD ≈ 3.75 SAR）换算面值和门槛并取整，请运营确认"
     },
     {
       "path": "assumptions[4].path",
       "before": "tiers[*].reward.min_spend",
-      "after": "time_window"
+      "after": "tiers[1].reward"
     },
     {
       "path": "assumptions[4].value",
       "before": "99 / 29 / — / —",
-      "after": "2026-11-20T00:00:00+03:00 ~ 2026-12-05T23:59:59+03:00（Asia/Riyadh）"
+      "after": "56 沙特里亚尔券（满 110 可用）"
     },
     {
       "path": "assumptions[4].reason",
       "before": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）",
-      "after": "复用时：时区按沙特阿拉伯站默认时区 Asia/Riyadh；日期与时刻沿用原活动的当地时间"
+      "after": "复用到沙特阿拉伯站，币种由 USD 换成 SAR：原「15 美元券（满 29 可用）」按参考汇率（1 USD ≈ 3.75 SAR）换算面值和门槛并取整，请运营确认"
+    },
+    {
+      "path": "assumptions[5]",
+      "before": null,
+      "after": {
+        "path": "default_locale",
+        "value": "ar",
+        "reason": "需求要求 ar、en，未指定默认语言，按沙特阿拉伯站主语言补全"
+      }
+    },
+    {
+      "path": "assumptions[6]",
+      "before": null,
+      "after": {
+        "path": "time_window",
+        "value": "2026-11-20T00:00:00+03:00 ~ 2026-12-05T23:59:59+03:00（Asia/Riyadh）",
+        "reason": "复用时：时区按沙特阿拉伯站默认时区 Asia/Riyadh；日期与时刻沿用原活动的当地时间"
+      }
     },
     {
       "path": "meta.reused_from",
@@ -322,111 +379,106 @@
     {
       "path": "copy.ar.title",
       "before": "دوّر حظك في عرض نهاية السنة",
-      "after": "لفّ الحظ في التخفيضات السنوية"
+      "after": "لفّة الحظ مع تخفيضات نهاية السنة"
     },
     {
       "path": "copy.ar.subtitle",
-      "before": "عندك 3 محاولات طوال فترة الفعالية من 2026-11-20 إلى 2026-12-05.",
-      "after": "عندك 3 فرص خلال الفعالية من 2026-11-20 إلى 2026-12-05. جرب اللفة وشوف حظك."
-    },
-    {
-      "path": "copy.ar.cta",
-      "before": "جرّب الآن",
-      "after": "لفّ الآن"
+      "before": "عندك 3 فرص خلال الفترة 2026-11-20 إلى 2026-12-05 (Asia/Riyadh) — لفة خفيفة، ومفاجأة ممكنة.",
+      "after": "جرّب حظك على عجلة الحظ خلال 20 نوفمبر إلى 5 ديسمبر 2026"
     },
     {
       "path": "copy.ar.rules",
-      "before": "لك 3 فرص طوال الفعالية، ويمكنك الفوز بحدّ أقصى مرة واحدة فقط. نسب الفوز والكميات المتبقية ظاهرة للجميع في صفحة القواعد.",
-      "after": "لكل مستخدم 3 فرص طوال الفعالية، والحد الأقصى للفوز 1. احتمالات الفوز والكميات المتبقية معروضة بوضوح في صفحة القواعد."
+      "before": "لك 3 فرص فقط طوال الحدث، والحد الأقصى لجائزة رابحة واحدة لكل مستخدم. نسب الفوز والكميات المتبقية ظاهرة للجميع في صفحة القواعد.",
+      "after": "لك 3 فرص خلال فترة الحدث كاملة، ويمكنك الفوز مرة واحدة كحد أقصى. نسب الفوز والكميات المتبقية ظاهرة للجميع في صفحة القواعد."
     },
     {
       "path": "copy.ar.how_to_use",
-      "before": "إذا فزت بكوبون، ستجده في حسابك > الكوبونات، ويُطبَّق عند الدفع بحسب الحد الأدنى للطلب المذكور. أما الشحن المجاني أو النقاط فستظهر في حسابك تلقائيًا حسب نوع الجائزة.",
-      "after": "إذا ربحت قسيمة، ستجدها في الحساب > القسائم. استخدمها عند الدفع على طلبات تطابق الحد الأدنى للشراء المذكور مع القسيمة."
+      "before": "إذا ربحت كوبونًا، سيظهر في الحساب > الكوبونات، ويُطبَّق عند الدفع على الطلبات التي تطابق الحد الأدنى المذكور. الشحن المجاني أو النقاط تُضاف تلقائيًا إلى الحساب حسب الجائزة.",
+      "after": "إذا ربحت قسيمة، ستظهر في حسابك > القسائم، وتُستخدم عند الدفع إذا وصلت قيمة الطلب إلى الحد الأدنى المذكور. أما النقاط أو الشحن المجاني فسيُضافان إلى حسابك تلقائيًا وفق نوع الجائزة."
     },
     {
       "path": "copy.ar.share_text",
-      "before": "لفّ الحظ معي في عرض نهاية السنة — يمكن تكون الجولة الجاية هي الحظ!",
-      "after": "لفّ عجلة الحظ في Year-End Sale وشوف إذا يطلع لك واحد من الجوائز المتاحة."
+      "before": "لفّة سريعة، وممكن تطلع لك مفاجأة لطيفة من عرض نهاية السنة.",
+      "after": "لفّ عجلة الحظ مع تخفيضات نهاية السنة—يمكن تطلع لك قسيمة، شحن مجاني، أو نقاط."
     },
     {
       "path": "copy.en.title",
-      "before": "Spin into the Year-End Sale",
-      "after": "Spin the wheel for Year-End Sale"
+      "before": "Spin for your Year-End Sale surprise",
+      "after": "Spin for Year-End surprises"
     },
     {
       "path": "copy.en.subtitle",
-      "before": "You’ve got 3 chances during 2026-11-20 to 2026-12-05.",
-      "after": "You’ve got 3 chances during 2026-11-20 to 2026-12-05. Give the wheel a spin and see what lands."
+      "before": "You get 3 chances from 2026-11-20 to 2026-12-05 (Asia/Riyadh) — quick spin, possible treat.",
+      "after": "Try your luck on the wheel from Nov 20 to Dec 5, 2026"
     },
     {
       "path": "copy.en.rules",
-      "before": "You have 3 chances for the whole event, and you can win at most 1 prize. Odds and remaining quantities are public on the rules page.",
-      "after": "Each user gets 3 chances for the whole event, with a win cap of 1. Odds and remaining quantities are public on the rules page."
+      "before": "You have 3 chances for the full event, and each user can win up to 1 prize. The odds and remaining quantities are public on the rules page.",
+      "after": "You get 3 chances for the full event, and you can win at most once. Win odds and remaining stock are public on the rules page."
     },
     {
       "path": "copy.en.how_to_use",
-      "before": "If you win a coupon, it will land in Account > Coupons and apply at checkout once the minimum spend is met. Free shipping or points will be added to your account automatically, depending on the prize.",
-      "after": "If you win a coupon, it will show up in Account > Coupons. Apply it at checkout on eligible orders that meet the coupon’s minimum spend."
+      "before": "If you win a coupon, it will land in Account > Coupons and apply at checkout for orders that meet the minimum spend. Free shipping or points are added to your account automatically, depending on the prize.",
+      "after": "If you win a coupon, it will appear in Account > Coupons and can be used at checkout when your order meets the minimum spend. Points and free shipping will be added to your account automatically based on the prize type."
     },
     {
       "path": "copy.en.share_text",
-      "before": "Spinning with me in the Year-End Sale — maybe the next round is yours.",
-      "after": "Spin the Year-End Sale wheel and see if one of the listed prizes lands for you."
+      "before": "A quick spin might land you a nice Year-End Sale surprise.",
+      "after": "Spin the Year-End Sale wheel—your turn could land on a coupon, free shipping, or points."
     },
     {
       "path": "no_prize.i18n.ar.text",
-      "before": "لا حظ هذه المرة، لكن احتفظ ببطاقة النتيجة وارجع لاحقًا — قد تكون الجولة التالية أفضل.",
-      "after": "ما صار لك هذا الدور، ولا يزال عندك فرصة لاحقًا خلال الفعالية. احتفظ ببطاقة النتيجة وارجع جرّب مرة ثانية."
+      "before": "ما طلع لك شيء هذه المرة، لكن نتيجتك محفوظة — جرّب مرة أخرى لاحقًا، أو احتفظ ببطاقة النتيجة لخطوتك التالية.",
+      "after": "هذه اللفة ما طلّعت لك جائزة هذه المرة—احتفظ ببطاقة النتيجة، وقد تعود المحاولة لاحقًا."
     },
     {
       "path": "no_prize.i18n.en.text",
-      "before": "No luck this round, but keep your result card and come back later — the next spin could be better.",
-      "after": "No prize this time, but you can try again later during the event. Keep your result card and spin again when you’re ready."
+      "before": "No prize this time, but your result card is saved — try again later, or keep it handy for your next step.",
+      "after": "No prize this time—save your result card and try again later."
     },
     {
       "path": "theme.primary",
-      "before": "#C48A3A",
-      "after": "#C89B3C"
+      "before": "#E85D3F",
+      "after": "#C98A2E"
     },
     {
       "path": "theme.secondary",
-      "before": "#7A4E2D",
-      "after": "#8B1E3F"
+      "before": "#FFB347",
+      "after": "#7A3EF0"
     },
     {
       "path": "theme.background",
-      "before": "#FFF7EF",
-      "after": "#FFF7ED"
+      "before": "#FFF7F1",
+      "after": "#FFF7EA"
     },
     {
       "path": "theme.text",
-      "before": "#2B1B14",
+      "before": "#2B1F1A",
       "after": "#1F1A17"
     },
     {
       "path": "theme.style",
-      "before": "festive, modern, playful",
-      "after": "festive year-end fashion promo, lucky wheel"
+      "before": "festive modern retail",
+      "after": "festive, premium, playful"
     },
     {
       "path": "theme.motifs",
       "before": [
         "lucky wheel",
         "sparkles",
-        "gift confetti"
+        "confetti",
+        "gift tags"
       ],
       "after": [
         "sparkles",
-        "wheel",
-        "confetti",
-        "shopping bags"
+        "wheel segments",
+        "gift ribbons"
       ]
     },
     {
       "path": "theme.font_hint",
-      "before": "clean rounded sans-serif",
-      "after": "clean modern sans-serif"
+      "before": "clean rounded sans for English; modern readable Arabic sans with friendly weight",
+      "after": "modern sans-serif with clean Arabic support"
     }
   ],
   "manual_edits": [],

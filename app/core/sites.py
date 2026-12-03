@@ -41,6 +41,11 @@ CURRENCY_SYMBOL = {"USD": "$", "AUD": "A$", "BRL": "R$", "CAD": "C$", "EUR": "�
                    "MXN": "MX$", "SGD": "S$", "INR": "₹", "KRW": "₩"}
 RTL_LANGS = {"ar", "he", "fa", "ur"}
 
+#汇率
+USD_RATE = {"USD": 1.0, "EUR": 0.86, "GBP": 0.74, "JPY": 150.0, "KRW": 1400.0, "IDR": 16500.0, "INR": 88.0,
+            "AUD": 1.52, "CAD": 1.38, "BRL": 5.4, "MXN": 18.5, "PLN": 3.65, "SEK": 9.4, "SGD": 1.29,
+            "THB": 32.5, "SAR": 3.75, "AED": 3.6725, "CNY": 7.1}
+
 
 def norm_region(code):
     if not code:

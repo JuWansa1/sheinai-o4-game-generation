@@ -3,22 +3,22 @@
   "input_text": "把 G01 的中东转盘复制一份给沙特阿拉伯站，币种换成沙特里亚尔，时间和次数保持不变，阿拉伯语和英语。",
   "calls": [
     {
-      "called_at": "2026-12-03T04:16:49-08:00",
+      "called_at": "2026-12-03T05:01:51-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "route_intent",
       "raw_output": "{\"kind\":\"reuse\"}"
     },
     {
-      "called_at": "2026-12-03T04:16:50-08:00",
+      "called_at": "2026-12-03T05:01:52-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "reuse_params",
-      "raw_output": "{\n  \"target_sites\": [\n    {\n      \"region\": \"SA\",\n      \"said\": \"沙特阿拉伯站\"\n    }\n  ],\n  \"currency\": \"SAR\",\n  \"locales\": [\n    \"ar\",\n    \"en\"\n  ],\n  \"timezone\": null,\n  \"start\": null,\n  \"end\": null,\n  \"event\": null,\n  \"keep_time\": true,\n  \"keep_limits\": true,\n  \"other_changes_zh\": null\n}"
+      "raw_output": "{\"target_sites\":[{\"region\":\"SA\",\"said\":\"沙特阿拉伯站\"}],\"currency\":\"SAR\",\"locales\":[\"ar\",\"en\"],\"timezone\":null,\"start\":null,\"end\":null,\"event\":null,\"keep_time\":true,\"keep_limits\":true,\"other_changes_zh\":\"币种换成沙特里亚尔\"}"
     },
     {
-      "called_at": "2026-12-03T04:16:53-08:00",
+      "called_at": "2026-12-03T05:01:55-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "write_copy",
-      "raw_output": "{\n  \"copy\": {\n    \"ar\": {\n      \"title\": \"لفّ الحظ في التخفيضات السنوية\",\n      \"subtitle\": \"عندك 3 فرص خلال الفعالية من 2026-11-20 إلى 2026-12-05. جرب اللفة وشوف حظك.\",\n      \"cta\": \"لفّ الآن\",\n      \"rules\": \"لكل مستخدم 3 فرص طوال الفعالية، والحد الأقصى للفوز 1. احتمالات الفوز والكميات المتبقية معروضة بوضوح في صفحة القواعد.\",\n      \"how_to_use\": \"إذا ربحت قسيمة، ستجدها في الحساب > القسائم. استخدمها عند الدفع على طلبات تطابق الحد الأدنى للشراء المذكور مع القسيمة.\",\n      \"share_text\": \"لفّ عجلة الحظ في Year-End Sale وشوف إذا يطلع لك واحد من الجوائز المتاحة.\"\n    },\n    \"en\": {\n      \"title\": \"Spin the wheel for Year-End Sale\",\n      \"subtitle\": \"You’ve got 3 chances during 2026-11-20 to 2026-12-05. Give the wheel a spin and see what lands.\",\n      \"cta\": \"Spin now\",\n      \"rules\": \"Each user gets 3 chances for the whole event, with a win cap of 1. Odds and remaining quantities are public on the rules page.\",\n      \"how_to_use\": \"If you win a coupon, it will show up in Account > Coupons. Apply it at checkout on eligible orders that meet the coupon’s minimum spend.\",\n      \"share_text\": \"Spin the Year-End Sale wheel and see if one of the listed prizes lands for you.\"\n    }\n  },\n  \"no_prize\": {\n    \"ar\": \"ما صار لك هذا الدور، ولا يزال عندك فرصة لاحقًا خلال الفعالية. احتفظ ببطاقة النتيجة وارجع جرّب مرة ثانية.\",\n    \"en\": \"No prize this time, but you can try again later during the event. Keep your result card and spin again when you’re ready.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_50\": {\n      \"ar\": \"قسيمة 50 SAR\",\n      \"en\": \"50 SAR coupon\"\n    },\n    \"T2_COUPON_15\": {\n      \"ar\": \"قسيمة 15 SAR\",\n      \"en\": \"15 SAR coupon\"\n    },\n    \"T3_FREESHIP\": {\n      \"ar\": \"شحن مجاني\",\n      \"en\": \"Free shipping\"\n    },\n    \"T4_POINTS_100\": {\n      \"ar\": \"100 نقطة\",\n      \"en\": \"100 points\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"festive year-end fashion promo, lucky wheel\",\n    \"primary\": \"#C89B3C\",\n    \"secondary\": \"#8B1E3F\",\n    \"background\": \"#FFF7ED\",\n    \"text\": \"#1F1A17\",\n    \"motifs\": [\"sparkles\", \"wheel\", \"confetti\", \"shopping bags\"],\n    \"font_hint\": \"clean modern sans-serif\"\n  }\n}"
+      "raw_output": "{\n  \"copy\": {\n    \"ar\": {\n      \"title\": \"لفّة الحظ مع تخفيضات نهاية السنة\",\n      \"subtitle\": \"جرّب حظك على عجلة الحظ خلال 20 نوفمبر إلى 5 ديسمبر 2026\",\n      \"cta\": \"لفّ الآن\",\n      \"rules\": \"لك 3 فرص خلال فترة الحدث كاملة، ويمكنك الفوز مرة واحدة كحد أقصى. نسب الفوز والكميات المتبقية ظاهرة للجميع في صفحة القواعد.\",\n      \"how_to_use\": \"إذا ربحت قسيمة، ستظهر في حسابك > القسائم، وتُستخدم عند الدفع إذا وصلت قيمة الطلب إلى الحد الأدنى المذكور. أما النقاط أو الشحن المجاني فسيُضافان إلى حسابك تلقائيًا وفق نوع الجائزة.\",\n      \"share_text\": \"لفّ عجلة الحظ مع تخفيضات نهاية السنة—يمكن تطلع لك قسيمة، شحن مجاني، أو نقاط.\"\n    },\n    \"en\": {\n      \"title\": \"Spin for Year-End surprises\",\n      \"subtitle\": \"Try your luck on the wheel from Nov 20 to Dec 5, 2026\",\n      \"cta\": \"Spin now\",\n      \"rules\": \"You get 3 chances for the full event, and you can win at most once. Win odds and remaining stock are public on the rules page.\",\n      \"how_to_use\": \"If you win a coupon, it will appear in Account > Coupons and can be used at checkout when your order meets the minimum spend. Points and free shipping will be added to your account automatically based on the prize type.\",\n      \"share_text\": \"Spin the Year-End Sale wheel—your turn could land on a coupon, free shipping, or points.\"\n    }\n  },\n  \"no_prize\": {\n    \"ar\": \"هذه اللفة ما طلّعت لك جائزة هذه المرة—احتفظ ببطاقة النتيجة، وقد تعود المحاولة لاحقًا.\",\n    \"en\": \"No prize this time—save your result card and try again later.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_190\": {\n      \"ar\": \"قسيمة 190 ريال سعودي\",\n      \"en\": \"190 SAR coupon\"\n    },\n    \"T2_COUPON_56\": {\n      \"ar\": \"قسيمة 56 ريال سعودي\",\n      \"en\": \"56 SAR coupon\"\n    },\n    \"T3_FREESHIP\": {\n      \"ar\": \"شحن مجاني\",\n      \"en\": \"Free shipping\"\n    },\n    \"T4_POINTS_100\": {\n      \"ar\": \"100 نقطة\",\n      \"en\": \"100 points\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"festive, premium, playful\",\n    \"primary\": \"#C98A2E\",\n    \"secondary\": \"#7A3EF0\",\n    \"background\": \"#FFF7EA\",\n    \"text\": \"#1F1A17\",\n    \"motifs\": [\n      \"sparkles\",\n      \"wheel segments\",\n      \"gift ribbons\"\n    ],\n    \"font_hint\": \"modern sans-serif with clean Arabic support\"\n  }\n}"
     }
   ],
   "validation": {
@@ -30,5 +30,5 @@
   },
   "notes": [],
   "output_file": "eval_outputs/M03.json",
-  "output_sha256": "93bf1619d39c40a0daa91aed13eeef88141d7174e14c4ed50f370c20fe3a564b"
+  "output_sha256": "b1607e40ba629b671ef2c8c2219019af8181d2751084d64c2d01ac4fd3983b9b"
 }

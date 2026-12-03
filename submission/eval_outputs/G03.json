@@ -109,33 +109,33 @@
     },
     "copy": {
       "en": {
-        "title": "Black Friday Scratch Card",
-        "subtitle": "Scratch for a shot at a Black Friday surprise, Nov 27–30.",
+        "title": "Black Friday scratch card",
+        "subtitle": "Two scratches a day, one prize max — try your luck and see what pops up.",
         "cta": "Scratch now",
-        "rules": "You get 2 chances per day, and chances reset daily. You can win up to 1 prize total; odds and remaining quantities are posted on the rules page.",
-        "how_to_use": "If you win a coupon, it will show in Account > Coupons and can be used at checkout on eligible orders that meet the minimum spend. Free shipping is applied to eligible checkout orders automatically from your account perks.",
-        "share_text": "I just scratched my Black Friday card—your turn ✨"
+        "rules": "You get 2 chances per user each day, and chances reset daily. You can win up to 1 prize total; the odds and remaining quantities are shown on the rules page.",
+        "how_to_use": "If you win a coupon, it will appear in Account > Coupons and can be applied at checkout when your order meets the minimum spend. Free shipping is added to your account and applies automatically at checkout.",
+        "share_text": "I just scratched my Black Friday card — your turn to try!"
       }
     },
     "no_prize": {
       "i18n": {
         "en": {
-          "text": "No win this time—keep your result card handy and try again later for another scratch."
+          "text": "No win this round — keep your result card and try again later."
         }
       }
     },
     "theme": {
       "primary": "#111111",
-      "secondary": "#FF8A00",
-      "background": "#F5F1EA",
-      "text": "#1A1A1A",
-      "style": "dark festive retail",
+      "secondary": "#FF4D4F",
+      "background": "#FFF7F0",
+      "text": "#1F1F1F",
+      "style": "Black Friday promo",
       "motifs": [
-        "scratch-card shimmer",
-        "gift box spark",
-        "sale-tag confetti"
+        "scratch card shimmer",
+        "bold sale stripes",
+        "confetti sparks"
       ],
-      "font_hint": "clean sans-serif",
+      "font_hint": "Clean sans serif, bold for title and CTA",
       "rtl": false
     },
     "ai": {

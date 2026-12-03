@@ -25,18 +25,18 @@
     },
     "tiers": [
       {
-        "prize_id": "T1_COUPON_10",
+        "prize_id": "T1_COUPON_6",
         "probability": 0.05,
         "stock_total": 300,
         "reward": {
           "type": "coupon",
-          "value": 10,
+          "value": 6,
           "currency": "EUR",
-          "min_spend": 19
+          "min_spend": 11
         },
         "i18n": {
           "en": {
-            "name": "€10 coupon"
+            "name": "€6 coupon"
           }
         }
       },
@@ -50,7 +50,7 @@
         },
         "i18n": {
           "en": {
-            "name": "Free shipping"
+            "name": "1x Free shipping"
           }
         }
       }
@@ -64,8 +64,13 @@
       },
       {
         "path": "tiers[*].reward.min_spend",
-        "value": "19 / —",
+        "value": "11 / —",
         "reason": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）"
+      },
+      {
+        "path": "tiers[0].reward",
+        "value": "6 欧元券（满 11 可用）",
+        "reason": "复用到爱尔兰站，币种由 AUD 换成 EUR：原「10 澳元券（满 19 可用）」按参考汇率（1 AUD ≈ 0.5658 EUR）换算面值和门槛并取整，请运营确认"
       },
       {
         "path": "time_window",
@@ -85,34 +90,33 @@
     },
     "copy": {
       "en": {
-        "title": "Year-End Sale Lucky Wheel",
-        "subtitle": "Spin up to 5 times during the event and see what lands.",
+        "title": "Spin the Year-End Sale Wheel",
+        "subtitle": "You’ve got 5 chances for the whole event — see what the wheel lands on.",
         "cta": "Spin now",
-        "rules": "You get 5 chances for the whole event, and the win cap is unlimited. Odds and remaining quantities for each prize are public on the rules page.",
-        "how_to_use": "If you win a coupon, it’ll land in your Account and can be applied at checkout on orders of €19 or more. If you win free shipping, it will be ready to use on eligible checkout orders.",
-        "share_text": "I just spun the Year-End Sale lucky wheel — worth a try if you’re shopping this week."
+        "rules": "You have 5 chances for the full event, and wins can be unlimited. Odds and remaining quantities are public on the rules page.",
+        "how_to_use": "If you win the €6 off orders €11+ coupon, you’ll find it in Account > Coupons. It applies at checkout on orders of €11 or more. If you win free shipping, it will be added to your account and apply when eligible at checkout.",
+        "share_text": "I just spun the Year-End Sale wheel — your turn?"
       }
     },
     "no_prize": {
       "i18n": {
         "en": {
-          "text": "No prize this spin — no worries, keep your result card and try again later while the event is still on."
+          "text": "Not this spin, but the wheel’s still open. Keep your result card and try again later."
         }
       }
     },
     "theme": {
-      "primary": "#C24E3A",
-      "secondary": "#F2C94C",
-      "background": "#FFF8F2",
-      "text": "#2B2B2B",
-      "style": "winter festive, clean and playful",
+      "primary": "#1E4E8C",
+      "secondary": "#4FA3A5",
+      "background": "#F7FAFC",
+      "text": "#12324A",
+      "style": "fresh winter sale",
       "motifs": [
-        "wheel",
         "sparkles",
-        "confetti",
-        "gift ribbon"
+        "wheel",
+        "confetti"
       ],
-      "font_hint": "rounded sans-serif",
+      "font_hint": "clean rounded sans",
       "rtl": false
     },
     "ai": {
@@ -161,14 +165,34 @@
       "after": "Europe/Dublin"
     },
     {
+      "path": "tiers[0].prize_id",
+      "before": "T1_COUPON_10",
+      "after": "T1_COUPON_6"
+    },
+    {
+      "path": "tiers[0].reward.value",
+      "before": 10,
+      "after": 6
+    },
+    {
       "path": "tiers[0].reward.currency",
       "before": "AUD",
       "after": "EUR"
     },
     {
+      "path": "tiers[0].reward.min_spend",
+      "before": 19,
+      "after": 11
+    },
+    {
       "path": "tiers[0].i18n.en.name",
       "before": "A$10 coupon",
-      "after": "€10 coupon"
+      "after": "€6 coupon"
+    },
+    {
+      "path": "tiers[1].i18n.en.name",
+      "before": "Free shipping",
+      "after": "1x Free shipping"
     },
     {
       "path": "assumptions[0].path",
@@ -193,7 +217,7 @@
     {
       "path": "assumptions[1].value",
       "before": "0.05 / 0.25",
-      "after": "19 / —"
+      "after": "11 / —"
     },
     {
       "path": "assumptions[1].reason",
@@ -203,17 +227,26 @@
     {
       "path": "assumptions[2].path",
       "before": "tiers[*].reward.min_spend",
-      "after": "time_window"
+      "after": "tiers[0].reward"
     },
     {
       "path": "assumptions[2].value",
       "before": "19 / —",
-      "after": "2026-12-01T00:00:00+00:00 ~ 2026-12-07T23:59:59+00:00（Europe/Dublin）"
+      "after": "6 欧元券（满 11 可用）"
     },
     {
       "path": "assumptions[2].reason",
       "before": "需求没说券的使用门槛；按“面值约一半”的有门槛券设置，带动下单、控制成本（PRD 成本推荐）",
-      "after": "复用时：开始时刻沿用原活动的当地 00:00:00；结束时刻沿用原活动的当地 23:59:59"
+      "after": "复用到爱尔兰站，币种由 AUD 换成 EUR：原「10 澳元券（满 19 可用）」按参考汇率（1 AUD ≈ 0.5658 EUR）换算面值和门槛并取整，请运营确认"
+    },
+    {
+      "path": "assumptions[3]",
+      "before": null,
+      "after": {
+        "path": "time_window",
+        "value": "2026-12-01T00:00:00+00:00 ~ 2026-12-07T23:59:59+00:00（Europe/Dublin）",
+        "reason": "复用时：开始时刻沿用原活动的当地 00:00:00；结束时刻沿用原活动的当地 23:59:59"
+      }
     },
     {
       "path": "meta.event",
@@ -232,72 +265,77 @@
     },
     {
       "path": "copy.en.title",
-      "before": "Mid-Year Clearance Lucky Wheel",
-      "after": "Year-End Sale Lucky Wheel"
+      "before": "Spin the Mid-Year Clearance Wheel",
+      "after": "Spin the Year-End Sale Wheel"
     },
     {
       "path": "copy.en.subtitle",
-      "before": "Spin for a little extra on your next order.",
-      "after": "Spin up to 5 times during the event and see what lands."
+      "before": "You've got 5 chances across the event, from 2026-06-15 to 2026-06-21 (Australia/Sydney).",
+      "after": "You’ve got 5 chances for the whole event — see what the wheel lands on."
     },
     {
       "path": "copy.en.rules",
-      "before": "You get 5 chances for the whole event, and there’s no win cap during Mid-Year Clearance. Odds and remaining quantities are public on the rules page.",
-      "after": "You get 5 chances for the whole event, and the win cap is unlimited. Odds and remaining quantities for each prize are public on the rules page."
+      "before": "Each user gets 5 chances for the whole event, with no daily reset. There’s no win cap, and the odds plus remaining quantities are shown on the rules page.",
+      "after": "You have 5 chances for the full event, and wins can be unlimited. Odds and remaining quantities are public on the rules page."
     },
     {
       "path": "copy.en.how_to_use",
-      "before": "If you win the A$10 coupon, it will land in Account > Coupons and can be used at checkout on orders A$19+ before it expires. If you win free shipping, it will be applied at checkout when available.",
-      "after": "If you win a coupon, it’ll land in your Account and can be applied at checkout on orders of €19 or more. If you win free shipping, it will be ready to use on eligible checkout orders."
+      "before": "If you land a coupon, it goes to your Account and can be applied at checkout on eligible orders of A$19+.",
+      "after": "If you win the €6 off orders €11+ coupon, you’ll find it in Account > Coupons. It applies at checkout on orders of €11 or more. If you win free shipping, it will be added to your account and apply when eligible at checkout."
     },
     {
       "path": "copy.en.share_text",
-      "before": "I’m spinning the Mid-Year Clearance wheel on AU — wish me luck!",
-      "after": "I just spun the Year-End Sale lucky wheel — worth a try if you’re shopping this week."
+      "before": "I just spun the Mid-Year Clearance Wheel — your turn to try!",
+      "after": "I just spun the Year-End Sale wheel — your turn?"
     },
     {
       "path": "no_prize.i18n.en.text",
-      "before": "Not a win this time — keep your result card and try again later during the event.",
-      "after": "No prize this spin — no worries, keep your result card and try again later while the event is still on."
+      "before": "No prize this spin — keep your result card and try again later in the event.",
+      "after": "Not this spin, but the wheel’s still open. Keep your result card and try again later."
     },
     {
       "path": "theme.primary",
-      "before": "#FF7A45",
-      "after": "#C24E3A"
+      "before": "#FF6B6B",
+      "after": "#1E4E8C"
     },
     {
       "path": "theme.secondary",
-      "before": "#FFD666",
-      "after": "#F2C94C"
+      "before": "#FFD166",
+      "after": "#4FA3A5"
     },
     {
       "path": "theme.background",
-      "before": "#FFF7ED",
-      "after": "#FFF8F2"
+      "before": "#FFF8F1",
+      "after": "#F7FAFC"
+    },
+    {
+      "path": "theme.text",
+      "before": "#2B2B2B",
+      "after": "#12324A"
     },
     {
       "path": "theme.style",
-      "before": "fresh, playful clearance",
-      "after": "winter festive, clean and playful"
+      "before": "bright retail promo, light and playful",
+      "after": "fresh winter sale"
     },
     {
       "path": "theme.motifs",
       "before": [
         "wheel",
         "sparkles",
-        "sale tags"
+        "confetti",
+        "shopping bag"
       ],
       "after": [
-        "wheel",
         "sparkles",
-        "confetti",
-        "gift ribbon"
+        "wheel",
+        "confetti"
       ]
     },
     {
       "path": "theme.font_hint",
-      "before": "rounded sans",
-      "after": "rounded sans-serif"
+      "before": "rounded sans-serif",
+      "after": "clean rounded sans"
     }
   ],
   "manual_edits": [],

@@ -77,18 +77,18 @@
     },
     "copy": {
       "pt": {
-        "title": "Aniversário Sale: bora montar seu trio",
-        "subtitle": "Entre 1 e 7 de dezembro de 2026, junte 3 pessoas no group buy e veja o que aparece na sua jogada.",
-        "cta": "Entrar no jogo",
-        "rules": "Cada pessoa tem 1 chance durante todo o evento, sem renovação diária. O limite de ganhadores é ilimitado, e as chances de saída e quantidades restantes ficam públicas na página de regras.",
-        "how_to_use": "Se você ganhar o cupom, ele entra em Conta > Cupons e pode ser usado no checkout em pedidos de R$199 ou mais.",
-        "share_text": "Fechando trio no Aniversário Sale — vem comigo ver se pinta um cupom!"
+        "title": "Aniversário em grupo, com chance de cupom",
+        "subtitle": "Monte um grupo de 3 pessoas e tente abrir sua recompensa do Aniversário Sale entre 01/12 e 07/12.",
+        "cta": "Entrar no grupo",
+        "rules": "Cada usuário tem 1 chance durante todo o evento, sem redefinição diária. O limite de prêmios é ilimitado; as chances e as quantidades restantes ficam visíveis na página de regras.",
+        "how_to_use": "Se você ganhar, o cupom entra em Conta > Cupons e vale para compras de R$199+ no checkout.",
+        "share_text": "Bora montar um grupo de 3 e tentar um cupom de R$100 no Aniversário Sale?"
       }
     },
     "no_prize": {
       "i18n": {
         "pt": {
-          "text": "Sem prêmio desta vez — mas seu resultado fica salvo, e você pode tentar outra rodada quando voltar ao jogo."
+          "text": "Hoje não veio prêmio, mas seu cartão de resultado continua salvo — você pode tentar de novo quando voltar ao evento."
         }
       }
     },
@@ -97,13 +97,13 @@
       "secondary": "#FFB347",
       "background": "#FFF7F2",
       "text": "#2B2B2B",
-      "style": "festive retail, warm and playful",
+      "style": "festivo, leve e moderno",
       "motifs": [
-        "confetti",
-        "shopping bag",
-        "gift box"
+        "confetes",
+        "fitas",
+        "presentes"
       ],
-      "font_hint": "rounded sans-serif",
+      "font_hint": "sans-serif arredondada, amigável",
       "rtl": false
     },
     "ai": {

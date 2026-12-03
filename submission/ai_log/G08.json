@@ -3,16 +3,16 @@
   "input_text": "墨西哥站返校季做一个惊喜盲盒，每人每天可以开 1 个，整场最多中 1 次，奖品分三档从高到低：100 墨西哥比索券 150 张、30 比索券 600 张、积分 200 点共 3000 份，活动从 8 月 10 日到 8 月 20 日，西班牙语。",
   "calls": [
     {
-      "called_at": "2026-12-03T04:16:37-08:00",
+      "called_at": "2026-12-03T05:01:36-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "extract_slots",
       "raw_output": "{\n  \"sites\": [\n    {\n      \"region\": \"MX\",\n      \"said\": \"墨西哥站\"\n    }\n  ],\n  \"gameplay\": \"mystery_box\",\n  \"event\": \"返校季\",\n  \"locales\": [\n    \"es\"\n  ],\n  \"default_locale\": \"es\",\n  \"timezone\": null,\n  \"start\": {\n    \"date\": \"2026-08-10\",\n    \"time\": null\n  },\n  \"end\": {\n    \"date\": \"2026-08-20\",\n    \"time\": null\n  },\n  \"per_user_draws\": 1,\n  \"draws_scope\": \"daily\",\n  \"per_user_wins\": 1,\n  \"wins_unlimited\": false,\n  \"tier_count\": 3,\n  \"tier_order\": \"explicit\",\n  \"tiers\": [\n    {\n      \"label\": \"100 墨西哥比索券\",\n      \"reward_type\": \"coupon\",\n      \"value\": 100,\n      \"currency\": \"MXN\",\n      \"min_spend\": null,\n      \"stock_total\": 150,\n      \"probability\": null\n    },\n    {\n      \"label\": \"30 比索券\",\n      \"reward_type\": \"coupon\",\n      \"value\": 30,\n      \"currency\": \"MXN\",\n      \"min_spend\": null,\n      \"stock_total\": 600,\n      \"probability\": null\n    },\n    {\n      \"label\": \"积分 200 点\",\n      \"reward_type\": \"points\",\n      \"value\": 200,\n      \"currency\": null,\n      \"min_spend\": null,\n      \"stock_total\": 3000,\n      \"probability\": null\n    }\n  ],\n  \"gameplay_rules\": {},\n  \"style\": null,\n  \"budget\": null\n}"
     },
     {
-      "called_at": "2026-12-03T04:16:40-08:00",
+      "called_at": "2026-12-03T05:01:40-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "write_copy",
-      "raw_output": "{\n  \"copy\": {\n    \"es\": {\n      \"title\": \"Caja misteriosa de regreso a clases\",\n      \"subtitle\": \"Abre tu caja y descubre si te toca cupón o puntos para tu próxima compra.\",\n      \"cta\": \"Abrir mi caja\",\n      \"rules\": \"Tienes 1 oportunidad por día y el límite de premio es 1 por usuario durante el evento. Las probabilidades y las cantidades restantes se muestran en la página de reglas.\",\n      \"how_to_use\": \"Si ganas un cupón, se guardará en tu cuenta y podrás usarlo al pagar en compras que cumplan el mínimo indicado. Si te tocan puntos, se sumarán a tu saldo automáticamente.\",\n      \"share_text\": \"Ya abrí mi caja misteriosa de regreso a clases. ¿A ti qué te sale?\"\n    }\n  },\n  \"no_prize\": {\n    \"es\": \"Esta vez no salió premio, pero puedes conservar tu tarjeta de resultado y volver a intentarlo más tarde.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_100\": {\n      \"es\": \"Cupón de MXN 100\"\n    },\n    \"T2_COUPON_30\": {\n      \"es\": \"Cupón de MXN 30\"\n    },\n    \"T3_POINTS_200\": {\n      \"es\": \"200 puntos\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"back_to_school_playful\",\n    \"primary\": \"#FF7A00\",\n    \"secondary\": \"#2D9CDB\",\n    \"background\": \"#FFF7E8\",\n    \"text\": \"#1F2937\",\n    \"motifs\": [\"caja misteriosa\", \"mochila\", \"cuaderno\", \"estrellas\"],\n    \"font_hint\": \"rounded sans\"\n  }\n}"
+      "raw_output": "{\n  \"copy\": {\n    \"es\": {\n      \"title\": \"Abre tu caja sorpresa de Back to School\",\n      \"subtitle\": \"Tienes 1 intento al día del 2026-08-10 al 2026-08-20. A ver qué te toca hoy.\",\n      \"cta\": \"Abrir caja\",\n      \"rules\": \"Cada usuario tiene 1 oportunidad al día, que se reinicia diariamente. El límite de premio por usuario es 1; las probabilidades y las cantidades restantes se muestran en la página de reglas.\",\n      \"how_to_use\": \"Si ganas un cupón, lo verás en tu cuenta y podrás aplicarlo al pagar en pedidos que cumplan el mínimo de compra. Si ganas puntos, se acreditarán en tu cuenta para usar después.\",\n      \"share_text\": \"Abrí mi caja sorpresa de Back to School. ¿Te animas a probar la tuya?\"\n    }\n  },\n  \"no_prize\": {\n    \"es\": \"Esta vez no salió premio, pero tu tarjeta de resultado sigue ahí. Puedes volver a intentarlo más tarde.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_100\": {\n      \"es\": \"Cupón de MXN 100\"\n    },\n    \"T2_COUPON_30\": {\n      \"es\": \"Cupón de MXN 30\"\n    },\n    \"T3_POINTS_200\": {\n      \"es\": \"200 puntos\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"fresh playful school-season\",\n    \"primary\": \"#FF7A59\",\n    \"secondary\": \"#3B82F6\",\n    \"background\": \"#FFF7ED\",\n    \"text\": \"#1F2937\",\n    \"motifs\": [\n      \"box surprise\",\n      \"notebook\",\n      \"pencil\",\n      \"paper stars\"\n    ],\n    \"font_hint\": \"rounded sans-serif\"\n  }\n}"
     }
   ],
   "validation": {
@@ -24,5 +24,5 @@
   },
   "notes": [],
   "output_file": "eval_outputs/G08.json",
-  "output_sha256": "df4fbc47788ac868145da30ce10d240a401ccbd9b888efb96795d41bfdb18409"
+  "output_sha256": "5d66fff99a2608d3a07c626dfe9427e6480ee777bd8b8392dd01eae3f11de88d"
 }

@@ -99,34 +99,34 @@
     },
     "copy": {
       "es": {
-        "title": "Caja misteriosa de regreso a clases",
-        "subtitle": "Abre tu caja y descubre si te toca cupón o puntos para tu próxima compra.",
-        "cta": "Abrir mi caja",
-        "rules": "Tienes 1 oportunidad por día y el límite de premio es 1 por usuario durante el evento. Las probabilidades y las cantidades restantes se muestran en la página de reglas.",
-        "how_to_use": "Si ganas un cupón, se guardará en tu cuenta y podrás usarlo al pagar en compras que cumplan el mínimo indicado. Si te tocan puntos, se sumarán a tu saldo automáticamente.",
-        "share_text": "Ya abrí mi caja misteriosa de regreso a clases. ¿A ti qué te sale?"
+        "title": "Abre tu caja sorpresa de Back to School",
+        "subtitle": "Tienes 1 intento al día del 2026-08-10 al 2026-08-20. A ver qué te toca hoy.",
+        "cta": "Abrir caja",
+        "rules": "Cada usuario tiene 1 oportunidad al día, que se reinicia diariamente. El límite de premio por usuario es 1; las probabilidades y las cantidades restantes se muestran en la página de reglas.",
+        "how_to_use": "Si ganas un cupón, lo verás en tu cuenta y podrás aplicarlo al pagar en pedidos que cumplan el mínimo de compra. Si ganas puntos, se acreditarán en tu cuenta para usar después.",
+        "share_text": "Abrí mi caja sorpresa de Back to School. ¿Te animas a probar la tuya?"
       }
     },
     "no_prize": {
       "i18n": {
         "es": {
-          "text": "Esta vez no salió premio, pero puedes conservar tu tarjeta de resultado y volver a intentarlo más tarde."
+          "text": "Esta vez no salió premio, pero tu tarjeta de resultado sigue ahí. Puedes volver a intentarlo más tarde."
         }
       }
     },
     "theme": {
-      "primary": "#FF7A00",
-      "secondary": "#2D9CDB",
-      "background": "#FFF7E8",
+      "primary": "#FF7A59",
+      "secondary": "#3B82F6",
+      "background": "#FFF7ED",
       "text": "#1F2937",
-      "style": "back_to_school_playful",
+      "style": "fresh playful school-season",
       "motifs": [
-        "caja misteriosa",
-        "mochila",
-        "cuaderno",
-        "estrellas"
+        "box surprise",
+        "notebook",
+        "pencil",
+        "paper stars"
       ],
-      "font_hint": "rounded sans",
+      "font_hint": "rounded sans-serif",
       "rtl": false
     },
     "ai": {

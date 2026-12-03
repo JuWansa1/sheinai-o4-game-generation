@@ -83,33 +83,34 @@
     },
     "copy": {
       "en": {
-        "title": "Mid-Year Clearance Lucky Wheel",
-        "subtitle": "Spin for a little extra on your next order.",
+        "title": "Spin the Mid-Year Clearance Wheel",
+        "subtitle": "You've got 5 chances across the event, from 2026-06-15 to 2026-06-21 (Australia/Sydney).",
         "cta": "Spin now",
-        "rules": "You get 5 chances for the whole event, and there’s no win cap during Mid-Year Clearance. Odds and remaining quantities are public on the rules page.",
-        "how_to_use": "If you win the A$10 coupon, it will land in Account > Coupons and can be used at checkout on orders A$19+ before it expires. If you win free shipping, it will be applied at checkout when available.",
-        "share_text": "I’m spinning the Mid-Year Clearance wheel on AU — wish me luck!"
+        "rules": "Each user gets 5 chances for the whole event, with no daily reset. There’s no win cap, and the odds plus remaining quantities are shown on the rules page.",
+        "how_to_use": "If you land a coupon, it goes to your Account and can be applied at checkout on eligible orders of A$19+.",
+        "share_text": "I just spun the Mid-Year Clearance Wheel — your turn to try!"
       }
     },
     "no_prize": {
       "i18n": {
         "en": {
-          "text": "Not a win this time — keep your result card and try again later during the event."
+          "text": "No prize this spin — keep your result card and try again later in the event."
         }
       }
     },
     "theme": {
-      "primary": "#FF7A45",
-      "secondary": "#FFD666",
-      "background": "#FFF7ED",
+      "primary": "#FF6B6B",
+      "secondary": "#FFD166",
+      "background": "#FFF8F1",
       "text": "#2B2B2B",
-      "style": "fresh, playful clearance",
+      "style": "bright retail promo, light and playful",
       "motifs": [
         "wheel",
         "sparkles",
-        "sale tags"
+        "confetti",
+        "shopping bag"
       ],
-      "font_hint": "rounded sans",
+      "font_hint": "rounded sans-serif",
       "rtl": false
     },
     "ai": {
