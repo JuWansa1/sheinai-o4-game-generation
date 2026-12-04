@@ -9,7 +9,7 @@ import os
 import re
 import threading
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -18,7 +18,7 @@ from .ai.pipeline import Pipeline
 from .core import configkit as ck
 from .core.engine import Engine
 from .core.sites import ALLOWED_CURRENCIES
-from .seed import demo_config
+from .seed import demo_config, extra_demo_configs
 from .store import Store, now_iso
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,6 +27,62 @@ CONTENT = os.path.join(HERE, "content")
 MAX_BODY = 256 * 1024
 MAX_USER_ID = 128
 EVENT_TYPES = {"view", "quiz_start", "quiz_done", "result_view", "share", "poster_save", "retake", "rules_open", "not_for_me", "relation"}
+
+
+class PlayState(object):
+    """Per-user gameplay progress that is not a draw (check-in days). Draws stay in the engine."""
+
+    def __init__(self, path):
+        self.path, self.lock = path, threading.Lock()
+        try:
+            with open(path, encoding="utf-8") as f:
+                self.data = json.load(f)
+        except (OSError, ValueError):
+            self.data = {}
+
+    def _save(self):
+        tmp = self.path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(self.data, f, ensure_ascii=False)
+        os.replace(tmp, self.path)
+
+    def checkin_view(self, cfg, uid, today):
+        rules = cfg.get("gameplay_rules") or {}
+        need = int(rules.get("checkin_days_required") or 7)
+        mode = rules.get("checkin_mode") or "consecutive"
+        with self.lock:
+            days = sorted(set(self.data.get("checkin", {}).get(cfg["activity_id"], {}).get(uid, [])))
+        streak = 0
+        if mode == "consecutive":
+            d = today if today.isoformat() in days else today - timedelta(days=1)
+            while d.isoformat() in days:
+                streak += 1
+                d -= timedelta(days=1)
+        else:
+            streak = len(days)
+        return {"days": days, "count": streak, "required": need, "mode": mode, "today": today.isoformat(),
+                "checked_today": today.isoformat() in days, "unlocked": streak >= need}
+
+    def checkin(self, aid, uid, today, backfill=0):
+        with self.lock:
+            per = self.data.setdefault("checkin", {}).setdefault(aid, {})
+            days = set(per.get(uid, []))
+            for i in range(1, backfill + 1):
+                days.add((today - timedelta(days=i)).isoformat())
+            if not backfill:
+                days.add(today.isoformat())
+            per[uid] = sorted(days)[-60:]
+            self._save()
+
+
+def site_today(cfg):
+    from .core.sites import tzinfo_for, parse_ts
+    tw = cfg.get("time_window") or {}
+    try:
+        off = parse_ts(tw.get("start")).utcoffset()
+    except (TypeError, ValueError):
+        off = None
+    return datetime.now(tzinfo_for(tw.get("timezone"), off)).date()
 
 
 class App(object):
@@ -38,12 +94,17 @@ class App(object):
         self.sessions = {}
         self.reset_token = os.environ.get("O4_RESET_TOKEN") or None
         self.featured = None
+        self.play = PlayState(os.path.join(data_dir, "play_state.json"))
+        self.demo = os.environ.get("O4_DEMO", "1") != "0"
         self._bootstrap()
 
     def _bootstrap(self):
         if not self.store.activities:
             cfg = demo_config()
             self.store.publish(cfg, "示例活动（手写种子配置）")
+        for cfg in extra_demo_configs():   # 每种玩法一场示例活动，缺了就补
+            if not self.store.activity(cfg["activity_id"]):
+                self.store.publish(cfg, "示例活动（手写种子配置）")
         for aid, a in self.store.activities.items():
             cfg = self.store.live_config(aid)
             if cfg and self.engine.get(aid) is None:
@@ -156,6 +217,24 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/api/public/activity":
             a = self.app.public_activity(q.get("activity_id"), q.get("draft"))
             return self.send_json(200, a) if a else self.send_json(404, {"error": "no_activity"})
+        if p == "/api/public/quizzes":
+            out = []
+            for a in self.app.store.list():
+                if a["gameplay"] != "quiz":
+                    continue
+                cfg = self.app.store.live_config(a["activity_id"]) or {}
+                out.append({"activity_id": a["activity_id"], "copy": {k: {"title": v.get("title")} for k, v in (cfg.get("copy") or {}).items()},
+                            "default_locale": cfg.get("default_locale"), "time_window": cfg.get("time_window"),
+                            "quiz_bank": (cfg.get("gameplay_rules") or {}).get("quiz_bank") or "bf_persona_v1",
+                            "event_en": (cfg.get("meta") or {}).get("event_en")})
+            out.sort(key=lambda x: (x["time_window"] or {}).get("start") or "", reverse=True)
+            return self.send_json(200, {"quizzes": out})
+        if p == "/api/checkin":
+            cfg = self.app.store.live_config(q.get("activity_id") or "")
+            uid = q.get("user_id") or ""
+            if not cfg or cfg.get("gameplay") != "checkin" or not (1 <= len(uid) <= MAX_USER_ID):
+                return self.send_json(400, {"error": "bad_request"})
+            return self.send_json(200, self.app.play.checkin_view(cfg, uid, site_today(cfg)))
         if p == "/api/public/persona_stats":
             rt = self.app.engine.get(q.get("activity_id") or self.app.featured)
             ev = rt.events_snapshot() if rt else {}
@@ -203,6 +282,11 @@ class Handler(BaseHTTPRequestHandler):
             rt = self.app.engine.get(body.get("activity_id") if isinstance(body.get("activity_id"), str) else None)
             if rt is None:
                 return self.send_json(403, {"error": "activity_not_open", "message": "No activity is running"})
+            gate = self.app.store.live_config(rt.conf["activity_id"])
+            if gate and gate.get("gameplay") == "checkin" and (gate.get("activity_id") == rt.conf["activity_id"]):
+                # 签到玩法：连续签到天数达标才开放抽奖。只对后台发布的签到活动生效，checker 用 /api/reset 装入的配置不受影响
+                if not self.app.play.checkin_view(gate, uid, site_today(gate))["unlocked"]:
+                    return self.send_json(403, {"error": "checkin_required", "message": "Check in for the required days first"})
             try:
                 status, obj = rt.draw(uid, rid)
             except Exception:
@@ -229,6 +313,23 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(400, {"error": "bad_request"})
             granted, remaining = rt.grant_bonus(uid, str(body.get("kind") or ""))
             return self.send_json(200, {"granted": granted, "remaining_chances": remaining})
+        if p == "/api/checkin":
+            cfg = self.app.store.live_config(str(body.get("activity_id") or ""))
+            uid = body.get("user_id")
+            if not cfg or cfg.get("gameplay") != "checkin" or not isinstance(uid, str) or not (1 <= len(uid) <= MAX_USER_ID):
+                return self.send_json(400, {"error": "bad_request"})
+            today = site_today(cfg)
+            back = body.get("demo_backfill")
+            if back is not None:   # 演示用：补上前 N 天的签到，方便录屏；O4_DEMO=0 时关闭
+                if not self.app.demo or not isinstance(back, int) or not (0 < back < 60):
+                    return self.send_json(403, {"error": "demo_disabled"})
+                self.app.play.checkin(cfg["activity_id"], uid, today, backfill=back)
+            else:
+                pub = self.app.public_activity(cfg["activity_id"])
+                if pub and pub["status"] != "open":
+                    return self.send_json(403, {"error": "activity_not_open"})
+                self.app.play.checkin(cfg["activity_id"], uid, today)
+            return self.send_json(200, self.app.play.checkin_view(cfg, uid, today))
         if p == "/api/events":
             rt = self.app.engine.get(body.get("activity_id") or self.app.featured)
             kind = str(body.get("type") or "")
