@@ -12,6 +12,17 @@
     {"key": "trend", "label": {"en": "Trend sense", "zh": "潮流嗅觉"}, "weights": {"vibe": 1}},
     {"key": "disc", "label": {"en": "Cart discipline", "zh": "购物车自律"}, "weights": {"pace": -0.5, "wallet": -0.5}}
   ],
+  "relations_note": "Key = same (S) / different (D) on each dimension, in the order of `dimensions`.",
+  "relations": {
+    "SSS": {"emoji": "👯", "name": {"en": "Shopping Twins", "zh": "购物双胞胎"}, "line": {"en": "You'd grab the same item at the same midnight.", "zh": "零点会同时抢同一件。"}},
+    "SSD": {"emoji": "🔁", "name": {"en": "Swap Buddies", "zh": "换衣搭子"}, "line": {"en": "Same rush, different racks.", "zh": "一起抢，各买各的风格。"}},
+    "SDS": {"emoji": "🧮", "name": {"en": "The Strategist & The Spender", "zh": "军师与金主"}, "line": {"en": "One does the coupon math, one taps Buy.", "zh": "一个算满减，一个负责买单。"}},
+    "SDD": {"emoji": "🛍️", "name": {"en": "Mall Mates", "zh": "逛街旅伴"}, "line": {"en": "Leave together, come back with nothing in common.", "zh": "同时出发，买的全不一样。"}},
+    "DSS": {"emoji": "🦉", "name": {"en": "Night Owl & Early Bird", "zh": "代抢好友"}, "line": {"en": "One camps at midnight, one wakes up to the link.", "zh": "一个零点蹲守，一个醒来就收到链接。"}},
+    "DSD": {"emoji": "🤝", "name": {"en": "Deal Alliance", "zh": "比价同盟"}, "line": {"en": "Same bargain radar, totally different taste.", "zh": "一起薅羊毛，审美各不相同。"}},
+    "DDS": {"emoji": "💞", "name": {"en": "Taste Twins", "zh": "审美共同体"}, "line": {"en": "Opposite habits, always eyeing the same piece.", "zh": "一个冲动一个克制，看上的总是同一件。"}},
+    "DDD": {"emoji": "⚡", "name": {"en": "Frenemies", "zh": "欢喜冤家"}, "line": {"en": "Opposite in everything, perfect for talking each other into it.", "zh": "什么都相反，却最适合互相种草。"}}
+  },
   "questions": [
     {"id": "q1", "emoji": "🕛",
      "text": {"en": "It's 11:58 PM. The Black Friday drop goes live at midnight. You're…", "zh": "晚上 11:58，黑五零点开抢。你正在……"},

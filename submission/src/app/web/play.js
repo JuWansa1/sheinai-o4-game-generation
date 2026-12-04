@@ -8,7 +8,42 @@
   var S = {
     lang: "en", act: null, bank: null, me: null, pstats: {}, uid: null, answers: [], persona: null,
     busy: false, failNext: false, draft: Q.get("draft"), aid: Q.get("activity_id"), demo: Q.has("demo"),
-    ref: Q.get("ref"), previewLeft: null, previewWins: 0
+    ref: Q.get("ref"), refBy: Q.get("by"), relation: null, previewLeft: null, previewWins: 0
+  };
+
+  // 非盲盒玩法（转盘 / 签到 / 日历）共用的中性文案：不再说"开盒""空盒"
+  var STAGED = { wheel: 1, checkin: 1, calendar: 1 };
+  var TG = {
+    en: {
+      odds: "{p} chance per draw", chancesDaily: "{n} of {t} draws left today", chancesEvent: "{n} of {t} draws left",
+      noneDaily: "No draws left today. New ones at midnight ({tz}).", noneEvent: "You've used all your draws for this event.",
+      notStartedBody: "It goes live at {start} ({tz}).", soldOutBody: "You can still play, but draws can't contain prizes any more.",
+      opening: "Drawing…", empty: "No prize this time", openAnother: "Try again ({n} left)",
+      backTomorrow: "New draws tomorrow at midnight ({tz}).", allUsed: "That was your last draw for this event.",
+      winCapNote: "You've already won your prize for this event. More draws are just for fun.", capReached: "You've already won your prize for this event. More draws are just for fun.",
+      netErrBody: "We couldn't confirm what happened. Nothing is lost: if the draw went through, the result is saved to your account. Retrying never uses an extra draw.",
+      serverErrBody: "Something went wrong on our side. Retrying is safe and never uses an extra draw.",
+      noChancesTitle: "No draws left", pending: "Your last draw didn't finish.", recovered: "Found it. That's the draw you made earlier.",
+      rule1: "{n} draws per person {per}.", rule2: "Every draw is decided by our server using the odds above.",
+      rule3: "When a prize runs out, a draw that would have won it wins nothing. We never swap in a different prize.",
+      rule4: "Sharing is optional and never earns extra draws.", myBoxes: "My draws", noneYet: "No draws yet.", emptyR: "No prize",
+      drawNo: "Draw #{n} · decided by our server at {time}"
+    },
+    zh: {
+      odds: "每次 {p} 中奖概率", chancesDaily: "今天还剩 {n} / {t} 次机会", chancesEvent: "还剩 {n} / {t} 次机会",
+      noneDaily: "今天的机会用完了，明天零点（{tz}）刷新。", noneEvent: "本场活动的机会已经用完。",
+      notStartedBody: "将在 {start}（{tz}）开放。", soldOutBody: "活动还能玩，只是已经不会再抽到奖品。",
+      opening: "开奖中…", empty: "这次没中", openAnother: "再来一次（还剩 {n} 次）",
+      backTomorrow: "明天零点（{tz}）会有新的机会。", allUsed: "这是你本场最后一次机会。",
+      winCapNote: "你在本场已经中过奖了，之后的抽奖不会再有奖品，玩着开心就好。", capReached: "你在本场已经中过奖了，之后的抽奖只是图个开心。",
+      netErrBody: "暂时无法确认结果，但不会有任何损失：如果已经开奖，结果已保存在你的账户里。重试不会多扣次数。",
+      serverErrBody: "我们这边出了点问题。重试是安全的，不会多扣次数。",
+      noChancesTitle: "机会用完了", pending: "你上一次抽奖没有完成。", recovered: "找到了，这是你之前那次抽奖的结果。",
+      rule1: "每人{per} {n} 次机会。", rule2: "每次结果都由服务器按上面的概率决定。",
+      rule3: "某档奖品发完后，原本会抽中它的那次记为未中奖，不会改发其他奖品。",
+      rule4: "分享完全自愿，不会获得额外次数。", myBoxes: "我的抽奖记录", noneYet: "还没有抽过。", emptyR: "未中",
+      drawNo: "第 {n} 次 · 由服务器于 {time} 判定"
+    }
   };
 
   var T = {
@@ -27,7 +62,7 @@
       roastLabel: "Shopping data, roasted", item: "Your signature piece", fictional: "fictional item · USD",
       savePoster: "Save poster", share: "Share", retake: "Retake", collection: "Shopper types you've unlocked: {n} / {t}",
       tapToOpen: "Tap the box to open it", opening: "Opening…", youGot: "You got", howToUse: "How to use",
-      empty: "Empty box", cardKept: "Your shopper card is still yours.", openAnother: "Open another box ({n} left)",
+      empty: "Empty box", emptyRel: "See what kind of duo you and a friend make.", invite: "Invite a friend", cardKept: "Your shopper card is still yours.", openAnother: "Open another box ({n} left)",
       backTomorrow: "New boxes tomorrow at midnight ({tz}).", allUsed: "That was your last box for this event.",
       done: "Done", shareCard: "Share my card",
       winCapNote: "You've already won your prize for this event, so boxes can't hold another one. You can still open them for fun.",
@@ -40,6 +75,9 @@
       recovered: "Found it. That's the box you opened earlier.",
       preview: "Preview mode: results are simulated and use no real stock.",
       friend: "Your friend is {name}. What kind of shopper are you?",
+      friendRel: "Your friend is {name}. Take the quiz to unlock what you two are.", relWith: "You × {name}",
+      relSendBack: "Send it back", relAlbum: "Shopping duos unlocked: {n} / {t}", relFull: "Album complete! Your card now has a gold frame.",
+      relShareText: "We're {rel}! What are we? Find out:", relHint: "Share your card. When a friend finishes, you both unlock your duo card.",
       colPrize: "Prize", colOdds: "Chance", colTotal: "Total", colLeft: "Left", noPrize: "No prize", prizePool: "{total} prizes in this event · {left} left",
       perDaily: "per day (resets at midnight, {tz})", perEvent: "for the whole event",
       rule1: "{n} boxes per person {per}.", ruleWins: "Up to {w} prize(s) per person for the whole event.", ruleUnlimited: "No limit on prizes per person.",
@@ -70,7 +108,7 @@
       roastLabel: "购物数据梗", item: "你的本命装备", fictional: "虚构商品 · 美元价",
       savePoster: "保存海报", share: "分享", retake: "再测一次", collection: "已解锁的购物人格：{n} / {t}",
       tapToOpen: "点一下盲盒打开", opening: "正在开盒…", youGot: "恭喜获得", howToUse: "怎么用",
-      empty: "这次是空盒", cardKept: "你的人格卡还在，随时可以分享。", openAnother: "再开一个（还剩 {n} 次）",
+      empty: "空盒子", emptyRel: "测测你和 TA 的人格卡关系", invite: "邀请 TA 来测", cardKept: "你的人格卡还在，随时可以分享。", openAnother: "再开一个（还剩 {n} 次）",
       backTomorrow: "明天零点（{tz}）会有新的开盒机会。", allUsed: "这是你本场最后一次开盒机会。",
       done: "好的", shareCard: "分享我的人格卡",
       winCapNote: "你在本场已经中过奖了，之后的盲盒不会再有奖品，开着玩没问题。",
@@ -83,6 +121,9 @@
       recovered: "找到了，这是你之前打开的那个盒子。",
       preview: "预览模式：结果为模拟，不消耗真实库存。",
       friend: "你的朋友是「{name}」。你是哪种购物人格？",
+      friendRel: "你的朋友是「{name}」。测完就能解锁你们俩的关系卡。", relWith: "你 × 「{name}」",
+      relSendBack: "发回给 TA", relAlbum: "已解锁的购物关系：{n} / {t}", relFull: "关系图鉴已集满！你的人格卡获得金色卡框。",
+      relShareText: "我们是「{rel}」！来看看我们的关系卡：", relHint: "分享你的人格卡，朋友测完后，你们俩都会解锁一张关系卡。",
       colPrize: "奖品", colOdds: "概率", colTotal: "总量", colLeft: "剩余", noPrize: "未中奖", prizePool: "本场奖品共 {total} 份，还剩 {left} 份",
       perDaily: "每天（{tz} 零点刷新）", perEvent: "整场活动",
       rule1: "每人{per} {n} 次开盒机会。", ruleWins: "每人整场最多中奖 {w} 次。", ruleUnlimited: "不限每人中奖次数。",
@@ -101,9 +142,10 @@
   };
 
   function t(k, v) {
-    // 题库可以用 ui 字段覆盖页面文案（例如 3 Red Flags 题库把“人格卡”换成“red flags”）
+    // 题库可以用 ui 字段覆盖页面文案（例如 3 Red Flags 题库把“人格卡”换成“red flags”）；转盘 / 签到 / 日历用中性文案
     var ui = (S.bank && S.act && S.act.gameplay === "quiz" && S.bank.ui) || {};
-    var s = (ui[S.lang] && ui[S.lang][k]) || (ui.en && ui.en[k]) || (T[S.lang] && T[S.lang][k]) || T.en[k] || k;
+    var G = S.act && STAGED[S.act.gameplay] ? (TG[S.lang] || TG.en) : {};
+    var s = (ui[S.lang] && ui[S.lang][k]) || (ui.en && ui.en[k]) || G[k] || (T[S.lang] && T[S.lang][k]) || T.en[k] || k;
     if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); });
     return s;
   }
@@ -190,7 +232,7 @@
       var want = Q.get("lang") || store("o4:lang") || S.act.default_locale;
       S.lang = langs.indexOf(want) >= 0 && (S.act.locales.indexOf(want) >= 0 || want === "en") ? want : (S.act.locales.indexOf("zh") >= 0 && want === "zh" ? "zh" : "en");
       if (S.act.preview) S.previewLeft = S.act.limits.per_user_draws;
-      var jobs = [refreshMe()];
+      var jobs = [refreshMe(), loadCheckin()];
       if (S.act.gameplay === "quiz") {
         jobs.push(api("/api/content/" + ((S.act.gameplay_rules || {}).quiz_bank || "bf_persona_v1")).then(function (b) { if (b.status === 200) S.bank = b.data; }));
         jobs.push(api("/api/public/persona_stats?activity_id=" + encodeURIComponent(S.act.activity_id)).then(function (p) { S.pstats = p.data || {}; }, function () {}));
@@ -199,6 +241,7 @@
     }).then(function () {
       var saved = store(key("persona"));
       if (saved && S.bank && S.bank.personas[saved.key]) S.persona = saved;
+      syncRelation();
       track("view");
       renderHome();
       if (S.demo) renderDemo();
@@ -252,7 +295,7 @@
   function statusBanner() {
     var a = S.act;
     if (a.preview) return '<div class="banner preview"><span class="emo">👀</span><div>' + esc(t("preview")) +
-      (a.gameplay !== "quiz" ? "<br>" + esc(t("generic", { g: a.gameplay })) : "") + "</div></div>";
+      (a.gameplay !== "quiz" && a.gameplay !== "mystery_box" && !hasStage() ? "<br>" + esc(t("generic", { g: a.gameplay })) : "") + "</div></div>";
     if (a.status === "not_started") {
       var ms = new Date(a.time_window.start) - new Date(), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
       var when = S.lang === "zh" ? (d > 0 ? d + " 天 " : "") + h + " 小时后" : "in " + (d > 0 ? d + "d " : "") + h + "h";
@@ -271,7 +314,7 @@
         (gone ? '<span class="tag">' + esc(t("gone")) + "</span>" : "") + '</div><div class="ps">' + esc(t("odds", { p: pct(tr.probability) })) +
         "</div></div></div>";
     }).join("");
-    return '<div class="card"><h2>' + esc(isQuiz() ? t("prizesTitle") : t("prizesTitleGeneric")) + "</h2>" + rows +
+    return '<div class="card"><h2>' + esc(isQuiz() ? t("prizesTitle") : S.act.gameplay === "wheel" ? t("wheelPrizes") : hasStage() ? t("stagePrizes") : t("prizesTitleGeneric")) + "</h2>" + rows +
       '<p class="fineprint">' + esc(copy("rules")) + ' <button class="linkish" data-act="rules" style="text-decoration:underline;font-weight:700">' + esc(t("rules")) + "</button></p></div>";
   }
   function pendingBanner() {
@@ -291,24 +334,27 @@
     var friend = "";
     if (S.ref && S.bank && S.bank.personas[S.ref]) {
       var fp = S.bank.personas[S.ref];
-      friend = '<div class="friend"><span class="emo">' + fp.emoji + "</span><div>" + esc(t("friend", { name: fp.name[S.lang] || fp.name.en })) + "</div></div>";
+      friend = '<div class="friend"><span class="emo">' + fp.emoji + "</span><div>" + esc(t(S.bank.relations && !S.persona ? "friendRel" : "friend", { name: fp.name[S.lang] || fp.name.en })) + "</div></div>";
     }
     var cta;
     if (isQuiz()) {
       cta = S.persona ? '<button class="cta" data-act="card">' + esc(t("seeCard")) + "</button>" +
         '<button class="ghost" data-act="start">' + esc(t("retake")) + "</button>"
         : '<button class="cta" data-act="start"' + (a.status === "ended" || a.status === "not_started" ? " disabled" : "") + ">" + esc(copy("cta") || t("start")) + " →</button>";
+    } else if (hasStage()) {
+      cta = "";
     } else {
       cta = '<button class="cta" data-act="box"' + (!open || remaining() <= 0 ? " disabled" : "") + ">🎁 " + esc(copy("cta") || t("openBox")) + "</button>";
     }
-    var html = topbar() + statusBanner() + pendingBanner() + friend +
+    var html = topbar() + statusBanner() + pendingBanner() + friend + (S.relation ? relationHTML() : "") +
       '<div class="hero"><span class="badge">' + esc((a.meta && a.meta.event_en ? a.meta.event_en + " · " : "") + (S.lang === "zh" ? "限时" : "Exclusive")) + "</span>" +
       "<h1>" + esc(copy("title")) + "</h1><p>" + esc(copy("subtitle")) + "</p></div>" +
       (isQuiz() ? '<div class="steps"><div class="step"><span class="n">🤔</span>' + esc(t("how1")) + '</div><div class="step"><span class="n">🪪</span>' +
         esc(t("how2")) + '</div><div class="step"><span class="n">🎁</span>' + esc(t("how3")) + "</div></div>" : "") +
-      prizeList() + cta + (open ? chancesLine() : "") + '<p class="footer">' + esc(t("footer")) + "</p>";
+      (hasStage() ? stageHTML() + prizeList() : prizeList() + cta + (open ? chancesLine() : "")) + '<p class="footer">' + esc(t("footer")) + "</p>";
     $app.innerHTML = html;
     bind($app);
+    if (hasStage()) stageBind();
   }
 
   function renderQuiz(i) {
@@ -376,6 +422,41 @@
     return bankAttrs().map(function (d) { return [attrLabel(d), a[d.key]]; });
   }
 
+  // ------------------------------------------------------------------ duo cards（关系卡）
+  // 关系 = 两人在每个维度上"同 S / 异 D"的组合，查题库里的 relations 表。纯前端、只存本机，与开盒和中奖无关。
+  function selfTag() { return (S.uid || "").slice(2, 8); }
+  function relationKey(a, b) {
+    var pa = S.bank.personas[a], pb = S.bank.personas[b];
+    if (!pa || !pb || !S.bank.relations) return null;
+    var k = pa.code.map(function (c, i) { return c === pb.code[i] ? "S" : "D"; }).join("");
+    return S.bank.relations[k] ? k : null;
+  }
+  function relAlbum() { return store(key("relations")) || []; }
+  function albumFull() { return !!(S.bank && S.bank.relations) && relAlbum().length >= Object.keys(S.bank.relations).length; }
+  function syncRelation() {
+    S.relation = null;
+    if (!S.persona || !S.ref || !S.bank || (S.refBy && S.refBy === selfTag())) return;   // 自己点开自己的链接不算
+    var k = relationKey(S.persona.key, S.ref);
+    if (!k) return;                                                                      // 链接里的人格无效：当普通链接
+    S.relation = { key: k, ref: S.ref };
+    var album = relAlbum();
+    if (album.indexOf(k) < 0) { album.push(k); store(key("relations"), album); track("relation"); }
+  }
+  function relationHTML() {
+    if (!S.bank || !S.bank.relations) return "";
+    if (!S.relation) return '<p class="muted center">' + esc(t("relHint")) + "</p>";
+    var r = S.bank.relations[S.relation.key], fp = S.bank.personas[S.relation.ref], L = S.lang;
+    return '<div class="duo"><div class="duo-emoji">' + r.emoji + '</div><div class="duo-body"><small>' + esc(t("relWith", { name: fp.name[L] || fp.name.en })) + "</small><h3>" + esc(r.name[L] || r.name.en) + "</h3><p>" + esc(r.line[L] || r.line.en) +
+      '</p><button class="btn2" data-act="shareRel">↗ ' + esc(t("relSendBack")) + "</button></div></div>";
+  }
+  function relAlbumHTML() {
+    if (!S.bank || !S.bank.relations) return "";
+    var album = relAlbum(), keys = Object.keys(S.bank.relations);
+    return '<p class="muted center" style="margin-top:14px">' + esc(t("relAlbum", { n: album.length, t: keys.length })) + '</p><div class="collection">' +
+      keys.map(function (k) { var r = S.bank.relations[k]; return '<span class="' + (album.indexOf(k) >= 0 ? "" : "locked") + '" title="' + esc(r.name[S.lang] || r.name.en) + '">' + r.emoji + "</span>"; }).join("") +
+      "</div>" + (albumFull() ? '<p class="center" style="font-weight:800">🏅 ' + esc(t("relFull")) + "</p>" : "");
+  }
+
   function finishQuiz() {
     $app.innerHTML = topbar() + '<div class="computing"><span class="big">🛍️</span><p>' + esc(t("computing")) + "</p></div>";
     bind($app);
@@ -383,6 +464,7 @@
     setTimeout(function () {
       S.persona = computePersona();
       store(key("persona"), S.persona);
+      syncRelation();
       var col = store("o4:collection") || [];
       if (col.indexOf(S.persona.key) < 0) col.push(S.persona.key);
       store("o4:collection", col);
@@ -403,7 +485,7 @@
     var bars = attrBars().map(function (x) {
       return '<div class="attr"><span>' + esc(x[0]) + '</span><span class="track"><i style="width:' + x[1] + '%"></i></span><span>' + x[1] + "</span></div>";
     }).join("");
-    return '<div class="pcard" style="background:linear-gradient(135deg,' + p.color[0] + "," + p.color[1] + ')"><div class="you">' + esc(t("you")) +
+    return '<div class="pcard' + (albumFull() ? " gold" : "") + '" style="background:linear-gradient(135deg,' + p.color[0] + "," + p.color[1] + ')"><div class="you">' + esc(t("you")) +
       '</div><div class="pemoji">' + p.emoji + "</div><h2>" + esc(p.name[L] || p.name.en) + '</h2><span class="rar">' + esc(rarityText(S.persona.key)) +
       '</span>' + flagsHTML(p) + '<p class="praise">“' + esc(p.praise[L] || p.praise.en) + '”</p><div class="attrs">' + bars + '</div><div class="roast"><small>' + esc(t("roastLabel")) +
       "</small>" + esc(p.roast[L] || p.roast.en) + '</div><div class="item"><div class="thumb">' + itemThumb(p.item) + '</div><div><div class="muted" style="font-size:11.5px;font-weight:800;text-transform:uppercase">' +
@@ -440,13 +522,13 @@
     var open = S.act.status === "open" || S.act.preview;
     var n = remaining();
     var boxBtn = '<button class="cta" data-act="box"' + (!open || n <= 0 ? " disabled" : "") + ">🎁 " + esc(t("openBox")) + "</button>";
-    var html = topbar() + statusBanner() + pendingBanner() + cardHTML() + boxBtn + (open ? chancesLine() : "") +
+    var html = topbar() + statusBanner() + pendingBanner() + cardHTML() + relationHTML() + boxBtn + (open ? chancesLine() : "") +
       (winsCapped() && open && n > 0 ? '<p class="muted center">' + esc(t("winCapNote")) + "</p>" : "") +
       '<div class="row" style="margin-top:12px"><button class="btn2" data-act="poster">🖼️ ' + esc(t("savePoster")) + '</button><button class="btn2" data-act="share">↗ ' +
       esc(t("share")) + '</button><button class="btn2" data-act="start">↻ ' + esc(t("retake")) + "</button></div>" +
       '<p class="muted center" style="margin-top:18px">' + esc(t("collection", { n: col.length, t: Object.keys(S.bank.personas).length })) + '</p><div class="collection">' +
       Object.keys(S.bank.personas).map(function (k) { return '<span class="' + (col.indexOf(k) >= 0 ? "" : "locked") + '" title="' + esc(S.bank.personas[k].name[S.lang] || "") + '">' + S.bank.personas[k].emoji + "</span>"; }).join("") +
-      '</div><p class="muted center">' + esc(t("sharePrompt")) + ' <a class="linkish" data-act="share" href="' + esc(shareUrl()) +
+      "</div>" + relAlbumHTML() + '<p class="muted center">' + esc(t("sharePrompt")) + ' <a class="linkish" data-act="share" href="' + esc(shareUrl()) +
       '" style="color:inherit;text-decoration:underline;font-weight:700">' + esc(t("sharePromptLink")) + '</a></p><p class="footer">' + esc(t("footer")) + "</p>";
     $app.innerHTML = html;
     bind($app);
@@ -498,12 +580,16 @@
     return Promise.resolve({ status: 200, data: { prize_id: hit ? hit.prize_id : null, remaining_chances: S.previewLeft, draw_no: S.act.limits.per_user_draws - S.previewLeft } });
   }
 
-  function doDraw() {
+  function doDraw(h) {
     if (S.busy) return;
+    h = h && h.land ? h : null;   // 舞台玩法传入 start/land/abort；盲盒沿用原来的开盒动画
     S.busy = true;
-    var gift = document.getElementById("gift"), btn = document.getElementById("openbtn");
-    if (gift) { gift.classList.add("shake"); gift.disabled = true; }
-    if (btn) { btn.disabled = true; btn.textContent = t("opening"); }
+    if (h) h.start();
+    else {
+      var gift = document.getElementById("gift"), btn = document.getElementById("openbtn");
+      if (gift) { gift.classList.add("shake"); gift.disabled = true; }
+      if (btn) { btn.disabled = true; btn.textContent = t("opening"); }
+    }
     var rid = store(key("pending"));
     if (!rid && !S.act.preview) { rid = newId(); store(key("pending"), rid); }
     var req;
@@ -513,18 +599,19 @@
       req = api("/api/draw", { user_id: S.uid, activity_id: S.act.activity_id, request_id: rid }).then(function () { throw new Error("simulated: response lost"); });
     }
     else req = api("/api/draw", { user_id: S.uid, activity_id: S.act.activity_id, request_id: rid });
-    Promise.all([req, wait(1100)]).then(function (res) {
+    Promise.all([req, wait(h ? 250 : 1100)]).then(function (res) {
       var r = res[0];
-      if (r.status >= 500) { S.busy = false; return showError(true); }
+      if (r.status >= 500) { S.busy = false; if (h) h.abort(); return showError(true); }
       if (!S.act.preview) store(key("pending"), null);
-      return Promise.all([refreshMe(), refreshAct()]).then(function () {
+      var show = r.status === 200 && h ? h.land(r.data) : Promise.resolve();
+      return Promise.all([refreshMe(), refreshAct(), show]).then(function () {
         S.busy = false;
         if (r.status === 200) showResult(r.data);
         else if (r.status === 429) showNoChances();
-        else if (r.status === 403) { closeModal(); renderAfter(); }
+        else if (r.status === 403) { closeModal(); if (h) loadCheckin().then(renderAfter); else renderAfter(); }
         else showError(false);
       });
-    }, function () { S.busy = false; showError(false); });
+    }, function () { S.busy = false; if (h) h.abort(); showError(false); });
   }
 
   function confetti() {
@@ -544,7 +631,7 @@
 
   function nextStepHTML(n) {
     var daily = S.act.limits.reset_period === "daily";
-    if (n > 0) return '<button class="cta" data-act="again">🎁 ' + esc(t("openAnother", { n: n })) + "</button>";
+    if (n > 0) return '<button class="cta" data-act="again">' + (hasStage() ? "↻ " : "🎁 ") + esc(t("openAnother", { n: n })) + "</button>";
     return '<p class="muted">' + esc(daily ? t("backTomorrow", { tz: tz() }) : t("allUsed")) + "</p>" +
       (isQuiz() ? '<button class="cta" data-act="shareFromModal">↗ ' + esc(t("shareCard")) + "</button>" : '<button class="cta" data-act="closeModal">' + esc(t("done")) + "</button>");
   }
@@ -559,8 +646,11 @@
     } else {
       var why = "";
       if (d.no_prize_reason === "win_cap_reached") why = '<p class="muted">' + esc(t("capReached")) + "</p>";
-      showModal('<button class="close" data-act="closeModal">✕</button><div class="giftbox open">🫙</div><h3>' + esc(t("empty")) + "</h3><p>" + esc(noPrizeText()) + "</p>" +
-        (isQuiz() && S.persona ? '<p class="muted">' + S.bank.personas[S.persona.key].emoji + " " + esc(t("cardKept")) + "</p>" : "") + why + meta + nextStepHTML(n));
+      // 有关系卡的题库：未中奖时把用户引向"测测你和 TA 的关系"；其他玩法沿用配置里的未中奖文案
+      var rel = isQuiz() && S.persona && S.bank && S.bank.relations;
+      var body = rel ? "<p><b>" + esc(t("emptyRel")) + "</b></p>" + (n > 0 ? '<button class="btn2" data-act="shareFromModal">↗ ' + esc(t("invite")) + "</button>" : "")
+        : "<p>" + esc(noPrizeText()) + "</p>" + (isQuiz() && S.persona ? '<p class="muted">' + S.bank.personas[S.persona.key].emoji + " " + esc(t("cardKept")) + "</p>" : "");
+      showModal('<button class="close" data-act="closeModal">✕</button><div class="giftbox open">' + (hasStage() ? ({ wheel: "🎡", checkin: "🗓️", calendar: "🚪" })[S.act.gameplay] : "🫙") + '</div><h3>' + esc(t("empty")) + "</h3>" + body + why + meta + nextStepHTML(n));
     }
   }
 
@@ -652,16 +742,275 @@
       esc(t("posterHint")) + '</p><a class="cta" download="shopper-type.png" href="' + url + '" style="text-decoration:none">⬇ ' + esc(t("download")) + "</a>");
   }
   function shareUrl() {
-    return location.origin + "/play?activity_id=" + encodeURIComponent(S.act.activity_id) + "&ref=" + S.persona.key;
+    return location.origin + "/play?activity_id=" + encodeURIComponent(S.act.activity_id) + "&ref=" + S.persona.key + "&by=" + selfTag();
   }
-  function share() {
+  function share(relText) {
     var p = S.bank.personas[S.persona.key], name = p.name[S.lang] || p.name.en;
-    var text = (copy("share_text") || "{persona}").split("{persona}").join(name);
+    var text = relText || (copy("share_text") || "{persona}").split("{persona}").join(name);
     var url = shareUrl();
     track("share");
     if (navigator.share) { navigator.share({ title: copy("title"), text: text, url: url }).catch(function () {}); return; }
     var done = function () { toast(t("copied")); };
     if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, done); else done();
+  }
+
+
+  // ------------------------------------------------------------------ gameplay stages
+  // 8 种玩法共用同一个外壳（规则页、剩余次数、结果弹窗、断网重试）；每种玩法只换"舞台"：
+  // 用户做什么动作、开奖动画长什么样。结果永远先由服务器 /api/draw 判定，舞台只负责把结果演出来。
+  Object.assign(T.en, {
+    spin: "Spin", spinning: "Spinning…", wheelNote: "Slice size = real odds. The server decides the result; the wheel only shows it to you.",
+    thanks: "Try again", freeShipShort: "Free ship", ptsShort: "{n} pts", spinsLeft: "{n} of {t} spins left", noSpins: "No spins left.",
+    ckStreak: "Day streak", ckCum: "Days checked in", ckGoal: "Goal: {n} days", ckToday: "Today", ckTomorrow: "Tomorrow", ckGift: "Draw",
+    ckBtn: "Check in today", ckDone: "Checked in today · come back tomorrow", ckClaim: "Claim your reward draw", ckClaimed: "Reward claimed. Thanks for showing up.",
+    ckRuleC: "Consecutive: miss a day and the streak starts again from 1.", ckRuleT: "Cumulative: any {n} days during the event count.",
+    ckYay: "Checked in · day {n}", ckUnlocked: "{n} days. Your reward draw is unlocked.", ckNotOpen: "Check-in isn't open right now.",
+    calOpened: "{n} of {t} doors opened", calToday: "Today", calMissed: "Missed", calOpen: "Open today's door", calDoneToday: "Today's door is open · next one at midnight ({tz})",
+    calArchive: "All past quizzes", calArchiveSub: "Every quiz you can take, and the card you got", archiveTitle: "Past quizzes",
+    archiveYour: "Your card: {name}", archiveNone: "Not taken yet", archiveGo: "Open", archiveEmpty: "No quizzes yet.",
+    stagePrizes: "What's inside", wheelPrizes: "Prizes on the wheel"
+  });
+  Object.assign(T.zh, {
+    spin: "转", spinning: "转动中…", wheelNote: "扇区大小 = 真实中奖概率。结果由服务器判定，转盘只负责把结果转给你看。",
+    thanks: "谢谢参与", freeShipShort: "免邮", ptsShort: "{n} 积分", spinsLeft: "还剩 {n} / {t} 次", noSpins: "次数已用完。",
+    ckStreak: "已连续签到", ckCum: "已累计签到", ckGoal: "目标 {n} 天", ckToday: "今天", ckTomorrow: "明天", ckGift: "抽奖",
+    ckBtn: "今日签到", ckDone: "今天已签到 · 明天再来", ckClaim: "领取签到抽奖", ckClaimed: "奖励已领取，谢谢你每天都来。",
+    ckRuleC: "连续签到：中断一天就从第 1 天重新计。", ckRuleT: "累计签到：活动期间任意 {n} 天都算。",
+    ckYay: "签到成功 · 第 {n} 天", ckUnlocked: "满 {n} 天，签到抽奖已解锁。", ckNotOpen: "现在不在签到时间内。",
+    calOpened: "已打开 {n} / {t} 格", calToday: "今天", calMissed: "已错过", calOpen: "打开今天这一格", calDoneToday: "今天这一格已打开 · 明天零点（{tz}）开下一格",
+    calArchive: "往期测试", calArchiveSub: "所有测试，以及你测出的人格卡", archiveTitle: "往期测试",
+    archiveYour: "你的结果：{name}", archiveNone: "还没测过", archiveGo: "去看看", archiveEmpty: "还没有测试。",
+    stagePrizes: "奖品", wheelPrizes: "转盘上的奖品"
+  });
+
+  function hasStage() { return !!STAGED[S.act.gameplay]; }
+  function stageHTML() { return ({ wheel: wheelHTML, checkin: checkinHTML, calendar: calendarHTML })[S.act.gameplay](); }
+  function stageBind() { var f = ({ wheel: wheelBind, checkin: checkinBind, calendar: calendarBind })[S.act.gameplay]; if (f) f(); }
+  function stageDraw() { ({ wheel: wheelSpin, checkin: checkinClaim, calendar: calendarOpen })[S.act.gameplay](); }
+  function isOpen() { return S.act.status === "open" || S.act.preview; }
+  function siteDate(d) {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: tz() || undefined, year: "numeric", month: "2-digit", day: "2-digit" }).format(d); }
+    catch (e) { return d.toISOString().slice(0, 10); }
+  }
+  function addDays(iso, n) { var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function mmdd(iso) { return iso.slice(5, 7) + "/" + iso.slice(8, 10); }
+  function shortPrize(tr) {
+    var r = tr.reward || {};
+    if (r.type === "coupon") return ({ USD: "$", EUR: "€", GBP: "£", AUD: "A$" }[r.currency] || "") + r.value;
+    if (r.type === "free_shipping") return t("freeShipShort");
+    if (r.type === "points") return t("ptsShort", { n: r.value });
+    return tierName(tr);
+  }
+
+  // ---- wheel：扇区面积按公示概率分配；指针停在哪一格由服务器结果决定
+  function wheelSegs() {
+    var segs = [], a = 0, sum = 0;
+    S.act.tiers.forEach(function (tr) { sum += tr.probability; });
+    var parts = S.act.tiers.map(function (tr) { return { tr: tr, p: tr.probability }; });
+    if (1 - sum > 1e-4) {   // "谢谢参与"拆成两半，和奖品交错摆放，避免一大块空白
+      var half = (1 - sum) / 2, mid = Math.ceil(parts.length / 2);
+      parts.splice(mid, 0, { tr: null, p: half }); parts.push({ tr: null, p: half });
+    }
+    parts.forEach(function (x) { x.a0 = a; a += x.p * 360; x.a1 = a; segs.push(x); });
+    return segs;
+  }
+  function pt(r, deg) { var rad = deg * Math.PI / 180; return [150 + r * Math.sin(rad), 150 - r * Math.cos(rad)]; }
+  function wheelHTML() {
+    var segs = wheelSegs(), R = 132, paths = "", labels = "", bulbs = "";
+    segs.forEach(function (sg, i) {
+      var p0 = pt(R, sg.a0), p1 = pt(R, sg.a1), large = sg.a1 - sg.a0 > 180 ? 1 : 0;
+      var gone = sg.tr && !S.act.preview && sg.tr.remaining <= 0;
+      var top = sg.tr && sg.tr === S.act.tiers[0];
+      var fill = gone ? "#E4E1DA" : !sg.tr ? "#F4EEDF" : top ? "#111" : (i % 2 ? "#FFFFFF" : "#FFE9A8");
+      paths += '<path class="seg" data-i="' + i + '" d="M150 150 L' + p0[0].toFixed(2) + " " + p0[1].toFixed(2) + " A" + R + " " + R + " 0 " + large + " 1 " +
+        p1[0].toFixed(2) + " " + p1[1].toFixed(2) + ' Z" fill="' + fill + '" stroke="#111" stroke-width="1.2"/>';
+      var mid = (sg.a0 + sg.a1) / 2, span = sg.a1 - sg.a0, lp = pt(R * 0.64, mid);
+      var txt = !sg.tr ? t("thanks") : (gone ? t("gone") : shortPrize(sg.tr));
+      var color = top && !gone ? "#F2C94C" : gone ? "#9a958a" : "#111";
+      var fs = span < 22 ? 11 : 14;
+      labels += '<g transform="translate(' + lp[0].toFixed(1) + " " + lp[1].toFixed(1) + ") rotate(" + mid.toFixed(1) + ')">' +
+        (sg.tr && span >= 16 ? '<text y="-9" text-anchor="middle" font-size="' + (fs + 4) + '">' + esc(tierEmoji(sg.tr)) + "</text>" : "") +
+        '<text y="' + (sg.tr && span >= 16 ? 10 : 4) + '" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="' + color + '">' + esc(txt) + "</text></g>";
+    });
+    for (var b = 0; b < 24; b++) { var q = pt(R + 9, b * 15); bulbs += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.6" fill="' + (b % 2 ? "#F2C94C" : "#fff") + '"/>'; }
+    var rot = S.wheelRot || 0, n = remaining(), total = S.act.limits.per_user_draws;
+    var can = isOpen() && n > 0;
+    return '<div class="stage wheel-stage"><div class="wheel-wrap">' +
+      '<svg viewBox="0 0 300 300" class="wheel-svg" aria-hidden="true"><circle cx="150" cy="150" r="146" fill="#111"/>' + bulbs +
+      '<g id="wheel-rot" style="transform-origin:150px 150px;transform:rotate(' + rot + 'deg)">' + paths + labels + "</g>" +
+      '<circle cx="150" cy="150" r="31" fill="#111" stroke="#F2C94C" stroke-width="2"/></svg>' +
+      '<div class="wheel-pointer"></div>' +
+      '<button class="wheel-hub" id="wheel-hub"' + (can ? "" : " disabled") + ">" + esc(t("spin")) + "</button></div>" +
+      '<button class="cta" id="wheel-go"' + (can ? "" : " disabled") + ">" + esc(copy("cta") || t("spin")) + "</button>" +
+      '<p class="chances">' + esc(n > 0 ? t("spinsLeft", { n: n, t: total }) : t("noSpins")) + "</p>" +
+      '<p class="stage-note">' + esc(t("wheelNote")) + "</p></div>";
+  }
+  function wheelBind() {
+    ["wheel-hub", "wheel-go"].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener("click", wheelSpin); });
+  }
+  function wheelSpin() {
+    if (S.busy || !isOpen()) return;
+    if (remaining() <= 0) return showNoChances();
+    var g = document.getElementById("wheel-rot");
+    doDraw({
+      start: function () { ["wheel-hub", "wheel-go"].forEach(function (id) { var b = document.getElementById(id); if (b) { b.disabled = true; } }); var go = document.getElementById("wheel-go"); if (go) go.textContent = t("spinning"); },
+      abort: function () { renderHome(); },
+      land: function (d) {
+        var segs = wheelSegs(), cands = segs.filter(function (x) { return d.prize_id ? x.tr && x.tr.prize_id === d.prize_id : !x.tr; });
+        var sg = cands[Math.floor(Math.random() * cands.length)] || segs[0];
+        var c = (sg.a0 + sg.a1) / 2 + (Math.random() * 2 - 1) * (sg.a1 - sg.a0) * 0.3;
+        var cur = S.wheelRot || 0, delta = ((360 - c) - (cur % 360) + 720) % 360, next = cur + 360 * 5 + delta;
+        S.wheelRot = next;
+        if (!g) return wait(0);
+        g.style.transition = "transform 4.2s cubic-bezier(.12,.7,.08,1)";
+        g.style.transform = "rotate(" + next + "deg)";
+        return wait(4400).then(function () {
+          var el2 = g.querySelector('.seg[data-i="' + segs.indexOf(sg) + '"]'); if (el2) el2.classList.add("hit");
+          return wait(500);
+        });
+      }
+    });
+  }
+
+  // ---- checkin：按天签到，达到天数后解锁抽奖（服务器记签到日期并校验）
+  function ckState() {
+    if (S.ck) return S.ck;
+    var need = (S.act.gameplay_rules || {}).checkin_days_required || 7;
+    return { days: [], count: 0, required: need, mode: (S.act.gameplay_rules || {}).checkin_mode || "consecutive", today: siteDate(new Date()), checked_today: false, unlocked: false };
+  }
+  function loadCheckin() {
+    if (S.act.gameplay !== "checkin" || S.act.preview) return Promise.resolve();
+    return api("/api/checkin?activity_id=" + encodeURIComponent(S.act.activity_id) + "&user_id=" + encodeURIComponent(S.uid)).then(function (r) { if (r.status === 200) S.ck = r.data; }, function () {});
+  }
+  function checkinHTML() {
+    var c = ckState(), need = c.required, n = c.count, today = c.today, cells = "";
+    var showN = Math.min(Math.max(need, 7), 14);
+    for (var i = 0; i < showN; i++) {
+      var date = c.checked_today ? addDays(today, i - (n - 1)) : addDays(today, i - n);
+      var done = i < n, isToday = date === today, isTmr = date === addDays(today, 1), gift = i === need - 1;
+      var label = isToday ? t("ckToday") : isTmr ? t("ckTomorrow") : mmdd(date);
+      cells += '<div class="ck-cell' + (done ? " done" : "") + (isToday && !done ? " today" : "") + (gift ? " gift" : "") + '" data-i="' + i + '">' +
+        '<span class="ck-d">' + esc(label) + '</span><span class="ck-i">' + (done ? "✓" : gift ? "🎁" : (i + 1)) + '</span>' +
+        (gift ? '<span class="ck-g">' + esc(t("ckGift")) + "</span>" : "") + "</div>";
+    }
+    var left = remaining(), btn;
+    if (!isOpen()) btn = '<button class="cta" disabled>' + esc(t("ckNotOpen")) + "</button>";
+    else if (c.unlocked && left > 0) btn = '<button class="cta gold" id="ck-claim">🎁 ' + esc(t("ckClaim")) + "</button>";
+    else if (c.unlocked) btn = '<p class="chances">' + esc(t("ckClaimed")) + "</p>";
+    else if (c.checked_today) btn = '<button class="cta" disabled>' + esc(t("ckDone")) + "</button>";
+    else btn = '<button class="cta" id="ck-go">' + esc(copy("cta") || t("ckBtn")) + "</button>";
+    var pctDone = Math.min(100, n / need * 100);
+    return '<div class="stage ck-stage card"><div class="ck-head"><div><small>' + esc(t(c.mode === "consecutive" ? "ckStreak" : "ckCum")) +
+      '</small><div class="ck-num">' + n + "<span> / " + need + "</span></div></div><span class=\"ck-goal\">" + esc(t("ckGoal", { n: need })) + "</span></div>" +
+      '<div class="ck-row">' + cells + '</div><div class="ck-bar"><i style="width:' + pctDone + '%"></i></div>' + btn +
+      '<p class="stage-note">' + esc(c.mode === "consecutive" ? t("ckRuleC") : t("ckRuleT", { n: need })) + "</p></div>";
+  }
+  function checkinBind() {
+    var go = document.getElementById("ck-go"), cl = document.getElementById("ck-claim");
+    if (go) go.addEventListener("click", doCheckin);
+    if (cl) cl.addEventListener("click", checkinClaim);
+  }
+  function doCheckin() {
+    if (S.busy) return;
+    S.busy = true;
+    var go = document.getElementById("ck-go"); if (go) go.disabled = true;
+    var req = S.act.preview ? Promise.resolve({ status: 200, data: (function () { var c = ckState(); c.count += 1; c.checked_today = true; c.unlocked = c.count >= c.required; return c; })() })
+      : api("/api/checkin", { activity_id: S.act.activity_id, user_id: S.uid });
+    req.then(function (r) {
+      S.busy = false;
+      if (r.status !== 200) { toast(t("ckNotOpen")); return renderHome(); }
+      S.ck = r.data; renderHome();
+      var cell = $app.querySelector('.ck-cell[data-i="' + (S.ck.count - 1) + '"]'); if (cell) cell.classList.add("pop");
+      toast(S.ck.unlocked ? t("ckUnlocked", { n: S.ck.required }) : t("ckYay", { n: S.ck.count }));
+    }, function () { S.busy = false; if (go) go.disabled = false; showError(false); });
+  }
+  function checkinClaim() {
+    if (S.busy) return;
+    if (remaining() <= 0) return showNoChances();
+    doDraw({
+      start: function () { var b = document.getElementById("ck-claim"); if (b) { b.disabled = true; b.textContent = t("opening"); } },
+      abort: function () { renderHome(); },
+      land: function () { var g = $app.querySelector(".ck-cell.gift"); if (g) g.classList.add("flip"); return wait(700); }
+    });
+  }
+
+  // ---- calendar：按日期每天开一格；每格可配不同主题（gameplay_rules.calendar_cells）
+  function calendarDays() {
+    var tw = S.act.time_window, s0 = siteDate(new Date(tw.start)), e0 = siteDate(new Date(tw.end)), out = [], d = s0;
+    while (d <= e0 && out.length < 31) { out.push(d); d = addDays(d, 1); }
+    return out;
+  }
+  function calendarOpened() {
+    var m = {};
+    (S.me && S.me.history || []).forEach(function (h) { var k = siteDate(new Date(h.at)); if (!m[k] || h.prize_id) m[k] = h; });
+    (S.previewHist || []).forEach(function (h) { m[h.day] = h; });
+    return m;
+  }
+  function calendarHTML() {
+    var days = calendarDays(), today = siteDate(new Date()), opened = calendarOpened(), cells = "", nOpen = 0;
+    var labels = (S.act.gameplay_rules || {}).calendar_cells || {};
+    var tiersById = {}; S.act.tiers.forEach(function (x) { tiersById[x.prize_id] = x; });
+    var lead = new Date(days[0] + "T12:00:00Z").getUTCDay();
+    for (var k = 0; k < lead; k++) cells += '<div class="cal-cell pad"></div>';
+    days.forEach(function (d) {
+      var h = opened[d], cls = "cal-cell", inner;
+      var lab = labels[d] ? (labels[d][S.lang] || labels[d].en || "") : "";
+      if (h) { nOpen++; cls += " opened"; var tr = h.prize_id && tiersById[h.prize_id]; inner = '<span class="cal-e">' + (tr ? tierEmoji(tr) : "·") + '</span><span class="cal-s">' + esc(tr ? shortPrize(tr) : t("emptyR")) + "</span>"; }
+      else if (d === today) { cls += " today" + (isOpen() && remaining() > 0 ? " can" : ""); inner = '<span class="cal-s">' + esc(t("calToday")) + "</span>"; }
+      else if (d < today) { cls += " missed"; inner = '<span class="cal-s">' + esc(t("calMissed")) + "</span>"; }
+      else { cls += " locked"; inner = '<span class="cal-e">🔒</span>'; }
+      cells += '<div class="' + cls + '" data-d="' + d + '"><span class="cal-n">' + parseInt(d.slice(8), 10) + "</span>" + inner + (lab ? '<span class="cal-l">' + esc(lab) + "</span>" : "") + "</div>";
+    });
+    var todayOpen = !!opened[today], can = isOpen() && remaining() > 0 && !todayOpen;
+    var wk = S.lang === "zh" ? ["日", "一", "二", "三", "四", "五", "六"] : ["S", "M", "T", "W", "T", "F", "S"];
+    var month = new Date(days[0] + "T12:00:00Z").toLocaleString(S.lang === "zh" ? "zh-CN" : "en-US", { month: "long", timeZone: "UTC" }).toUpperCase();
+    return '<div class="stage cal-stage card"><div class="cal-head"><div class="cal-month">' + esc(month) + "</div><small>" + esc(t("calOpened", { n: nOpen, t: days.length })) + "</small></div>" +
+      '<div class="cal-grid">' + wk.map(function (w) { return '<div class="cal-w">' + w + "</div>"; }).join("") + cells + "</div>" +
+      (can ? '<button class="cta gold" id="cal-go">' + esc(copy("cta") || t("calOpen")) + "</button>" : '<p class="chances">' + esc(todayOpen ? t("calDoneToday", { tz: tz() }) : (isOpen() ? t("noneDaily", { tz: tz() }) : "")) + "</p>") +
+      '<button class="archive" data-act="archive"><span><b>' + esc(t("calArchive")) + "</b><small>" + esc(t("calArchiveSub")) + "</small></span><i>→</i></button></div>";
+  }
+  function calendarBind() {
+    var go = document.getElementById("cal-go"), td = $app.querySelector(".cal-cell.today.can");
+    if (go) go.addEventListener("click", calendarOpen);
+    if (td) td.addEventListener("click", calendarOpen);
+  }
+  function calendarOpen() {
+    if (S.busy) return;
+    if (remaining() <= 0) return showNoChances();
+    var cell = $app.querySelector(".cal-cell.today");
+    doDraw({
+      start: function () { if (cell) cell.classList.add("opening"); var b = document.getElementById("cal-go"); if (b) { b.disabled = true; b.textContent = t("opening"); } },
+      abort: function () { renderHome(); },
+      land: function (d) {
+        if (S.act.preview) { S.previewHist = (S.previewHist || []).concat([{ day: siteDate(new Date()), prize_id: d.prize_id }]); }
+        if (cell) { cell.classList.remove("opening"); cell.classList.add("flip"); }
+        return wait(650);
+      }
+    });
+  }
+
+  // ---- 往期测试：日历下方的入口，列出所有测试导购活动和你测出的人格卡
+  function openArchive() {
+    $sheet.innerHTML = '<div class="sheet-body"><button class="close" style="position:sticky;float:right" data-act="closeSheet">✕</button><h3>' + esc(t("archiveTitle")) + '</h3><div class="spinner" style="margin:30px auto"></div></div>';
+    $sheet.hidden = false; bind($sheet);
+    var banks = {};
+    api("/api/public/quizzes").then(function (r) {
+      var list = (r.data && r.data.quizzes) || [];
+      var need = {};
+      list.forEach(function (q) { if (store("o4:" + q.activity_id + ":persona")) need[q.quiz_bank] = 1; });
+      return Promise.all(Object.keys(need).map(function (b) { return api("/api/content/" + b).then(function (x) { if (x.status === 200) banks[b] = x.data; }, function () {}); })).then(function () { return list; });
+    }).then(function (list) {
+      var rows = list.map(function (q) {
+        var c = q.copy[S.lang] || q.copy[q.default_locale] || {}, mine = store("o4:" + q.activity_id + ":persona"), bank = banks[q.quiz_bank];
+        var p = mine && bank && bank.personas[mine.key];
+        var when = q.time_window ? mmdd(siteDate(new Date(q.time_window.start))) + " – " + mmdd(siteDate(new Date(q.time_window.end))) : "";
+        return '<a class="arc-row" href="/play?activity_id=' + encodeURIComponent(q.activity_id) + '"><span class="arc-e">' + (p ? p.emoji : "?") + '</span><span class="arc-b"><b>' + esc(c.title || q.activity_id) +
+          "</b><small>" + esc((q.event_en ? q.event_en + " · " : "") + when) + "</small><em>" + esc(p ? t("archiveYour", { name: p.name[S.lang] || p.name.en }) : t("archiveNone")) + "</em></span><i>" + esc(t("archiveGo")) + " →</i></a>";
+      }).join("");
+      $sheet.querySelector(".sheet-body").innerHTML = '<button class="close" style="position:sticky;float:right" data-act="closeSheet">✕</button><h3>' + esc(t("archiveTitle")) + "</h3>" +
+        (rows || '<p class="muted">' + esc(t("archiveEmpty")) + "</p>");
+      bind($sheet);
+    }, function () { $sheet.hidden = true; showError(false); });
   }
 
   // ------------------------------------------------------------------ actions
@@ -675,14 +1024,19 @@
     start: function () { if (S.act.status === "ended" || S.act.status === "not_started") return; S.answers = []; track("quiz_start"); renderQuiz(0); },
     card: renderCard,
     box: openBoxModal,
-    again: function () { closeModal(); openBoxModal(); },
-    retry: function () { closeModal(); openBoxModal(); setTimeout(doDraw, 50); },
-    resume: function () { openBoxModal(); setTimeout(doDraw, 50); },
+    again: function () { closeModal(); if (hasStage()) { renderAfter(); if (S.act.gameplay === "wheel") setTimeout(stageDraw, 60); } else openBoxModal(); },
+    retry: function () { closeModal(); if (hasStage()) { renderAfter(); setTimeout(stageDraw, 50); } else { openBoxModal(); setTimeout(doDraw, 50); } },
+    resume: function () { if (hasStage()) stageDraw(); else { openBoxModal(); setTimeout(doDraw, 50); } },
+    archive: openArchive,
     closeModal: function () { closeModal(); renderAfter(); },
     closeLater: function () { closeModal(); renderAfter(); },
     closeSheet: function () { $sheet.hidden = true; },
     poster: openPoster,
-    share: share,
+    share: function () { share(); },
+    shareRel: function () {
+      var r = S.relation && S.bank.relations[S.relation.key];
+      share(r ? t("relShareText", { rel: r.name[S.lang] || r.name.en }) : null);
+    },
     shareFromModal: function () { closeModal(); renderAfter(); if (S.persona) share(); },
     loginConfirm: loginConfirm
   };
@@ -692,11 +1046,22 @@
   function renderDemo() {
     var d = document.getElementById("demo") || document.body.appendChild(el('<div id="demo" class="demo"></div>').firstChild);
     d.innerHTML = "<b>Demo panel</b>user: " + esc(S.uid) + '<br><button id="d-new">New user</button><button id="d-fail" class="' + (S.failNext ? "on" : "") +
-      '">Fail next box: ' + (S.failNext ? "ON" : "off") + '</button><button id="d-forget">Forget my card</button><button id="d-logout">Log out</button>';
+      '">Fail next box: ' + (S.failNext ? "ON" : "off") + '</button><button id="d-forget">Forget my card</button><button id="d-logout">Log out</button>' +
+      (S.bank && S.bank.relations ? '<button id="d-friend">Open a friend\'s link</button>' : "") +
+      (S.act.gameplay === "checkin" ? '<button id="d-ck">Pretend I checked in the past ' + (ckState().required - 1) + " days</button>" : "");
     d.querySelector("#d-new").onclick = function () { store("o4:uid", null); store("o4:login", null); store(key("persona"), null); store(key("pending"), null); location.reload(); };
     d.querySelector("#d-logout").onclick = function () { store("o4:login", null); closeModal(); renderAfter(); toast("Logged out"); };
     d.querySelector("#d-fail").onclick = function () { S.failNext = !S.failNext; updateDemo(); };
     d.querySelector("#d-forget").onclick = function () { store(key("persona"), null); store("o4:collection", null); S.persona = null; renderHome(); };
+    var ckb = d.querySelector("#d-ck");
+    if (ckb) ckb.onclick = function () {   // 演示用：补上前 N-1 天的签到，录屏时不必真的等 7 天
+      api("/api/checkin", { activity_id: S.act.activity_id, user_id: S.uid, demo_backfill: ckState().required - 1 }).then(function (r) { if (r.status === 200) { S.ck = r.data; renderHome(); } });
+    };
+    var fb = d.querySelector("#d-friend");
+    if (fb) fb.onclick = function () {   // 演示用：模拟"朋友分享给我的链接"，随机一个朋友人格
+      var ks = Object.keys(S.bank.personas), k = ks[Math.floor(Math.random() * ks.length)], u = new URL(location.href);
+      u.searchParams.set("ref", k); u.searchParams.set("by", "demo" + Math.floor(Math.random() * 90 + 10)); location.href = u.toString();
+    };
   }
   function updateDemo() { if (S.demo) renderDemo(); }
 
