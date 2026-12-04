@@ -40,7 +40,7 @@
       recovered: "Found it. That's the box you opened earlier.",
       preview: "Preview mode: results are simulated and use no real stock.",
       friend: "Your friend is {name}. What kind of shopper are you?",
-      colPrize: "Prize", colOdds: "Chance", colTotal: "Total", colLeft: "Left", noPrize: "No prize",
+      colPrize: "Prize", colOdds: "Chance", colTotal: "Total", colLeft: "Left", noPrize: "No prize", prizePool: "{total} prizes in this event · {left} left",
       perDaily: "per day (resets at midnight, {tz})", perEvent: "for the whole event",
       rule1: "{n} boxes per person {per}.", ruleWins: "Up to {w} prize(s) per person for the whole event.", ruleUnlimited: "No limit on prizes per person.",
       rule2: "Every box is decided by our server using the odds above. Your quiz answers don't change the odds.",
@@ -49,7 +49,9 @@
       myBoxes: "My boxes", noneYet: "No boxes opened yet.", won: "Won", emptyR: "Empty",
       copied: "Link copied. Send it to a friend!", posterTitle: "Your poster", posterHint: "Long-press the image or tap Download to save it.",
       download: "Download", footer: "All brands, products and prizes in this demo are fictional.",
-      drawNo: "Box #{n} · decided by our server at {time}", sharePrompt: "Who would you bet is the opposite type? Send it to them.",
+      drawNo: "Box #{n} · decided by our server at {time}", sharePrompt: "Who would you bet is the opposite type?", sharePromptLink: "Send it to them →",
+      loginTitle: "Log in to open your box", loginBody: "Prizes go to your account and apply at checkout.", loginField: "Phone or email",
+      loginBtn: "Confirm login", loginLater: "Not now", loginNote: "Demo: not connected to a real account system. Tapping confirm counts as logged in.", loggedIn: "Logged in",
       unavailable: "This activity isn't available right now.", reload: "Reload",
       generic: "Preview of a {g} activity, shown with the generic box page."
     },
@@ -81,7 +83,7 @@
       recovered: "找到了，这是你之前打开的那个盒子。",
       preview: "预览模式：结果为模拟，不消耗真实库存。",
       friend: "你的朋友是「{name}」。你是哪种购物人格？",
-      colPrize: "奖品", colOdds: "概率", colTotal: "总量", colLeft: "剩余", noPrize: "未中奖",
+      colPrize: "奖品", colOdds: "概率", colTotal: "总量", colLeft: "剩余", noPrize: "未中奖", prizePool: "本场奖品共 {total} 份，还剩 {left} 份",
       perDaily: "每天（{tz} 零点刷新）", perEvent: "整场活动",
       rule1: "每人{per} {n} 次开盒机会。", ruleWins: "每人整场最多中奖 {w} 次。", ruleUnlimited: "不限每人中奖次数。",
       rule2: "每次开盒的结果都由服务器按上面的概率决定，测试答案不影响概率。",
@@ -90,7 +92,9 @@
       myBoxes: "我的开盒记录", noneYet: "还没有开过盒子。", won: "获得", emptyR: "空盒",
       copied: "链接已复制，发给朋友吧！", posterTitle: "你的海报", posterHint: "长按图片或点“下载”保存。",
       download: "下载", footer: "本演示中的品牌、商品和奖品均为虚构。",
-      drawNo: "第 {n} 次开盒 · 由服务器于 {time} 判定", sharePrompt: "你觉得谁是你的反面人格？发给 TA 测测。",
+      drawNo: "第 {n} 次开盒 · 由服务器于 {time} 判定", sharePrompt: "你觉得谁是你的反面人格？", sharePromptLink: "发给 TA 测测 →",
+      loginTitle: "登录后开盒", loginBody: "奖品会存进你的账户，结账时直接可用。", loginField: "手机号或邮箱",
+      loginBtn: "确认登录", loginLater: "稍后再说", loginNote: "演示：未接入真实账号系统，点击确认即视为已登录。", loggedIn: "已登录",
       unavailable: "这个活动暂时无法访问。", reload: "重新加载",
       generic: "这是一个「{g}」活动的预览，使用通用开盒页展示。"
     }
@@ -233,6 +237,7 @@
     var ev = (S.act.meta && S.act.meta.event_en) || "Mystery box";
     var hasZh = S.act.locales.indexOf("zh") >= 0;
     return '<div class="topbar"><span class="chip dark">' + esc(ev) + "</span><div class=\"top-actions\">" +
+      (isQuiz() && store("o4:login") ? '<span class="chip login-chip">✓ ' + esc(t("loggedIn")) + "</span>" : "") +
       (hasZh ? '<button class="iconbtn" data-act="lang" aria-label="Switch language">' + (S.lang === "zh" ? "EN" : "中") + "</button>" : "") +
       '<button class="iconbtn" data-act="rules" aria-label="' + esc(t("rules")) + '">ⓘ</button></div></div>';
   }
@@ -260,7 +265,7 @@
   }
   function prizeList() {
     var rows = S.act.tiers.map(function (tr) {
-      // 用户端只公示概率；总量和剩余数量只在运营控制台展示
+      // 首页奖品列表只写概率；“规则与概率”里只公示全场奖品总数和剩余总数，不列各档数量
       var gone = !S.act.preview && tr.remaining <= 0;
       return '<div class="prize' + (gone ? " gone" : "") + '"><div class="pe">' + tierEmoji(tr) + '</div><div><div class="pn">' + esc(tierName(tr)) +
         (gone ? '<span class="tag">' + esc(t("gone")) + "</span>" : "") + '</div><div class="ps">' + esc(t("odds", { p: pct(tr.probability) })) +
@@ -441,7 +446,8 @@
       esc(t("share")) + '</button><button class="btn2" data-act="start">↻ ' + esc(t("retake")) + "</button></div>" +
       '<p class="muted center" style="margin-top:18px">' + esc(t("collection", { n: col.length, t: Object.keys(S.bank.personas).length })) + '</p><div class="collection">' +
       Object.keys(S.bank.personas).map(function (k) { return '<span class="' + (col.indexOf(k) >= 0 ? "" : "locked") + '" title="' + esc(S.bank.personas[k].name[S.lang] || "") + '">' + S.bank.personas[k].emoji + "</span>"; }).join("") +
-      '</div><p class="muted center">' + esc(t("sharePrompt")) + '</p><p class="footer">' + esc(t("footer")) + "</p>";
+      '</div><p class="muted center">' + esc(t("sharePrompt")) + ' <a class="linkish" data-act="share" href="' + esc(shareUrl()) +
+      '" style="color:inherit;text-decoration:underline;font-weight:700">' + esc(t("sharePromptLink")) + '</a></p><p class="footer">' + esc(t("footer")) + "</p>";
     $app.innerHTML = html;
     bind($app);
     track("result_view");
@@ -455,8 +461,23 @@
   }
   function closeModal() { $modal.hidden = true; $modal.innerHTML = ""; }
 
+  // 登录：纯前端演示，不连任何账号系统、不发给服务器；抽奖仍用匿名 S.uid
+  function showLogin() {
+    showModal('<button class="close" data-act="closeModal" aria-label="close">✕</button><div class="giftbox">🔐</div><h3>' + esc(t("loginTitle")) + "</h3><p>" +
+      esc(t("loginBody")) + '</p><input class="login" id="loginId" type="text" autocomplete="off" placeholder="' + esc(t("loginField")) + '">' +
+      '<button class="cta" data-act="loginConfirm">' + esc(t("loginBtn")) + '</button><button class="ghost" data-act="closeModal">' + esc(t("loginLater")) +
+      '</button><p class="muted" style="font-size:12px">' + esc(t("loginNote")) + "</p>");
+  }
+  function loginConfirm() {
+    var inp = document.getElementById("loginId"), name = inp && inp.value.trim();
+    store("o4:login", { name: name || "demo", at: new Date().toISOString() });
+    toast(t("loggedIn"));
+    closeModal(); openBoxModal();
+  }
+
   function openBoxModal() {
     if (S.busy) return;
+    if (isQuiz() && !store("o4:login")) return showLogin();
     var n = remaining();
     if (n <= 0) return showNoChances();
     showModal('<button class="close" data-act="closeModal" aria-label="close">✕</button><p class="muted">' + esc(t("tapToOpen")) + '</p><button class="giftbox" id="gift" aria-label="' +
@@ -565,6 +586,10 @@
       psum += tr.probability;
       return "<tr><td>" + tierEmoji(tr) + " " + esc(tierName(tr)) + '</td><td class="num">' + pct(tr.probability) + "</td></tr>";
     }).join("") + "<tr><td>" + esc(t("noPrize")) + '</td><td class="num">' + pct(Math.max(0, 1 - psum)) + "</td></tr>";
+    // 只公示全场奖品总数和剩余总数（剩余 = Σ(总量 − 已发放)，每次开盒后随活动数据刷新），不列各档数量
+    var poolTotal = 0, poolLeft = 0;
+    a.tiers.forEach(function (tr) { poolTotal += tr.stock_total || 0; poolLeft += a.preview || tr.remaining == null ? (tr.stock_total || 0) : tr.remaining; });
+    var pool = '<p class="muted" style="margin-top:8px">' + esc(t("prizePool", { total: poolTotal.toLocaleString(), left: poolLeft.toLocaleString() })) + "</p>";
     var per = lim.reset_period === "daily" ? t("perDaily", { tz: tz() }) : t("perEvent");
     var rules = [t("rule1", { n: lim.per_user_draws, per: per }), lim.per_user_wins === null ? t("ruleUnlimited") : t("ruleWins", { w: lim.per_user_wins }),
       t("rule2"), t("rule3"), t("rule4"), t("rule5", { start: fmtTime(a.time_window.start), end: fmtTime(a.time_window.end), tz: tz() })];
@@ -572,7 +597,7 @@
     var tiersById = {};
     a.tiers.forEach(function (x) { tiersById[x.prize_id] = x; });
     $sheet.innerHTML = '<div class="sheet-body" role="dialog" aria-modal="true"><button class="close" style="position:sticky;float:right" data-act="closeSheet">✕</button><h3>' + esc(t("rules")) +
-      '</h3><table class="odds"><thead><tr><th>' + esc(t("colPrize")) + '</th><th class="num">' + esc(t("colOdds")) + "</th></tr></thead><tbody>" + rows + '</tbody></table><ul class="rules">' +
+      '</h3><table class="odds"><thead><tr><th>' + esc(t("colPrize")) + '</th><th class="num">' + esc(t("colOdds")) + "</th></tr></thead><tbody>" + rows + "</tbody></table>" + pool + '<ul class="rules">' +
       rules.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul><h4>" + esc(t("myBoxes")) + '</h4><ul class="history">' +
       (hist.length ? hist.map(function (h) {
         var tr = h.prize_id && tiersById[h.prize_id];
@@ -626,10 +651,13 @@
     showModal('<button class="close" data-act="closeModal">✕</button><h3>' + esc(t("posterTitle")) + '</h3><img class="poster-img" alt="poster" src="' + url + '"><p class="muted">' +
       esc(t("posterHint")) + '</p><a class="cta" download="shopper-type.png" href="' + url + '" style="text-decoration:none">⬇ ' + esc(t("download")) + "</a>");
   }
+  function shareUrl() {
+    return location.origin + "/play?activity_id=" + encodeURIComponent(S.act.activity_id) + "&ref=" + S.persona.key;
+  }
   function share() {
     var p = S.bank.personas[S.persona.key], name = p.name[S.lang] || p.name.en;
     var text = (copy("share_text") || "{persona}").split("{persona}").join(name);
-    var url = location.origin + "/play?activity_id=" + encodeURIComponent(S.act.activity_id) + "&ref=" + S.persona.key;
+    var url = shareUrl();
     track("share");
     if (navigator.share) { navigator.share({ title: copy("title"), text: text, url: url }).catch(function () {}); return; }
     var done = function () { toast(t("copied")); };
@@ -655,7 +683,8 @@
     closeSheet: function () { $sheet.hidden = true; },
     poster: openPoster,
     share: share,
-    shareFromModal: function () { closeModal(); renderAfter(); if (S.persona) share(); }
+    shareFromModal: function () { closeModal(); renderAfter(); if (S.persona) share(); },
+    loginConfirm: loginConfirm
   };
   $sheet.addEventListener("click", function (e) { if (e.target === $sheet) $sheet.hidden = true; });
 
@@ -663,8 +692,9 @@
   function renderDemo() {
     var d = document.getElementById("demo") || document.body.appendChild(el('<div id="demo" class="demo"></div>').firstChild);
     d.innerHTML = "<b>Demo panel</b>user: " + esc(S.uid) + '<br><button id="d-new">New user</button><button id="d-fail" class="' + (S.failNext ? "on" : "") +
-      '">Fail next box: ' + (S.failNext ? "ON" : "off") + '</button><button id="d-forget">Forget my card</button>';
-    d.querySelector("#d-new").onclick = function () { store("o4:uid", null); store(key("persona"), null); store(key("pending"), null); location.reload(); };
+      '">Fail next box: ' + (S.failNext ? "ON" : "off") + '</button><button id="d-forget">Forget my card</button><button id="d-logout">Log out</button>';
+    d.querySelector("#d-new").onclick = function () { store("o4:uid", null); store("o4:login", null); store(key("persona"), null); store(key("pending"), null); location.reload(); };
+    d.querySelector("#d-logout").onclick = function () { store("o4:login", null); closeModal(); renderAfter(); toast("Logged out"); };
     d.querySelector("#d-fail").onclick = function () { S.failNext = !S.failNext; updateDemo(); };
     d.querySelector("#d-forget").onclick = function () { store(key("persona"), null); store("o4:collection", null); S.persona = null; renderHome(); };
   }

@@ -148,6 +148,8 @@ button:disabled { cursor: not-allowed; }
 .meta { font-size: 12px; color: var(--muted); margin-top: 8px; }
 .close { position: absolute; top: 12px; inset-inline-end: 12px; width: 34px; height: 34px; border-radius: 50%; background: #f2f2f2; font-weight: 900; }
 .mbox .cta { margin-top: 14px; font-size: 17px; padding: 16px; }
+.mbox input.login { display: block; width: 100%; margin-top: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; font-size: 16px; font-family: inherit; box-sizing: border-box; }
+.chip.login-chip { background: #e8f6ee; color: #1f7a4d; font-weight: 700; }
 
 .sheet-body { background: #fff; width: 100%; max-width: 440px; margin: 0 auto; border-radius: 26px 26px 0 0; padding: 20px 18px 28px; max-height: 88vh; overflow: auto; animation: up .25s ease; }
 @keyframes up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
