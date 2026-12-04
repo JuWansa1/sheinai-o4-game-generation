@@ -11,7 +11,7 @@ def demo_config():
     return {
         "schema_version": "o4-team-1",
         "activity_id": "us_blackfriday_quiz_2026",
-        "source_prompt": "给美国站做一个黑五购物人格测试：6 道情景题测出购物人格，测完开盲盒，奖品 10 美元券 20 张、5 美元券 100 张、免邮 500 份，每人每天 2 次开盒机会，整场最多中 1 次，英语和中文。",
+        "source_prompt": "给美国站做一个黑五购物人格测试：6 道情景题测出购物人格，测完开盲盒，奖品 10 美元券 20 张、5 美元券 100 张、免邮 650 份，每人每天 2 次开盒机会，整场最多中 1 次，英语和中文。",
         "gameplay": "quiz",
         "region": "US",
         "locales": ["en", "zh"],
@@ -28,7 +28,7 @@ def demo_config():
              "reward": {"type": "coupon", "value": 5, "currency": "USD", "min_spend": 29},
              "i18n": {"en": {"name": "$5 off orders $29+"}, "zh": {"name": "满 29 减 5 美元券"}},
              "display": {"color": "#F2A541", "emoji": "🎟️"}},
-            {"prize_id": "T3_FREESHIP", "probability": 0.3, "stock_total": 500,
+            {"prize_id": "T3_FREESHIP", "probability": 0.38, "stock_total": 650,
              "reward": {"type": "free_shipping", "value": 1},
              "i18n": {"en": {"name": "Free shipping"}, "zh": {"name": "免邮券"}},
              "display": {"color": "#3E8E7E", "emoji": "📦"}},
