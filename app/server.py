@@ -17,6 +17,7 @@ from .ai.llm import LLM, load_env_file
 from .ai.pipeline import Pipeline
 from .core import configkit as ck
 from .core.engine import Engine
+from .core.sites import ALLOWED_CURRENCIES
 from .seed import demo_config
 from .store import Store, now_iso
 
@@ -312,6 +313,7 @@ class Handler(BaseHTTPRequestHandler):
             app.sessions[sid] = {"text": text, "slots": box["slots"], "calls": calls + dcalls}
             status, issues, questions, regions = pl.precheck(box["slots"])
             return self.send_json(200, {"session": sid, "slots": box["slots"], "directions": dirs,
+                                        "currency": pl.currency_choice(text, box["slots"], regions),
                                         "precheck": {"status": status, "issues": issues, "questions": questions}})
         if p == "/api/console/create":
             sess = app.sessions.get(body.get("session") or "")
@@ -319,6 +321,10 @@ class Handler(BaseHTTPRequestHandler):
             if not text:
                 return self.send_json(400, {"error": "empty", "message": "请先输入一句话需求"})
             budget = body.get("budget") if isinstance(body.get("budget"), (int, float)) else None
+            currency = str(body.get("currency") or "").strip().upper()
+            if currency not in ALLOWED_CURRENCIES:
+                return self.send_json(400, {"error": "currency_required",
+                                            "message": "请先在“我听懂的”里选择币种（只支持 %s）" % "、".join(ALLOWED_CURRENCIES)})
             slots = None
             pre_calls = []
             if sess and not body.get("answers"):
@@ -328,7 +334,7 @@ class Handler(BaseHTTPRequestHandler):
                     slots["gameplay"] = body["gameplay"]
             if body.get("answers"):
                 text = text + "\n运营补充：" + body["answers"].strip()
-            res = pl.create(text, budget=budget, slots=slots)
+            res = pl.create(text, budget=budget, slots=slots, currency=currency)
             res["calls"] = pre_calls + res.get("calls", [])
             d = app.store.add_draft("create", text, res)
             return self.send_json(200, self.draft_view(d))

@@ -13,7 +13,7 @@ N = r"(\d+|[一二两三四五六七八九十])"
 CURRENCIES = sorted([("巴西雷亚尔", "BRL"), ("墨西哥比索", "MXN"), ("新加坡元", "SGD"), ("沙特里亚尔", "SAR"), ("瑞典克朗", "SEK"),
                      ("美元", "USD"), ("澳元", "AUD"), ("英镑", "GBP"), ("欧元", "EUR"), ("日元", "JPY"), ("加元", "CAD"),
                      ("雷亚尔", "BRL"), ("比索", "MXN"), ("里亚尔", "SAR"), ("迪拉姆", "AED"), ("兹罗提", "PLN"), ("泰铢", "THB"),
-                     ("韩元", "KRW"), ("卢比", "INR"), ("印尼盾", "IDR")], key=lambda x: -len(x[0]))
+                     ("韩元", "KRW"), ("卢比", "INR"), ("印尼盾", "IDR"), ("瑞士法郎", "CHF"), ("法郎", "CHF")], key=lambda x: -len(x[0]))
 SITE_WORDS = sorted([(v[0].replace("站", ""), k) for k, v in SITES.items()] +
                     [("中东", "MENA"), ("沙特", "SA"), ("印尼", "ID"), ("英国", "GB")], key=lambda x: -len(x[0]))
 GAMEPLAY_KW = [("签到", "checkin"), ("拼团", "group_buy"), ("助力", "assist"), ("测试", "quiz"), ("人格", "quiz"), ("答题", "quiz"),
@@ -329,7 +329,7 @@ def copy_for(cfg):
     en = {"title": ("%s %s" % (ev_en, GP_EN.get(g, ("Prize Draw", ""))[0])).strip(),
           "subtitle": "%d chance%s per person%s. Top prize: %s." % (n, "" if n == 1 else "s", " per day" if daily else "", ck.reward_label_en(top)),
           "cta": GP_EN.get(g, ("", "Play now"))[1],
-          "rules": "%d chance%s per person%s. %s. Odds and prizes left are shown on the rules page." % (
+          "rules": "%d chance%s per person%s. %s. Odds are shown on the rules page." % (
               n, "" if n == 1 else "s", " per day" if daily else " for the whole event",
               "No limit on prizes per person" if wins is None else "Up to %d prize%s per person" % (wins, "" if wins == 1 else "s")),
           "how_to_use": "Coupons land in Account > Coupons and apply at checkout when your order meets the minimum spend." if has_coupon
@@ -338,7 +338,7 @@ def copy_for(cfg):
     zh = {"title": "%s%s" % (ev_zh, GP_ZH.get(g, ("抽奖", ""))[0]),
           "subtitle": "每人%s %d 次机会，头奖：%s" % ("每天" if daily else "", n, ck.reward_label_zh(top)),
           "cta": GP_ZH.get(g, ("", "立即参与"))[1],
-          "rules": "每人%s %d 次机会，%s。各档概率和剩余名额在规则页公示。" % (
+          "rules": "每人%s %d 次机会，%s。各档概率在规则页公示。" % (
               "每天" if daily else "整场", n, "不限中奖次数" if wins is None else "整场最多中奖 %d 次" % wins),
           "how_to_use": "优惠券已放入「我的 > 优惠券」，订单满足门槛时结账自动抵扣。" if has_coupon else "奖励已直接发放到你的账户。",
           "share_text": "我是{persona}，你是哪种购物人格？" if g == "quiz" else "我在玩「%s%s」，一起来试试！" % (ev_zh, GP_ZH.get(g, ("活动", ""))[0])}

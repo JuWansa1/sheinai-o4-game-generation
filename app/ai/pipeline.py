@@ -17,7 +17,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from ..core import configkit as ck
-from ..core.sites import CURRENCY_ZH, RTL_LANGS, SITES, USD_RATE, local_iso, norm_region, parse_ts, site, valid_tz
+from ..core.sites import ALLOWED_CURRENCIES, CURRENCY_ZH, RTL_LANGS, SITES, USD_RATE, local_iso, norm_region, parse_ts, site, valid_tz
 from . import offline
 from .llm import LLM, AIUnavailable
 
@@ -76,7 +76,7 @@ Hard rules:
 3. Each tier name must contain its numeric value for coupon / product / points tiers (e.g. "USD 50 coupon", "500 points").
 4. No real brands. No religious, ethnic or political holidays or symbols. No stereotypes by gender, age, ethnicity or religion.
 5. Write natively in each locale, not word-for-word translation. Short, warm, a little playful; sound like a person, not a banner.
-6. "rules": 1-2 sentences stating chances per user (and whether they reset daily), the win cap, and that odds and remaining quantities are public on the rules page.
+6. "rules": 1-2 sentences stating chances per user (and whether they reset daily), the win cap, and that the odds are public on the rules page. Never mention prize quantities, totals or how many are left.
 7. "no_prize": an empathetic line for an empty result that points to a next step (e.g. try again later, keep your result card). Never blame the user.
 8. "how_to_use": how a winner uses the prize (e.g. it lands in Account > Coupons and applies at checkout), consistent with min_spend if present.
 Output shape:
@@ -329,9 +329,49 @@ class Pipeline(object):
             status = "clarification_required"
         return status, issues, questions, regions
 
+    def currency_choice(self, text, slots, regions):
+        """Which of the six site-supported currencies to pre-select in 我听懂的, or None (operator must pick).
+
+        A currency the prompt mentions is kept if it is supported; an unsupported or conflicting one is not
+        guessed at. With no currency mentioned, the site's own currency is pre-selected if it is supported."""
+        mentioned = []
+        for t in slots.get("tiers") or []:
+            c = str((t or {}).get("currency") or "").strip().upper()
+            if c and c not in mentioned:
+                mentioned.append(c)
+        squashed = re.sub(r"\s+", "", text or "")
+        for w, code in offline.CURRENCIES:
+            if w in squashed and code not in mentioned:
+                mentioned.append(code)
+        for code in re.findall(r"(?<![A-Za-z])([A-Z]{3})(?![A-Za-z])", text or ""):
+            if code in USD_RATE and code not in mentioned:
+                mentioned.append(code)
+        sup = "、".join(ALLOWED_CURRENCIES)
+
+        def out(value, source, note):
+            return {"value": value, "source": source, "mentioned": mentioned, "options": list(ALLOWED_CURRENCIES), "note": note}
+
+        def zh(c):
+            return "%s（%s）" % (CURRENCY_ZH.get(c, c), c)
+        if len(mentioned) > 1:
+            return out(None, "multiple", "需求里出现了多个币种（%s），一场活动只能用一个币种，请手动选择" % "、".join(zh(c) for c in mentioned))
+        if mentioned:
+            c = mentioned[0]
+            if c in ALLOWED_CURRENCIES:
+                return out(c, "said", "按需求原文：%s" % zh(c))
+            return out(None, "unsupported", "需求里的 %s 网站不支持（只支持 %s），请手动选择" % (zh(c), sup))
+        s = site(regions[0]) if len(regions) == 1 else None
+        if s and s["currency"] in ALLOWED_CURRENCIES:
+            return out(s["currency"], "site", "需求没说币种，按%s币种 %s 预选，请确认" % (s["name_zh"], zh(s["currency"])))
+        if s:
+            return out(None, "unsupported", "需求没说币种，%s的币种 %s 网站不支持（只支持 %s），请手动选择" % (s["name_zh"], zh(s["currency"]), sup))
+        return out(None, "none", "需求没说币种，请手动选择")
+
     # ------------------------------------------------------------------ defaults
-    def build_config(self, text, slots, region):
+    def build_config(self, text, slots, region, currency=None):
         s = site(region)
+        if currency:
+            s = dict(s, currency=currency)
         A = []  # assumptions
 
         def assume(path, value, reason):
@@ -436,6 +476,8 @@ class Pipeline(object):
             "compliance": {"show_probabilities": True, "share_rewards": bool(rules.get("share_bonus_draws"))},
             "meta": {"event": ev["name"] if ev else None, "event_en": ev["en"] if ev else None, "style_hint": style},
         }
+        if currency:
+            cfg["meta"]["currency"] = currency
         return cfg
 
     def _build_tiers(self, slots, s, pud, assume):
@@ -631,7 +673,7 @@ class Pipeline(object):
         return cfg
 
     # ------------------------------------------------------------------ public flows
-    def create(self, text, budget=None, slots=None):
+    def create(self, text, budget=None, slots=None, currency=None):
         calls = []
         if slots is None:
             slots = self.extract(text, calls)
@@ -640,7 +682,7 @@ class Pipeline(object):
             return {"status": status, "config": None, "issues": issues, "questions": questions, "calls": calls,
                     "slots": slots, "mode": "ai" if calls else "rules",
                     "validation": {"passed": False, "errors": [i["message"] for i in issues]}}
-        cfg = self.build_config(text, slots, regions[0])
+        cfg = self.build_config(text, slots, regions[0], currency=currency)
         notes = self.write_copy(cfg, calls)
         self._finish(cfg, calls)
         v = ck.validate(cfg, budget=budget)
@@ -694,6 +736,7 @@ class Pipeline(object):
         new = copy.deepcopy(base)
         new["source_prompt"] = text
         new["region"] = target["region"]
+        (new.get("meta") or {}).pop("currency", None)  # 复用后奖品换成目标站点币种
         A = [a for a in new.get("assumptions") or [] if a.get("path") not in ("time_window", "time_window.timezone", "locales", "default_locale")]
         # 币种：活动只能用目标站点的币种；需求点名了别的币种就追问，否则按参考汇率换算面值和门槛
         dst = target["currency"]

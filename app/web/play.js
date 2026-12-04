@@ -22,10 +22,10 @@
       notStarted: "Opens {when}", notStartedBody: "The quiz and boxes go live at {start} ({tz}).",
       ended: "This drop has ended", endedBody: "Thanks for playing. Your shopper card is still yours to share.",
       soldOut: "All prizes have been claimed", soldOutBody: "The quiz is still open and still fun, but boxes can't contain prizes any more.",
-      computing: "Reading your cart energy…", you: "You're", rarity: "{p}% of players so far", rarityNew: "1 of 8 shopper types",
+      computing: "Reading your cart energy…", you: "You're", rarity: "{p}% of players so far", rarityNew: "1 of {t} shopper types",
       a_speed: "Speed", a_deal: "Deal radar", a_trend: "Trend sense", a_disc: "Cart discipline",
       roastLabel: "Shopping data, roasted", item: "Your signature piece", fictional: "fictional item · USD",
-      savePoster: "Save poster", share: "Share", retake: "Retake", collection: "Shopper types you've unlocked: {n} / 8",
+      savePoster: "Save poster", share: "Share", retake: "Retake", collection: "Shopper types you've unlocked: {n} / {t}",
       tapToOpen: "Tap the box to open it", opening: "Opening…", youGot: "You got", howToUse: "How to use",
       empty: "Empty box", cardKept: "Your shopper card is still yours.", openAnother: "Open another box ({n} left)",
       backTomorrow: "New boxes tomorrow at midnight ({tz}).", allUsed: "That was your last box for this event.",
@@ -63,10 +63,10 @@
       notStarted: "{when}开始", notStartedBody: "测试和开盒将在 {start}（{tz}）开放。",
       ended: "活动已结束", endedBody: "谢谢参与！你的人格卡仍然可以分享。",
       soldOut: "奖品已全部发完", soldOutBody: "测试还能玩，也一样有趣；只是盲盒里已经不会再有奖品。",
-      computing: "正在读取你的购物车能量…", you: "你是", rarity: "目前 {p}% 的玩家是这一型", rarityNew: "8 种购物人格之一",
+      computing: "正在读取你的购物车能量…", you: "你是", rarity: "目前 {p}% 的玩家是这一型", rarityNew: "{t} 种购物人格之一",
       a_speed: "手速", a_deal: "好价雷达", a_trend: "潮流嗅觉", a_disc: "购物车自律",
       roastLabel: "购物数据梗", item: "你的本命装备", fictional: "虚构商品 · 美元价",
-      savePoster: "保存海报", share: "分享", retake: "再测一次", collection: "已解锁的购物人格：{n} / 8",
+      savePoster: "保存海报", share: "分享", retake: "再测一次", collection: "已解锁的购物人格：{n} / {t}",
       tapToOpen: "点一下盲盒打开", opening: "正在开盒…", youGot: "恭喜获得", howToUse: "怎么用",
       empty: "这次是空盒", cardKept: "你的人格卡还在，随时可以分享。", openAnother: "再开一个（还剩 {n} 次）",
       backTomorrow: "明天零点（{tz}）会有新的开盒机会。", allUsed: "这是你本场最后一次开盒机会。",
@@ -258,11 +258,11 @@
   }
   function prizeList() {
     var rows = S.act.tiers.map(function (tr) {
-      var left = S.act.preview ? tr.stock_total : tr.remaining, gone = left <= 0;
-      var w = tr.stock_total ? Math.max(0, Math.min(100, left / tr.stock_total * 100)) : 0;
+      // 用户端只公示概率；总量和剩余数量只在运营控制台展示
+      var gone = !S.act.preview && tr.remaining <= 0;
       return '<div class="prize' + (gone ? " gone" : "") + '"><div class="pe">' + tierEmoji(tr) + '</div><div><div class="pn">' + esc(tierName(tr)) +
         (gone ? '<span class="tag">' + esc(t("gone")) + "</span>" : "") + '</div><div class="ps">' + esc(t("odds", { p: pct(tr.probability) })) +
-        '</div><div class="bar"><i style="width:' + w + '%"></i></div></div><div class="pl">' + t("left", { n: left, t: tr.stock_total }) + "</div></div>";
+        "</div></div></div>";
     }).join("");
     return '<div class="card"><h2>' + esc(isQuiz() ? t("prizesTitle") : t("prizesTitleGeneric")) + "</h2>" + rows +
       '<p class="fineprint">' + esc(copy("rules")) + ' <button class="linkish" data-act="rules" style="text-decoration:underline;font-weight:700">' + esc(t("rules")) + "</button></p></div>";
@@ -329,22 +329,44 @@
     });
   }
 
+  // 题库包的维度与能力条都从题库 JSON 读取（dimensions[d].codes = [负向代码, 正向代码]，attributes = 能力条定义），
+  // 换一个题库包（如 4 维 16 型）不需要改这里。旧题库缺这些字段时用下面的默认值，行为与原来一致。
+  var V1_CODES = { pace: ["plan", "dash"], wallet: ["deal", "treat"], vibe: ["classic", "trend"] };
+  var V1_ATTRS = [{ key: "speed", label: "a_speed", weights: { pace: 1 } }, { key: "deal", label: "a_deal", weights: { wallet: -1 } },
+    { key: "trend", label: "a_trend", weights: { vibe: 1 } }, { key: "disc", label: "a_disc", weights: { pace: -0.5, wallet: -0.5 } }];
+  function bankDims() { return Object.keys(S.bank.dimensions || V1_CODES); }
+  function bankAttrs() { return S.bank.attributes || V1_ATTRS; }
+  function attrLabel(a) { return typeof a.label === "string" ? t(a.label) : (a.label[S.lang] || a.label.en); }
+
   function computePersona() {
-    var qs = questions(), s = { pace: 0, wallet: 0, vibe: 0 }, max = { pace: 0, wallet: 0, vibe: 0 }, lastPace = 0;
+    var qs = questions(), dims = bankDims(), s = {}, max = {}, last = {};
+    dims.forEach(function (d) { s[d] = 0; max[d] = 0; last[d] = 0; });
     qs.forEach(function (q, i) {
       var o = q.options[S.answers[i] || 0];
-      Object.keys(o.scores).forEach(function (d) { s[d] += o.scores[d]; if (d === "pace") lastPace = o.scores[d]; });
+      Object.keys(o.scores).forEach(function (d) { s[d] += o.scores[d]; if (o.scores[d]) last[d] = o.scores[d]; });
       Object.keys(q.options[0].scores).forEach(function (d) { max[d] += Math.abs(q.options[0].scores[d]); });
     });
-    var code = [s.pace > 0 || (s.pace === 0 && lastPace > 0) ? "dash" : "plan", s.wallet > 0 ? "treat" : "deal", s.vibe > 0 ? "trend" : "classic"];
+    var code = dims.map(function (d) {
+      var def = (S.bank.dimensions || {})[d] || {}, codes = def.codes || V1_CODES[d];
+      var tie = def.codes ? def.tie : (d === "pace" ? "last" : undefined);   // 旧题库：沿用原来"节奏平分看最后一次作答"的规则
+      var pos = s[d] > 0 || (s[d] === 0 && tie === "last" && last[d] > 0);   // 平分时：tie 为 "last" 看最后一次作答，否则取负向
+      return codes[pos ? 1 : 0];
+    });
     var k = Object.keys(S.bank.personas).filter(function (x) { return S.bank.personas[x].code.join() === code.join(); })[0];
     function n(v, m) { return m ? v / m : 0; }
     function clamp(v) { return Math.round(Math.max(8, Math.min(98, v))); }
-    var attrs = {
-      speed: clamp(50 + n(s.pace, max.pace) * 46), deal: clamp(50 - n(s.wallet, max.wallet) * 46),
-      trend: clamp(50 + n(s.vibe, max.vibe) * 46), disc: clamp(50 + (-n(s.pace, max.pace) - n(s.wallet, max.wallet)) / 2 * 46)
-    };
+    var attrs = {};
+    bankAttrs().forEach(function (a) {
+      var sum = 0;
+      Object.keys(a.weights).forEach(function (d) { sum += a.weights[d] * n(s[d] || 0, max[d] || 0); });
+      attrs[a.key] = clamp(50 + sum * 46);
+    });
     return { key: k, attrs: attrs, at: Date.now() };
+  }
+
+  function attrBars() {
+    var a = S.persona.attrs;
+    return bankAttrs().map(function (d) { return [attrLabel(d), a[d.key]]; });
   }
 
   function finishQuiz() {
@@ -365,21 +387,33 @@
 
   function rarityText(k) {
     var total = Object.keys(S.pstats).reduce(function (a, x) { return a + S.pstats[x]; }, 0);
-    if (total < 20) return t("rarityNew");
+    if (total < 20) return t("rarityNew", { t: Object.keys(S.bank.personas).length });
     return t("rarity", { p: Math.max(1, Math.round((S.pstats[k] || 0) / total * 100)) });
   }
 
   function cardHTML() {
-    var p = S.bank.personas[S.persona.key], L = S.lang, a = S.persona.attrs;
-    var bars = [["a_speed", a.speed], ["a_deal", a.deal], ["a_trend", a.trend], ["a_disc", a.disc]].map(function (x) {
-      return '<div class="attr"><span>' + esc(t(x[0])) + '</span><span class="track"><i style="width:' + x[1] + '%"></i></span><span>' + x[1] + "</span></div>";
+    var p = S.bank.personas[S.persona.key], L = S.lang;
+    var bars = attrBars().map(function (x) {
+      return '<div class="attr"><span>' + esc(x[0]) + '</span><span class="track"><i style="width:' + x[1] + '%"></i></span><span>' + x[1] + "</span></div>";
     }).join("");
     return '<div class="pcard" style="background:linear-gradient(135deg,' + p.color[0] + "," + p.color[1] + ')"><div class="you">' + esc(t("you")) +
       '</div><div class="pemoji">' + p.emoji + "</div><h2>" + esc(p.name[L] || p.name.en) + '</h2><span class="rar">' + esc(rarityText(S.persona.key)) +
       '</span><p class="praise">“' + esc(p.praise[L] || p.praise.en) + '”</p><div class="attrs">' + bars + '</div><div class="roast"><small>' + esc(t("roastLabel")) +
-      "</small>" + esc(p.roast[L] || p.roast.en) + '</div><div class="item"><div class="thumb">👕</div><div><div class="muted" style="font-size:11.5px;font-weight:800;text-transform:uppercase">' +
-      esc(t("item")) + '</div><div class="iname">' + esc(p.item.name[L] || p.item.name.en) + '</div><div class="iprice">$' + p.item.price_usd +
-      (p.item.orig_usd > p.item.price_usd ? "<s>$" + p.item.orig_usd + "</s>" : "") + " · " + esc(t("fictional")) + "</div></div></div></div>";
+      "</small>" + esc(p.roast[L] || p.roast.en) + '</div><div class="item"><div class="thumb">' + itemThumb(p.item) + '</div><div><div class="muted" style="font-size:11.5px;font-weight:800;text-transform:uppercase">' +
+      esc(t("item")) + '</div><div class="iname">' + itemName(p.item) + '</div><div class="iprice">$' + usd(p.item.price_usd) +
+      (p.item.orig_usd > p.item.price_usd ? "<s>$" + usd(p.item.orig_usd) + "</s>" : "") + (itemUrl(p.item) ? "" : " · " + esc(t("fictional"))) + "</div></div></div></div>";
+  }
+  // 商品可选 url 字段：有链接时商品名可点击，新标签页打开商品详情（只接受 https 链接）
+  function usd(v) { return Number(v).toFixed(2); }
+  function itemUrl(item) { return item && typeof item.url === "string" && /^https:\/\//.test(item.url) ? item.url : ""; }
+  // 商品可选 image 字段：站内图片路径（/static/...）；没有时显示通用图标 👕
+  function itemThumb(item) {
+    var img = item && typeof item.image === "string" && /^\/static\//.test(item.image) ? item.image : "";
+    return img ? '<img src="' + esc(img) + '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block">' : "👕";
+  }
+  function itemName(item) {
+    var name = esc(item.name[S.lang] || item.name.en), url = itemUrl(item);
+    return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">' + name + " ↗</a>" : name;
   }
 
   function renderCard() {
@@ -392,7 +426,7 @@
       (winsCapped() && open && n > 0 ? '<p class="muted center">' + esc(t("winCapNote")) + "</p>" : "") +
       '<div class="row" style="margin-top:12px"><button class="btn2" data-act="poster">🖼️ ' + esc(t("savePoster")) + '</button><button class="btn2" data-act="share">↗ ' +
       esc(t("share")) + '</button><button class="btn2" data-act="start">↻ ' + esc(t("retake")) + "</button></div>" +
-      '<p class="muted center" style="margin-top:18px">' + esc(t("collection", { n: col.length })) + '</p><div class="collection">' +
+      '<p class="muted center" style="margin-top:18px">' + esc(t("collection", { n: col.length, t: Object.keys(S.bank.personas).length })) + '</p><div class="collection">' +
       Object.keys(S.bank.personas).map(function (k) { return '<span class="' + (col.indexOf(k) >= 0 ? "" : "locked") + '" title="' + esc(S.bank.personas[k].name[S.lang] || "") + '">' + S.bank.personas[k].emoji + "</span>"; }).join("") +
       '</div><p class="muted center">' + esc(t("sharePrompt")) + '</p><p class="footer">' + esc(t("footer")) + "</p>";
     $app.innerHTML = html;
@@ -516,9 +550,8 @@
     var a = S.act, lim = a.limits, psum = 0;
     var rows = a.tiers.map(function (tr) {
       psum += tr.probability;
-      return "<tr><td>" + tierEmoji(tr) + " " + esc(tierName(tr)) + '</td><td class="num">' + pct(tr.probability) + '</td><td class="num">' + tr.stock_total +
-        '</td><td class="num">' + (a.preview ? tr.stock_total : tr.remaining) + "</td></tr>";
-    }).join("") + "<tr><td>" + esc(t("noPrize")) + '</td><td class="num">' + pct(Math.max(0, 1 - psum)) + '</td><td class="num">—</td><td class="num">—</td></tr>';
+      return "<tr><td>" + tierEmoji(tr) + " " + esc(tierName(tr)) + '</td><td class="num">' + pct(tr.probability) + "</td></tr>";
+    }).join("") + "<tr><td>" + esc(t("noPrize")) + '</td><td class="num">' + pct(Math.max(0, 1 - psum)) + "</td></tr>";
     var per = lim.reset_period === "daily" ? t("perDaily", { tz: tz() }) : t("perEvent");
     var rules = [t("rule1", { n: lim.per_user_draws, per: per }), lim.per_user_wins === null ? t("ruleUnlimited") : t("ruleWins", { w: lim.per_user_wins }),
       t("rule2"), t("rule3"), t("rule4"), t("rule5", { start: fmtTime(a.time_window.start), end: fmtTime(a.time_window.end), tz: tz() })];
@@ -526,8 +559,7 @@
     var tiersById = {};
     a.tiers.forEach(function (x) { tiersById[x.prize_id] = x; });
     $sheet.innerHTML = '<div class="sheet-body" role="dialog" aria-modal="true"><button class="close" style="position:sticky;float:right" data-act="closeSheet">✕</button><h3>' + esc(t("rules")) +
-      '</h3><table class="odds"><thead><tr><th>' + esc(t("colPrize")) + '</th><th class="num">' + esc(t("colOdds")) + '</th><th class="num">' + esc(t("colTotal")) +
-      '</th><th class="num">' + esc(t("colLeft")) + "</th></tr></thead><tbody>" + rows + '</tbody></table><ul class="rules">' +
+      '</h3><table class="odds"><thead><tr><th>' + esc(t("colPrize")) + '</th><th class="num">' + esc(t("colOdds")) + "</th></tr></thead><tbody>" + rows + '</tbody></table><ul class="rules">' +
       rules.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul><h4>" + esc(t("myBoxes")) + '</h4><ul class="history">' +
       (hist.length ? hist.map(function (h) {
         var tr = h.prize_id && tiersById[h.prize_id];
@@ -560,10 +592,10 @@
     x.font = "160px " + font; x.fillText(p.emoji, 80, 150);
     x.font = "900 86px " + font; var y = wrap(x, p.name[L] || p.name.en, 80, 350, W - 160, 96);
     x.font = "700 44px " + font; y = wrap(x, "“" + (p.praise[L] || p.praise.en) + "”", 80, y + 30, W - 160, 58);
-    var a = S.persona.attrs, bars = [["a_speed", a.speed], ["a_deal", a.deal], ["a_trend", a.trend], ["a_disc", a.disc]];
+    var bars = attrBars();
     y += 30;
     bars.forEach(function (b) {
-      x.font = "700 32px " + font; x.fillStyle = "#fff"; x.fillText(t(b[0]), 80, y);
+      x.font = "700 32px " + font; x.fillStyle = "#fff"; x.fillText(b[0], 80, y);
       x.fillStyle = "rgba(255,255,255,.3)"; x.fillRect(420, y + 8, 520, 22);
       x.fillStyle = "#fff"; x.fillRect(420, y + 8, 520 * b[1] / 100, 22);
       y += 56;

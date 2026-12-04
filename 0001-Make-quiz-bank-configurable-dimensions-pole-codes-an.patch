@@ -1,0 +1,165 @@
+From 45317f8ba0591e108f6bf1ea7dfec865ca56e614 Mon Sep 17 00:00:00 2001
+From: Sarah <sarah@example.com>
+Date: Thu, 3 Dec 2026 19:10:06 -0800
+Subject: [PATCH] Make quiz bank configurable: dimensions, pole codes and
+ attribute bars read from the bank JSON
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01ArzAaPSyZLuYFR7kM4By1V
+---
+ app/content/bf_persona_v1.json | 12 +++++--
+ app/web/play.js                | 58 +++++++++++++++++++++++-----------
+ 2 files changed, 49 insertions(+), 21 deletions(-)
+
+diff --git a/app/content/bf_persona_v1.json b/app/content/bf_persona_v1.json
+index 341f45b..852bef1 100644
+--- a/app/content/bf_persona_v1.json
++++ b/app/content/bf_persona_v1.json
+@@ -2,10 +2,16 @@
+   "id": "bf_persona_v1",
+   "note": "Black Friday shopper persona bank. Product preset; AI may rewrite wording per activity. All items are from the brief's fictional catalog.",
+   "dimensions": {
+-    "pace": {"en": ["Planner", "Dasher"], "zh": ["规划派", "手速派"]},
+-    "wallet": {"en": ["Deal hunter", "Treat-yourself"], "zh": ["精打细算", "犒劳自己"]},
+-    "vibe": {"en": ["Timeless", "Trend-first"], "zh": ["经典派", "潮流派"]}
++    "pace": {"en": ["Planner", "Dasher"], "zh": ["规划派", "手速派"], "codes": ["plan", "dash"], "tie": "last"},
++    "wallet": {"en": ["Deal hunter", "Treat-yourself"], "zh": ["精打细算", "犒劳自己"], "codes": ["deal", "treat"]},
++    "vibe": {"en": ["Timeless", "Trend-first"], "zh": ["经典派", "潮流派"], "codes": ["classic", "trend"]}
+   },
++  "attributes": [
++    {"key": "speed", "label": {"en": "Speed", "zh": "手速"}, "weights": {"pace": 1}},
++    {"key": "deal", "label": {"en": "Deal radar", "zh": "好价雷达"}, "weights": {"wallet": -1}},
++    {"key": "trend", "label": {"en": "Trend sense", "zh": "潮流嗅觉"}, "weights": {"vibe": 1}},
++    {"key": "disc", "label": {"en": "Cart discipline", "zh": "购物车自律"}, "weights": {"pace": -0.5, "wallet": -0.5}}
++  ],
+   "questions": [
+     {"id": "q1", "emoji": "🕛",
+      "text": {"en": "It's 11:58 PM. The Black Friday drop goes live at midnight. You're…", "zh": "晚上 11:58，黑五零点开抢。你正在……"},
+diff --git a/app/web/play.js b/app/web/play.js
+index 3307323..4b20f90 100644
+--- a/app/web/play.js
++++ b/app/web/play.js
+@@ -22,10 +22,10 @@
+       notStarted: "Opens {when}", notStartedBody: "The quiz and boxes go live at {start} ({tz}).",
+       ended: "This drop has ended", endedBody: "Thanks for playing. Your shopper card is still yours to share.",
+       soldOut: "All prizes have been claimed", soldOutBody: "The quiz is still open and still fun, but boxes can't contain prizes any more.",
+-      computing: "Reading your cart energy…", you: "You're", rarity: "{p}% of players so far", rarityNew: "1 of 8 shopper types",
++      computing: "Reading your cart energy…", you: "You're", rarity: "{p}% of players so far", rarityNew: "1 of {t} shopper types",
+       a_speed: "Speed", a_deal: "Deal radar", a_trend: "Trend sense", a_disc: "Cart discipline",
+       roastLabel: "Shopping data, roasted", item: "Your signature piece", fictional: "fictional item · USD",
+-      savePoster: "Save poster", share: "Share", retake: "Retake", collection: "Shopper types you've unlocked: {n} / 8",
++      savePoster: "Save poster", share: "Share", retake: "Retake", collection: "Shopper types you've unlocked: {n} / {t}",
+       tapToOpen: "Tap the box to open it", opening: "Opening…", youGot: "You got", howToUse: "How to use",
+       empty: "Empty box", cardKept: "Your shopper card is still yours.", openAnother: "Open another box ({n} left)",
+       backTomorrow: "New boxes tomorrow at midnight ({tz}).", allUsed: "That was your last box for this event.",
+@@ -63,10 +63,10 @@
+       notStarted: "{when}开始", notStartedBody: "测试和开盒将在 {start}（{tz}）开放。",
+       ended: "活动已结束", endedBody: "谢谢参与！你的人格卡仍然可以分享。",
+       soldOut: "奖品已全部发完", soldOutBody: "测试还能玩，也一样有趣；只是盲盒里已经不会再有奖品。",
+-      computing: "正在读取你的购物车能量…", you: "你是", rarity: "目前 {p}% 的玩家是这一型", rarityNew: "8 种购物人格之一",
++      computing: "正在读取你的购物车能量…", you: "你是", rarity: "目前 {p}% 的玩家是这一型", rarityNew: "{t} 种购物人格之一",
+       a_speed: "手速", a_deal: "好价雷达", a_trend: "潮流嗅觉", a_disc: "购物车自律",
+       roastLabel: "购物数据梗", item: "你的本命装备", fictional: "虚构商品 · 美元价",
+-      savePoster: "保存海报", share: "分享", retake: "再测一次", collection: "已解锁的购物人格：{n} / 8",
++      savePoster: "保存海报", share: "分享", retake: "再测一次", collection: "已解锁的购物人格：{n} / {t}",
+       tapToOpen: "点一下盲盒打开", opening: "正在开盒…", youGot: "恭喜获得", howToUse: "怎么用",
+       empty: "这次是空盒", cardKept: "你的人格卡还在，随时可以分享。", openAnother: "再开一个（还剩 {n} 次）",
+       backTomorrow: "明天零点（{tz}）会有新的开盒机会。", allUsed: "这是你本场最后一次开盒机会。",
+@@ -329,24 +329,46 @@
+     });
+   }
+ 
++  // 题库包的维度与能力条都从题库 JSON 读取（dimensions[d].codes = [负向代码, 正向代码]，attributes = 能力条定义），
++  // 换一个题库包（如 4 维 16 型）不需要改这里。旧题库缺这些字段时用下面的默认值，行为与原来一致。
++  var V1_CODES = { pace: ["plan", "dash"], wallet: ["deal", "treat"], vibe: ["classic", "trend"] };
++  var V1_ATTRS = [{ key: "speed", label: "a_speed", weights: { pace: 1 } }, { key: "deal", label: "a_deal", weights: { wallet: -1 } },
++    { key: "trend", label: "a_trend", weights: { vibe: 1 } }, { key: "disc", label: "a_disc", weights: { pace: -0.5, wallet: -0.5 } }];
++  function bankDims() { return Object.keys(S.bank.dimensions || V1_CODES); }
++  function bankAttrs() { return S.bank.attributes || V1_ATTRS; }
++  function attrLabel(a) { return typeof a.label === "string" ? t(a.label) : (a.label[S.lang] || a.label.en); }
++
+   function computePersona() {
+-    var qs = questions(), s = { pace: 0, wallet: 0, vibe: 0 }, max = { pace: 0, wallet: 0, vibe: 0 }, lastPace = 0;
++    var qs = questions(), dims = bankDims(), s = {}, max = {}, last = {};
++    dims.forEach(function (d) { s[d] = 0; max[d] = 0; last[d] = 0; });
+     qs.forEach(function (q, i) {
+       var o = q.options[S.answers[i] || 0];
+-      Object.keys(o.scores).forEach(function (d) { s[d] += o.scores[d]; if (d === "pace") lastPace = o.scores[d]; });
++      Object.keys(o.scores).forEach(function (d) { s[d] += o.scores[d]; if (o.scores[d]) last[d] = o.scores[d]; });
+       Object.keys(q.options[0].scores).forEach(function (d) { max[d] += Math.abs(q.options[0].scores[d]); });
+     });
+-    var code = [s.pace > 0 || (s.pace === 0 && lastPace > 0) ? "dash" : "plan", s.wallet > 0 ? "treat" : "deal", s.vibe > 0 ? "trend" : "classic"];
++    var code = dims.map(function (d) {
++      var def = (S.bank.dimensions || {})[d] || {}, codes = def.codes || V1_CODES[d];
++      var tie = def.codes ? def.tie : (d === "pace" ? "last" : undefined);   // 旧题库：沿用原来"节奏平分看最后一次作答"的规则
++      var pos = s[d] > 0 || (s[d] === 0 && tie === "last" && last[d] > 0);   // 平分时：tie 为 "last" 看最后一次作答，否则取负向
++      return codes[pos ? 1 : 0];
++    });
+     var k = Object.keys(S.bank.personas).filter(function (x) { return S.bank.personas[x].code.join() === code.join(); })[0];
+     function n(v, m) { return m ? v / m : 0; }
+     function clamp(v) { return Math.round(Math.max(8, Math.min(98, v))); }
+-    var attrs = {
+-      speed: clamp(50 + n(s.pace, max.pace) * 46), deal: clamp(50 - n(s.wallet, max.wallet) * 46),
+-      trend: clamp(50 + n(s.vibe, max.vibe) * 46), disc: clamp(50 + (-n(s.pace, max.pace) - n(s.wallet, max.wallet)) / 2 * 46)
+-    };
++    var attrs = {};
++    bankAttrs().forEach(function (a) {
++      var sum = 0;
++      Object.keys(a.weights).forEach(function (d) { sum += a.weights[d] * n(s[d] || 0, max[d] || 0); });
++      attrs[a.key] = clamp(50 + sum * 46);
++    });
+     return { key: k, attrs: attrs, at: Date.now() };
+   }
+ 
++  function attrBars() {
++    var a = S.persona.attrs;
++    return bankAttrs().map(function (d) { return [attrLabel(d), a[d.key]]; });
++  }
++
+   function finishQuiz() {
+     $app.innerHTML = topbar() + '<div class="computing"><span class="big">🛍️</span><p>' + esc(t("computing")) + "</p></div>";
+     bind($app);
+@@ -365,14 +387,14 @@
+ 
+   function rarityText(k) {
+     var total = Object.keys(S.pstats).reduce(function (a, x) { return a + S.pstats[x]; }, 0);
+-    if (total < 20) return t("rarityNew");
++    if (total < 20) return t("rarityNew", { t: Object.keys(S.bank.personas).length });
+     return t("rarity", { p: Math.max(1, Math.round((S.pstats[k] || 0) / total * 100)) });
+   }
+ 
+   function cardHTML() {
+-    var p = S.bank.personas[S.persona.key], L = S.lang, a = S.persona.attrs;
+-    var bars = [["a_speed", a.speed], ["a_deal", a.deal], ["a_trend", a.trend], ["a_disc", a.disc]].map(function (x) {
+-      return '<div class="attr"><span>' + esc(t(x[0])) + '</span><span class="track"><i style="width:' + x[1] + '%"></i></span><span>' + x[1] + "</span></div>";
++    var p = S.bank.personas[S.persona.key], L = S.lang;
++    var bars = attrBars().map(function (x) {
++      return '<div class="attr"><span>' + esc(x[0]) + '</span><span class="track"><i style="width:' + x[1] + '%"></i></span><span>' + x[1] + "</span></div>";
+     }).join("");
+     return '<div class="pcard" style="background:linear-gradient(135deg,' + p.color[0] + "," + p.color[1] + ')"><div class="you">' + esc(t("you")) +
+       '</div><div class="pemoji">' + p.emoji + "</div><h2>" + esc(p.name[L] || p.name.en) + '</h2><span class="rar">' + esc(rarityText(S.persona.key)) +
+@@ -392,7 +414,7 @@
+       (winsCapped() && open && n > 0 ? '<p class="muted center">' + esc(t("winCapNote")) + "</p>" : "") +
+       '<div class="row" style="margin-top:12px"><button class="btn2" data-act="poster">🖼️ ' + esc(t("savePoster")) + '</button><button class="btn2" data-act="share">↗ ' +
+       esc(t("share")) + '</button><button class="btn2" data-act="start">↻ ' + esc(t("retake")) + "</button></div>" +
+-      '<p class="muted center" style="margin-top:18px">' + esc(t("collection", { n: col.length })) + '</p><div class="collection">' +
++      '<p class="muted center" style="margin-top:18px">' + esc(t("collection", { n: col.length, t: Object.keys(S.bank.personas).length })) + '</p><div class="collection">' +
+       Object.keys(S.bank.personas).map(function (k) { return '<span class="' + (col.indexOf(k) >= 0 ? "" : "locked") + '" title="' + esc(S.bank.personas[k].name[S.lang] || "") + '">' + S.bank.personas[k].emoji + "</span>"; }).join("") +
+       '</div><p class="muted center">' + esc(t("sharePrompt")) + '</p><p class="footer">' + esc(t("footer")) + "</p>";
+     $app.innerHTML = html;
+@@ -560,10 +582,10 @@
+     x.font = "160px " + font; x.fillText(p.emoji, 80, 150);
+     x.font = "900 86px " + font; var y = wrap(x, p.name[L] || p.name.en, 80, 350, W - 160, 96);
+     x.font = "700 44px " + font; y = wrap(x, "“" + (p.praise[L] || p.praise.en) + "”", 80, y + 30, W - 160, 58);
+-    var a = S.persona.attrs, bars = [["a_speed", a.speed], ["a_deal", a.deal], ["a_trend", a.trend], ["a_disc", a.disc]];
++    var bars = attrBars();
+     y += 30;
+     bars.forEach(function (b) {
+-      x.font = "700 32px " + font; x.fillStyle = "#fff"; x.fillText(t(b[0]), 80, y);
++      x.font = "700 32px " + font; x.fillStyle = "#fff"; x.fillText(b[0], 80, y);
+       x.fillStyle = "rgba(255,255,255,.3)"; x.fillRect(420, y + 8, 520, 22);
+       x.fillStyle = "#fff"; x.fillRect(420, y + 8, 520 * b[1] / 100, 22);
+       y += 56;
+-- 
+2.43.0
+

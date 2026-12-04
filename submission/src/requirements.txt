@@ -1,0 +1,2 @@
+# Standard library only. Windows has no system tz database, so zoneinfo needs tzdata.
+tzdata==2026.6; sys_platform == "win32"

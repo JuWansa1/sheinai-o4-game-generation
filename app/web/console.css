@@ -61,6 +61,9 @@ textarea { resize: vertical; min-height: 96px; }
 .kv dt { color: var(--muted); }
 .kv dd { margin: 0; }
 .filled { background: var(--warn-soft); border-radius: 4px; padding: 0 4px; }
+select { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; background: #fff; color: var(--text); }
+select.missing { border-color: var(--err); box-shadow: 0 0 0 3px var(--err-soft); }
+.req { color: var(--err); }
 
 .dirs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .dir { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 16px; cursor: pointer; position: relative; background: #fff; }

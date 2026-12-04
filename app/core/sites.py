@@ -36,7 +36,9 @@ ALIASES = {"UK": "GB", "KSA": "SA"}
 
 CURRENCY_ZH = {"USD": "美元", "AUD": "澳元", "BRL": "巴西雷亚尔", "CAD": "加元", "EUR": "欧元", "GBP": "英镑",
                "IDR": "印尼盾", "INR": "卢比", "JPY": "日元", "KRW": "韩元", "MXN": "墨西哥比索", "PLN": "兹罗提",
-               "SAR": "沙特里亚尔", "SEK": "瑞典克朗", "SGD": "新加坡元", "THB": "泰铢", "AED": "迪拉姆"}
+               "SAR": "沙特里亚尔", "SEK": "瑞典克朗", "SGD": "新加坡元", "THB": "泰铢", "AED": "迪拉姆", "CHF": "瑞士法郎"}
+# 网站发奖只支持这六种币种；新建活动时运营必须在其中选定一个
+ALLOWED_CURRENCIES = ["USD", "CAD", "MXN", "EUR", "GBP", "CHF"]
 CURRENCY_SYMBOL = {"USD": "$", "AUD": "A$", "BRL": "R$", "CAD": "C$", "EUR": "€", "GBP": "£", "JPY": "¥",
                    "MXN": "MX$", "SGD": "S$", "INR": "₹", "KRW": "₩"}
 RTL_LANGS = {"ar", "he", "fa", "ur"}
@@ -44,7 +46,7 @@ RTL_LANGS = {"ar", "he", "fa", "ur"}
 #汇率
 USD_RATE = {"USD": 1.0, "EUR": 0.86, "GBP": 0.74, "JPY": 150.0, "KRW": 1400.0, "IDR": 16500.0, "INR": 88.0,
             "AUD": 1.52, "CAD": 1.38, "BRL": 5.4, "MXN": 18.5, "PLN": 3.65, "SEK": 9.4, "SGD": 1.29,
-            "THB": 32.5, "SAR": 3.75, "AED": 3.6725, "CNY": 7.1}
+            "THB": 32.5, "SAR": 3.75, "AED": 3.6725, "CNY": 7.1, "CHF": 0.80}
 
 
 def norm_region(code):

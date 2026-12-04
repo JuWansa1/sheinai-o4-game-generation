@@ -21,6 +21,7 @@ CURRENCY_WORDS = {
     "CAD": ["cad", "加元"], "EUR": ["eur", "欧元", "euro", "euros"], "GBP": ["gbp", "英镑", "pound", "pounds"],
     "JPY": ["jpy", "日元", "円"], "MXN": ["mxn", "比索", "peso", "pesos"], "SGD": ["sgd", "新加坡元"],
     "SAR": ["sar", "里亚尔", "riyal", "riyals", "ريال"], "AED": ["aed", "迪拉姆", "درهم"],
+    "CHF": ["chf", "瑞士法郎", "法郎", "franc", "francs"],
 }
 
 
@@ -256,7 +257,9 @@ def validate(cfg, budget=None, live_stats=None, now=None):
             err("gameplay_rules." + k, "%s 必须是 ≥ %d 的整数" % (k, lo))
     if rules.get("share_bonus_draws"):
         warn("gameplay_rules.share_bonus_draws", "分享后奖励抽奖次数，可能被平台视为诱导分享；建议只把分享做成可选，并在规则页说明")
-    cur = s["currency"] if s else None
+    chosen = (cfg.get("meta") or {}).get("currency")  # 运营在控制台选定的币种，优先于站点默认币种
+    cur = chosen or (s["currency"] if s else None)
+    cur_name = "活动币种" if chosen else "站点币种"
     for i, t in enumerate(tiers):
         r = t.get("reward") or {}
         rt = r.get("type")
@@ -269,7 +272,7 @@ def validate(cfg, budget=None, live_stats=None, now=None):
             if not r.get("currency"):
                 err("tiers[%d].reward.currency" % i, "优惠券和指定商品必须写币种")
             elif cur and r.get("currency") != cur:
-                err("tiers[%d].reward.currency" % i, "币种 %s 与站点币种 %s 不一致" % (r.get("currency"), cur))
+                err("tiers[%d].reward.currency" % i, "币种 %s 与%s %s 不一致" % (r.get("currency"), cur_name, cur))
         elif r.get("currency"):
             err("tiers[%d].reward.currency" % i, "%s 类型的奖品不写币种" % rt)
         if rt == "coupon" and _num(r.get("min_spend")) and _num(r.get("value")) and r["min_spend"] < r["value"]:

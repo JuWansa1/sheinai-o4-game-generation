@@ -18,7 +18,9 @@
   ];
   var MOD_EXAMPLES = ["头奖库存追加 30 份", "每人参与次数改为 3 次", "活动延长到 12 月 10 日", "二等奖概率改为 10%"];
   var REUSE_EXAMPLES = ["复制一份给英国站用于新年倒计时，12 月 26 日到 12 月 31 日，伦敦时间", "复制到澳大利亚站，币种换成澳元，时间保持不变"];
-  var S = { health: null, parse: null, pick: null, text: "", tab: "summary" };
+  var CURRENCIES = ["USD", "CAD", "MXN", "EUR", "GBP", "CHF"];
+  var CUR_ZH = { USD: "美元", CAD: "加元", MXN: "墨西哥比索", EUR: "欧元", GBP: "英镑", CHF: "瑞士法郎" };
+  var S = { health: null, parse: null, pick: null, text: "", tab: "summary", currency: "" };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function badge(pair) { return '<span class="badge ' + (pair[1] || "") + '">' + esc(pair[0]) + "</span>"; }
@@ -97,7 +99,7 @@
     if (!S.text) return toast("先写一句话需求", true);
     busy(btn, true, "解析中");
     api("/api/console/directions", { text: S.text }).then(function (d) {
-      S.parse = d; S.pick = null;
+      S.parse = d; S.pick = null; S.currency = (d.currency || {}).value || "";
       var first = (d.directions || []).filter(function (x) { return x.implemented; })[0];
       if (first) S.pick = first.key;
       renderParsed();
@@ -123,6 +125,16 @@
     return '<dl class="kv">' + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>";
   }
 
+  // 币种：网站只支持六种，必填。需求里说了且受支持就预选；否则留空让运营手选。
+  function currencyRow(c) {
+    var opts = c.options || CURRENCIES, val = S.currency || "";
+    return '<dl class="kv" style="margin-top:6px"><dt>币种 <span class="req">*</span></dt><dd>' +
+      '<select id="cur" class="' + (val ? "" : "missing") + '"><option value="">请选择币种</option>' +
+      opts.map(function (k) { return '<option value="' + k + '"' + (k === val ? " selected" : "") + ">" + k + " · " + (CUR_ZH[k] || k) + "</option>"; }).join("") +
+      "</select> " + (c.note ? '<span class="' + (c.value ? "muted" : "filled") + ' small">' + esc(c.note) + "</span>" : "") +
+      '<div id="curmsg" class="' + (val ? "muted small" : "req small") + '">' + (val ? "已选择 " + esc(val) : "必填：请选择币种") + "</div></dd></dl>";
+  }
+
   function renderParsed() {
     var d = S.parse, el = document.getElementById("parsed");
     if (!d || !el) return;
@@ -132,7 +144,7 @@
         (pc.issues || []).map(function (i) { return "<li>" + esc(i.message) + "</li>"; }).join("") + "</ul>" +
         ((pc.questions || []).length ? "<div style='margin-top:8px'><b>请回答：</b><ul>" + pc.questions.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ul>改好上面的需求后再点一次“解析需求”。</div>" : "") + "</div>";
     }
-    html += '<div class="card"><h2>我听懂的</h2>' + slotRows(d.slots || {}) + "</div>";
+    html += '<div class="card"><h2>我听懂的</h2>' + slotRows(d.slots || {}) + currencyRow(d.currency || {}) + "</div>";
     if (!pc.status) {
       html += '<div class="card"><h2>选一个玩法方向</h2><div class="dirs">' + (d.directions || []).map(function (x) {
         return '<div class="dir' + (x.key === S.pick ? " on" : "") + (x.implemented ? "" : " off") + '" data-dir="' + x.key + '"><span class="k">' + x.key + "</span><b>" + esc(x.title) + "</b>" +
@@ -147,12 +159,22 @@
         S.pick = x.key; renderParsed();
       };
     });
-    var gen = document.getElementById("gen");
+    var gen = document.getElementById("gen"), cur = document.getElementById("cur");
+    if (cur) cur.onchange = function () {
+      S.currency = cur.value;
+      cur.classList.toggle("missing", !S.currency);
+      var m = document.getElementById("curmsg");
+      if (m) m.textContent = S.currency ? "已选择 " + S.currency : "必填：请选择币种";
+      if (m) m.className = S.currency ? "muted small" : "req small";
+      if (gen) gen.disabled = !S.currency;
+    };
+    if (gen) gen.disabled = !S.currency;
     if (gen) gen.onclick = function () {
+      if (!S.currency) { if (cur) cur.focus(); return toast("请先在“我听懂的”里选择币种", true); }
       var x = (d.directions || []).filter(function (y) { return y.key === S.pick; })[0];
       var b = document.getElementById("budget").value;
       busy(gen, true, "生成中");
-      api("/api/console/create", { session: d.session, gameplay: x ? x.gameplay : null, budget: b ? Number(b) : null })
+      api("/api/console/create", { session: d.session, gameplay: x ? x.gameplay : null, budget: b ? Number(b) : null, currency: S.currency })
         .then(function (dr) { S.parse = null; S.text = ""; location.hash = "draft/" + dr.id; }).catch(fail).then(function () { busy(gen, false); });
     };
   }
@@ -338,7 +360,8 @@
       var title = ((cfg.copy || {})[cfg.default_locale] || {}).title || aid;
       var tierRows = st.tiers.map(function (t, i) {
         var c = cfg.tiers[i] || {}, p = t.stock_total ? Math.min(100, t.issued / t.stock_total * 100) : 0;
-        return "<tr><td>" + (i + 1) + "</td><td>" + esc(reward(c.reward)) + "</td><td>" + pct(c.probability) + "</td><td style='width:38%'>" + t.issued + " / " + t.stock_total + '<div class="bar"><i style="width:' + p + '%"></i></div></td></tr>';
+        return "<tr><td>" + (i + 1) + "</td><td>" + esc(reward(c.reward)) + "</td><td>" + pct(c.probability) + "</td><td>" + t.stock_total + "</td><td><b>" + Math.max(0, t.stock_total - t.issued) + "</b></td>" +
+          "<td style='width:30%'>" + t.issued + " / " + t.stock_total + '<div class="bar"><i style="width:' + p + '%"></i></div></td></tr>';
       }).join("");
       var personas = Object.keys(dash.personas || {}).sort(function (x, y) { return dash.personas[y] - dash.personas[x]; });
       $main.innerHTML = '<div class="row" style="margin-bottom:4px"><h1 class="grow">' + esc(title) + "</h1>" + badge(WIN[a.window] || [a.window || "—", ""]) + " " + badge(["线上 v" + a.live_version, "blue"]) + "</div>" +
@@ -350,7 +373,7 @@
         '<div class="stat"><b>' + st.total_draws + "</b><span>抽奖次数</span></div>" +
         '<div class="stat"><b>' + (dash.share_rate == null ? "—" : pct(dash.share_rate)) + "</b><span>结果页分享率（北极星）· 分享 " + (ev.share || 0) + " / 浏览 " + (ev.result_view || 0) + "</span></div>" +
         '<div class="stat"><b>' + esc(money(dash.issued_face_value)) + "</b><span>已发券面值 · 人均 " + esc(money(dash.cost_per_user)) + "</span></div></div>" +
-        '<table style="margin-top:14px"><tr><th>档位</th><th>奖品</th><th>概率</th><th>已发 / 库存</th></tr>' + tierRows + "</table>" +
+        '<table style="margin-top:14px"><tr><th>档位</th><th>奖品</th><th>概率</th><th>总量</th><th>剩余</th><th>已发 / 库存</th></tr>' + tierRows + "</table>" +
         (personas.length ? '<p class="small muted" style="margin-top:10px">人格分布：' + personas.map(function (k) { return esc(k) + " " + dash.personas[k]; }).join("　") + "</p>" : "") +
         '<p class="small muted">测试开始 ' + (ev.quiz_start || 0) + " · 测完 " + (ev.quiz_done || 0) + " · 存海报 " + (ev.poster_save || 0) + " · 重测 " + (ev.retake || 0) + "</p></div>" +
         '<div class="card"><h2>一句话修改</h2><div class="row"><input type="text" id="mod" class="grow" placeholder="例如：头奖库存追加 30 份"><button class="btn primary" id="modbtn">生成改动</button></div>' +
