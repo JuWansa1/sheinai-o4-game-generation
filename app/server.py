@@ -26,7 +26,7 @@ WEB = os.path.join(HERE, "web")
 CONTENT = os.path.join(HERE, "content")
 MAX_BODY = 256 * 1024
 MAX_USER_ID = 128
-EVENT_TYPES = {"view", "quiz_start", "quiz_done", "result_view", "share", "poster_save", "retake", "rules_open", "not_for_me"}
+EVENT_TYPES = {"view", "quiz_start", "quiz_done", "result_view", "share", "poster_save", "retake", "rules_open", "not_for_me", "relation"}
 
 
 class App(object):

@@ -8,7 +8,7 @@
   var S = {
     lang: "en", act: null, bank: null, me: null, pstats: {}, uid: null, answers: [], persona: null,
     busy: false, failNext: false, draft: Q.get("draft"), aid: Q.get("activity_id"), demo: Q.has("demo"),
-    ref: Q.get("ref"), previewLeft: null, previewWins: 0
+    ref: Q.get("ref"), refBy: Q.get("by"), relation: null, previewLeft: null, previewWins: 0
   };
 
   var T = {
@@ -40,6 +40,9 @@
       recovered: "Found it. That's the box you opened earlier.",
       preview: "Preview mode: results are simulated and use no real stock.",
       friend: "Your friend is {name}. What kind of shopper are you?",
+      friendRel: "Your friend is {name}. Take the quiz to unlock what you two are.", relWith: "You × {name}",
+      relSendBack: "Send it back", relAlbum: "Shopping duos unlocked: {n} / {t}", relFull: "Album complete! Your card now has a gold frame.",
+      relShareText: "We're {rel}! What are we? Find out:", relHint: "Share your card. When a friend finishes, you both unlock your duo card.",
       colPrize: "Prize", colOdds: "Chance", colTotal: "Total", colLeft: "Left", noPrize: "No prize", prizePool: "{total} prizes in this event · {left} left",
       perDaily: "per day (resets at midnight, {tz})", perEvent: "for the whole event",
       rule1: "{n} boxes per person {per}.", ruleWins: "Up to {w} prize(s) per person for the whole event.", ruleUnlimited: "No limit on prizes per person.",
@@ -83,6 +86,9 @@
       recovered: "找到了，这是你之前打开的那个盒子。",
       preview: "预览模式：结果为模拟，不消耗真实库存。",
       friend: "你的朋友是「{name}」。你是哪种购物人格？",
+      friendRel: "你的朋友是「{name}」。测完就能解锁你们俩的关系卡。", relWith: "你 × 「{name}」",
+      relSendBack: "发回给 TA", relAlbum: "已解锁的购物关系：{n} / {t}", relFull: "关系图鉴已集满！你的人格卡获得金色卡框。",
+      relShareText: "我们是「{rel}」！来看看我们的关系卡：", relHint: "分享你的人格卡，朋友测完后，你们俩都会解锁一张关系卡。",
       colPrize: "奖品", colOdds: "概率", colTotal: "总量", colLeft: "剩余", noPrize: "未中奖", prizePool: "本场奖品共 {total} 份，还剩 {left} 份",
       perDaily: "每天（{tz} 零点刷新）", perEvent: "整场活动",
       rule1: "每人{per} {n} 次开盒机会。", ruleWins: "每人整场最多中奖 {w} 次。", ruleUnlimited: "不限每人中奖次数。",
@@ -199,6 +205,7 @@
     }).then(function () {
       var saved = store(key("persona"));
       if (saved && S.bank && S.bank.personas[saved.key]) S.persona = saved;
+      syncRelation();
       track("view");
       renderHome();
       if (S.demo) renderDemo();
@@ -291,7 +298,7 @@
     var friend = "";
     if (S.ref && S.bank && S.bank.personas[S.ref]) {
       var fp = S.bank.personas[S.ref];
-      friend = '<div class="friend"><span class="emo">' + fp.emoji + "</span><div>" + esc(t("friend", { name: fp.name[S.lang] || fp.name.en })) + "</div></div>";
+      friend = '<div class="friend"><span class="emo">' + fp.emoji + "</span><div>" + esc(t(S.bank.relations && !S.persona ? "friendRel" : "friend", { name: fp.name[S.lang] || fp.name.en })) + "</div></div>";
     }
     var cta;
     if (isQuiz()) {
@@ -301,7 +308,7 @@
     } else {
       cta = '<button class="cta" data-act="box"' + (!open || remaining() <= 0 ? " disabled" : "") + ">🎁 " + esc(copy("cta") || t("openBox")) + "</button>";
     }
-    var html = topbar() + statusBanner() + pendingBanner() + friend +
+    var html = topbar() + statusBanner() + pendingBanner() + friend + (S.relation ? relationHTML() : "") +
       '<div class="hero"><span class="badge">' + esc((a.meta && a.meta.event_en ? a.meta.event_en + " · " : "") + (S.lang === "zh" ? "限时" : "Exclusive")) + "</span>" +
       "<h1>" + esc(copy("title")) + "</h1><p>" + esc(copy("subtitle")) + "</p></div>" +
       (isQuiz() ? '<div class="steps"><div class="step"><span class="n">🤔</span>' + esc(t("how1")) + '</div><div class="step"><span class="n">🪪</span>' +
@@ -376,6 +383,41 @@
     return bankAttrs().map(function (d) { return [attrLabel(d), a[d.key]]; });
   }
 
+  // ------------------------------------------------------------------ duo cards（关系卡）
+  // 关系 = 两人在每个维度上"同 S / 异 D"的组合，查题库里的 relations 表。纯前端、只存本机，与开盒和中奖无关。
+  function selfTag() { return (S.uid || "").slice(2, 8); }
+  function relationKey(a, b) {
+    var pa = S.bank.personas[a], pb = S.bank.personas[b];
+    if (!pa || !pb || !S.bank.relations) return null;
+    var k = pa.code.map(function (c, i) { return c === pb.code[i] ? "S" : "D"; }).join("");
+    return S.bank.relations[k] ? k : null;
+  }
+  function relAlbum() { return store(key("relations")) || []; }
+  function albumFull() { return !!(S.bank && S.bank.relations) && relAlbum().length >= Object.keys(S.bank.relations).length; }
+  function syncRelation() {
+    S.relation = null;
+    if (!S.persona || !S.ref || !S.bank || (S.refBy && S.refBy === selfTag())) return;   // 自己点开自己的链接不算
+    var k = relationKey(S.persona.key, S.ref);
+    if (!k) return;                                                                      // 链接里的人格无效：当普通链接
+    S.relation = { key: k, ref: S.ref };
+    var album = relAlbum();
+    if (album.indexOf(k) < 0) { album.push(k); store(key("relations"), album); track("relation"); }
+  }
+  function relationHTML() {
+    if (!S.bank || !S.bank.relations) return "";
+    if (!S.relation) return '<p class="muted center">' + esc(t("relHint")) + "</p>";
+    var r = S.bank.relations[S.relation.key], fp = S.bank.personas[S.relation.ref], L = S.lang;
+    return '<div class="duo"><div class="duo-emoji">' + r.emoji + '</div><div class="duo-body"><small>' + esc(t("relWith", { name: fp.name[L] || fp.name.en })) + "</small><h3>" + esc(r.name[L] || r.name.en) + "</h3><p>" + esc(r.line[L] || r.line.en) +
+      '</p><button class="btn2" data-act="shareRel">↗ ' + esc(t("relSendBack")) + "</button></div></div>";
+  }
+  function relAlbumHTML() {
+    if (!S.bank || !S.bank.relations) return "";
+    var album = relAlbum(), keys = Object.keys(S.bank.relations);
+    return '<p class="muted center" style="margin-top:14px">' + esc(t("relAlbum", { n: album.length, t: keys.length })) + '</p><div class="collection">' +
+      keys.map(function (k) { var r = S.bank.relations[k]; return '<span class="' + (album.indexOf(k) >= 0 ? "" : "locked") + '" title="' + esc(r.name[S.lang] || r.name.en) + '">' + r.emoji + "</span>"; }).join("") +
+      "</div>" + (albumFull() ? '<p class="center" style="font-weight:800">🏅 ' + esc(t("relFull")) + "</p>" : "");
+  }
+
   function finishQuiz() {
     $app.innerHTML = topbar() + '<div class="computing"><span class="big">🛍️</span><p>' + esc(t("computing")) + "</p></div>";
     bind($app);
@@ -383,6 +425,7 @@
     setTimeout(function () {
       S.persona = computePersona();
       store(key("persona"), S.persona);
+      syncRelation();
       var col = store("o4:collection") || [];
       if (col.indexOf(S.persona.key) < 0) col.push(S.persona.key);
       store("o4:collection", col);
@@ -403,7 +446,7 @@
     var bars = attrBars().map(function (x) {
       return '<div class="attr"><span>' + esc(x[0]) + '</span><span class="track"><i style="width:' + x[1] + '%"></i></span><span>' + x[1] + "</span></div>";
     }).join("");
-    return '<div class="pcard" style="background:linear-gradient(135deg,' + p.color[0] + "," + p.color[1] + ')"><div class="you">' + esc(t("you")) +
+    return '<div class="pcard' + (albumFull() ? " gold" : "") + '" style="background:linear-gradient(135deg,' + p.color[0] + "," + p.color[1] + ')"><div class="you">' + esc(t("you")) +
       '</div><div class="pemoji">' + p.emoji + "</div><h2>" + esc(p.name[L] || p.name.en) + '</h2><span class="rar">' + esc(rarityText(S.persona.key)) +
       '</span>' + flagsHTML(p) + '<p class="praise">“' + esc(p.praise[L] || p.praise.en) + '”</p><div class="attrs">' + bars + '</div><div class="roast"><small>' + esc(t("roastLabel")) +
       "</small>" + esc(p.roast[L] || p.roast.en) + '</div><div class="item"><div class="thumb">' + itemThumb(p.item) + '</div><div><div class="muted" style="font-size:11.5px;font-weight:800;text-transform:uppercase">' +
@@ -440,13 +483,13 @@
     var open = S.act.status === "open" || S.act.preview;
     var n = remaining();
     var boxBtn = '<button class="cta" data-act="box"' + (!open || n <= 0 ? " disabled" : "") + ">🎁 " + esc(t("openBox")) + "</button>";
-    var html = topbar() + statusBanner() + pendingBanner() + cardHTML() + boxBtn + (open ? chancesLine() : "") +
+    var html = topbar() + statusBanner() + pendingBanner() + cardHTML() + relationHTML() + boxBtn + (open ? chancesLine() : "") +
       (winsCapped() && open && n > 0 ? '<p class="muted center">' + esc(t("winCapNote")) + "</p>" : "") +
       '<div class="row" style="margin-top:12px"><button class="btn2" data-act="poster">🖼️ ' + esc(t("savePoster")) + '</button><button class="btn2" data-act="share">↗ ' +
       esc(t("share")) + '</button><button class="btn2" data-act="start">↻ ' + esc(t("retake")) + "</button></div>" +
       '<p class="muted center" style="margin-top:18px">' + esc(t("collection", { n: col.length, t: Object.keys(S.bank.personas).length })) + '</p><div class="collection">' +
       Object.keys(S.bank.personas).map(function (k) { return '<span class="' + (col.indexOf(k) >= 0 ? "" : "locked") + '" title="' + esc(S.bank.personas[k].name[S.lang] || "") + '">' + S.bank.personas[k].emoji + "</span>"; }).join("") +
-      '</div><p class="muted center">' + esc(t("sharePrompt")) + ' <a class="linkish" data-act="share" href="' + esc(shareUrl()) +
+      "</div>" + relAlbumHTML() + '<p class="muted center">' + esc(t("sharePrompt")) + ' <a class="linkish" data-act="share" href="' + esc(shareUrl()) +
       '" style="color:inherit;text-decoration:underline;font-weight:700">' + esc(t("sharePromptLink")) + '</a></p><p class="footer">' + esc(t("footer")) + "</p>";
     $app.innerHTML = html;
     bind($app);
@@ -652,11 +695,11 @@
       esc(t("posterHint")) + '</p><a class="cta" download="shopper-type.png" href="' + url + '" style="text-decoration:none">⬇ ' + esc(t("download")) + "</a>");
   }
   function shareUrl() {
-    return location.origin + "/play?activity_id=" + encodeURIComponent(S.act.activity_id) + "&ref=" + S.persona.key;
+    return location.origin + "/play?activity_id=" + encodeURIComponent(S.act.activity_id) + "&ref=" + S.persona.key + "&by=" + selfTag();
   }
-  function share() {
+  function share(relText) {
     var p = S.bank.personas[S.persona.key], name = p.name[S.lang] || p.name.en;
-    var text = (copy("share_text") || "{persona}").split("{persona}").join(name);
+    var text = relText || (copy("share_text") || "{persona}").split("{persona}").join(name);
     var url = shareUrl();
     track("share");
     if (navigator.share) { navigator.share({ title: copy("title"), text: text, url: url }).catch(function () {}); return; }
@@ -682,7 +725,11 @@
     closeLater: function () { closeModal(); renderAfter(); },
     closeSheet: function () { $sheet.hidden = true; },
     poster: openPoster,
-    share: share,
+    share: function () { share(); },
+    shareRel: function () {
+      var r = S.relation && S.bank.relations[S.relation.key];
+      share(r ? t("relShareText", { rel: r.name[S.lang] || r.name.en }) : null);
+    },
     shareFromModal: function () { closeModal(); renderAfter(); if (S.persona) share(); },
     loginConfirm: loginConfirm
   };
@@ -692,11 +739,17 @@
   function renderDemo() {
     var d = document.getElementById("demo") || document.body.appendChild(el('<div id="demo" class="demo"></div>').firstChild);
     d.innerHTML = "<b>Demo panel</b>user: " + esc(S.uid) + '<br><button id="d-new">New user</button><button id="d-fail" class="' + (S.failNext ? "on" : "") +
-      '">Fail next box: ' + (S.failNext ? "ON" : "off") + '</button><button id="d-forget">Forget my card</button><button id="d-logout">Log out</button>';
+      '">Fail next box: ' + (S.failNext ? "ON" : "off") + '</button><button id="d-forget">Forget my card</button><button id="d-logout">Log out</button>' +
+      (S.bank && S.bank.relations ? '<button id="d-friend">Open a friend\'s link</button>' : "");
     d.querySelector("#d-new").onclick = function () { store("o4:uid", null); store("o4:login", null); store(key("persona"), null); store(key("pending"), null); location.reload(); };
     d.querySelector("#d-logout").onclick = function () { store("o4:login", null); closeModal(); renderAfter(); toast("Logged out"); };
     d.querySelector("#d-fail").onclick = function () { S.failNext = !S.failNext; updateDemo(); };
     d.querySelector("#d-forget").onclick = function () { store(key("persona"), null); store("o4:collection", null); S.persona = null; renderHome(); };
+    var fb = d.querySelector("#d-friend");
+    if (fb) fb.onclick = function () {   // 演示用：模拟"朋友分享给我的链接"，随机一个朋友人格
+      var ks = Object.keys(S.bank.personas), k = ks[Math.floor(Math.random() * ks.length)], u = new URL(location.href);
+      u.searchParams.set("ref", k); u.searchParams.set("by", "demo" + Math.floor(Math.random() * 90 + 10)); location.href = u.toString();
+    };
   }
   function updateDemo() { if (S.demo) renderDemo(); }
 
