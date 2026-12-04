@@ -65,9 +65,34 @@ EXTRACT_SYSTEM = """你是大促活动配置系统里的“槽位抽取器”，
 - tier_count：需求写明“分 N 档 / N 档奖品 / 只有一档”时填 N，否则 null。"""
 
 DIRECTIONS_SYSTEM = """你是大促互动玩法策划。根据运营的一句话需求，给出 3 个玩法方向 A、B、C，供运营挑选。输出 JSON：
-{"directions": [{"key": "A", "gameplay": "标准玩法值", "title": "方向名（中文，8 字内）", "hook": "一句话说清用户为什么想玩",
+{"directions": [{"key": "A", "gameplay": "quiz", "title": "方向名（中文，8 字内）", "hook": "一句话说清用户为什么想玩",
   "share_reason": "用户为什么愿意分享（不能靠奖励诱导分享）", "fit": "为什么适合这场活动"}]}
-规则：如果需求已经点名了玩法，A 必须就是该玩法。可选方向库：黑五购物人格测试（quiz：6 道情景题→人格角色卡→开盒抽奖，会夸+自嘲带来社交货币）、3 Red Flags 购物雷区测试（quiz）、基础转盘（wheel）、刮刮卡（scratch）、签到（checkin）、拼团（group_buy）、盲盒（mystery_box）、好友助力（assist）。不要出现真实品牌，不涉及宗教、民族、政治。"""
+规则：如果需求已经点名了玩法，A 必须就是该玩法。可选方向库：黑五购物人格测试（quiz：6 道情景题→人格角色卡→开盒抽奖，会夸+自嘲带来社交货币）、3 Red Flags 购物雷区测试（quiz）、基础转盘（wheel）、刮刮卡（scratch）、签到（checkin）、拼团（group_buy）、盲盒（mystery_box）、好友助力（assist）。不要出现真实品牌，不涉及宗教、民族、政治。
+gameplay 字段只能原样填以下英文值之一：quiz、wheel、scratch、checkin、group_buy、mystery_box、calendar、assist。人格测试 + 开盲盒类方向一律填 quiz，不要写中文、不要组合多个值。"""
+
+# Model output for "gameplay" drifts ("Quiz", "测试导购", "quiz+mystery_box"...). Map it back to a standard key.
+_GAMEPLAY_ALIASES = [("测试", "quiz"), ("人格", "quiz"), ("答题", "quiz"), ("转盘", "wheel"), ("刮", "scratch"),
+                     ("签到", "checkin"), ("拼团", "group_buy"), ("助力", "assist"), ("日历", "calendar"), ("盲盒", "mystery_box")]
+
+
+def norm_gameplay(g):
+    if not isinstance(g, str):
+        return None
+    s = g.strip().lower().replace("-", "_").replace(" ", "_")
+    if s in ck.GAMEPLAYS:
+        return s
+    for key, zh in ck.GAMEPLAYS.items():
+        if s == zh:
+            return key
+    # A combined value like "quiz+mystery_box" means quiz-then-open-box, which is the quiz page.
+    for key in ["quiz", "wheel", "scratch", "checkin", "group_buy", "assist", "calendar", "mystery_box"]:
+        if key in s:
+            return key
+    for word, key in _GAMEPLAY_ALIASES:
+        if word in g:
+            return key
+    return None
+
 
 COPY_SYSTEM = """You write consumer-facing copy for a promo mini-game on a fictional cross-border fashion platform. Output one JSON object only.
 Hard rules:
@@ -263,7 +288,8 @@ class Pipeline(object):
         for i, d in enumerate(dirs[:3]):
             if isinstance(d, dict):
                 d["key"] = keys[i]
-                d["implemented"] = d.get("implemented", True) and d.get("gameplay") in ck.GAMEPLAYS
+                d["gameplay"] = norm_gameplay(d.get("gameplay"))
+                d["implemented"] = d.get("implemented", True) is not False and d["gameplay"] is not None
                 clean.append(d)
         return clean
 

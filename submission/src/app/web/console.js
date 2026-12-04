@@ -166,11 +166,12 @@
       var m = document.getElementById("curmsg");
       if (m) m.textContent = S.currency ? "已选择 " + S.currency : "必填：请选择币种";
       if (m) m.className = S.currency ? "muted small" : "req small";
-      if (gen) gen.disabled = !S.currency;
+      if (gen) gen.disabled = !S.currency || !S.pick;
     };
-    if (gen) gen.disabled = !S.currency;
+    if (gen) gen.disabled = !S.currency || !S.pick;
     if (gen) gen.onclick = function () {
       if (!S.currency) { if (cur) cur.focus(); return toast("请先在“我听懂的”里选择币种", true); }
+      if (!S.pick) return toast("没有可生成的玩法方向，请调整需求后重新解析", true);
       var x = (d.directions || []).filter(function (y) { return y.key === S.pick; })[0];
       var b = document.getElementById("budget").value;
       busy(gen, true, "生成中");
