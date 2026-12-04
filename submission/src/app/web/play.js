@@ -97,7 +97,9 @@
   };
 
   function t(k, v) {
-    var s = (T[S.lang] && T[S.lang][k]) || T.en[k] || k;
+    // 题库可以用 ui 字段覆盖页面文案（例如 3 Red Flags 题库把“人格卡”换成“red flags”）
+    var ui = (S.bank && S.act && S.act.gameplay === "quiz" && S.bank.ui) || {};
+    var s = (ui[S.lang] && ui[S.lang][k]) || (ui.en && ui.en[k]) || (T[S.lang] && T[S.lang][k]) || T.en[k] || k;
     if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); });
     return s;
   }
@@ -398,10 +400,21 @@
     }).join("");
     return '<div class="pcard" style="background:linear-gradient(135deg,' + p.color[0] + "," + p.color[1] + ')"><div class="you">' + esc(t("you")) +
       '</div><div class="pemoji">' + p.emoji + "</div><h2>" + esc(p.name[L] || p.name.en) + '</h2><span class="rar">' + esc(rarityText(S.persona.key)) +
-      '</span><p class="praise">“' + esc(p.praise[L] || p.praise.en) + '”</p><div class="attrs">' + bars + '</div><div class="roast"><small>' + esc(t("roastLabel")) +
+      '</span>' + flagsHTML(p) + '<p class="praise">“' + esc(p.praise[L] || p.praise.en) + '”</p><div class="attrs">' + bars + '</div><div class="roast"><small>' + esc(t("roastLabel")) +
       "</small>" + esc(p.roast[L] || p.roast.en) + '</div><div class="item"><div class="thumb">' + itemThumb(p.item) + '</div><div><div class="muted" style="font-size:11.5px;font-weight:800;text-transform:uppercase">' +
       esc(t("item")) + '</div><div class="iname">' + itemName(p.item) + '</div><div class="iprice">$' + usd(p.item.price_usd) +
       (p.item.orig_usd > p.item.price_usd ? "<s>$" + usd(p.item.orig_usd) + "</s>" : "") + (itemUrl(p.item) ? "" : " · " + esc(t("fictional"))) + "</div></div></div></div>";
+  }
+  // 题库设置 result_flags 时，把结果对应的每个维度端点列成 🚩（3 Red Flags 玩法）
+  function flagsHTML(p) {
+    if (!S.bank.result_flags) return "";
+    var dims = bankDims(), L = S.lang;
+    var items = dims.map(function (d, i) {
+      var def = S.bank.dimensions[d], idx = (def.codes || []).indexOf(p.code[i]);
+      var names = def[L] || def.en;
+      return idx < 0 ? "" : '<li>🚩 ' + esc(names[idx]) + "</li>";
+    }).join("");
+    return '<div class="flags"><small>' + esc(t("flagsLabel")) + '</small><ul>' + items + "</ul></div>";
   }
   // 商品可选 url 字段：有链接时商品名可点击，新标签页打开商品详情（只接受 https 链接）
   function usd(v) { return Number(v).toFixed(2); }

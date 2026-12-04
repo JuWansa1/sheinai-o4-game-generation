@@ -64,35 +64,20 @@ EXTRACT_SYSTEM = """你是大促活动配置系统里的“槽位抽取器”，
 - tier_order：需求写了“从高到低”、头奖/二等奖、或“分 N 档：A、B、C”按档列出 → "explicit"；只点名头奖 → "top_only"；只是罗列几种奖品没有档次 → "unspecified"。需求没提奖品时 tiers 为 []。
 - tier_count：需求写明“分 N 档 / N 档奖品 / 只有一档”时填 N，否则 null。"""
 
-DIRECTIONS_SYSTEM = """你是大促互动玩法策划。根据运营的一句话需求，给出 3 个玩法方向 A、B、C，供运营挑选。输出 JSON：
-{"directions": [{"key": "A", "gameplay": "quiz", "title": "方向名（中文，8 字内）", "hook": "一句话说清用户为什么想玩",
-  "share_reason": "用户为什么愿意分享（不能靠奖励诱导分享）", "fit": "为什么适合这场活动"}]}
-规则：如果需求已经点名了玩法，A 必须就是该玩法。可选方向库：黑五购物人格测试（quiz：6 道情景题→人格角色卡→开盒抽奖，会夸+自嘲带来社交货币）、3 Red Flags 购物雷区测试（quiz）、基础转盘（wheel）、刮刮卡（scratch）、签到（checkin）、拼团（group_buy）、盲盒（mystery_box）、好友助力（assist）。不要出现真实品牌，不涉及宗教、民族、政治。
-gameplay 字段只能原样填以下英文值之一：quiz、wheel、scratch、checkin、group_buy、mystery_box、calendar、assist。人格测试 + 开盲盒类方向一律填 quiz，不要写中文、不要组合多个值。"""
-
-# Model output for "gameplay" drifts ("Quiz", "测试导购", "quiz+mystery_box"...). Map it back to a standard key.
-_GAMEPLAY_ALIASES = [("测试", "quiz"), ("人格", "quiz"), ("答题", "quiz"), ("转盘", "wheel"), ("刮", "scratch"),
-                     ("签到", "checkin"), ("拼团", "group_buy"), ("助力", "assist"), ("日历", "calendar"), ("盲盒", "mystery_box")]
-
-
-def norm_gameplay(g):
-    if not isinstance(g, str):
-        return None
-    s = g.strip().lower().replace("-", "_").replace(" ", "_")
-    if s in ck.GAMEPLAYS:
-        return s
-    for key, zh in ck.GAMEPLAYS.items():
-        if s == zh:
-            return key
-    # A combined value like "quiz+mystery_box" means quiz-then-open-box, which is the quiz page.
-    for key in ["quiz", "wheel", "scratch", "checkin", "group_buy", "assist", "calendar", "mystery_box"]:
-        if key in s:
-            return key
-    for word, key in _GAMEPLAY_ALIASES:
-        if word in g:
-            return key
-    return None
-
+DIRECTIONS_SYSTEM = """你是大促互动玩法策划。根据运营的一句话需求，从下面固定的方向库里挑 3 个最合适的方向，按推荐顺序排列。
+只能用库里的 id，不能自创新玩法、不能改名、不能合并。方向库：
+- persona：黑五购物人格测试（quiz：6 道情景题→人格角色卡→开盒抽奖）
+- redflags：3 Red Flags 购物雷区测试（quiz：TikTok red flag 滤镜同款，6 道题→3 个轻松好笑、有被说中感的购物 red flag→开盒抽奖）
+- wheel：幸运转盘
+- scratch：刮刮卡
+- checkin：连续签到
+- group_buy：拼团开奖
+- assist：好友助力
+- mystery_box：惊喜盲盒
+- calendar：倒数日历
+规则：如果需求已经点名了玩法，第一个必须是该玩法对应的 id（人格测试/测试导购对应 persona，red flags/雷区测试对应 redflags）。3 个 id 不能重复。
+fit 用一句中文说明这个方向为什么适合这场活动，不要出现真实品牌，不涉及宗教、民族、政治。
+只输出 JSON：{"directions": [{"id": "persona", "fit": "……"}, {"id": "wheel", "fit": "……"}, {"id": "checkin", "fit": "……"}]}"""
 
 COPY_SYSTEM = """You write consumer-facing copy for a promo mini-game on a fictional cross-border fashion platform. Output one JSON object only.
 Hard rules:
@@ -280,18 +265,20 @@ class Pipeline(object):
                          lambda: offline.extract(text))
 
     def directions(self, text, calls):
+        """The model only picks ids from offline.LIBRARY; cards are always built from the library."""
         def ai():
-            return self.llm.json_call(DIRECTIONS_SYSTEM, "需求：" + text, "directions", calls).get("directions") or []
-        dirs = self._try(ai, lambda: offline.directions(text))
-        keys = ["A", "B", "C"]
-        clean = []
-        for i, d in enumerate(dirs[:3]):
-            if isinstance(d, dict):
-                d["key"] = keys[i]
-                d["gameplay"] = norm_gameplay(d.get("gameplay"))
-                d["implemented"] = d.get("implemented", True) is not False and d["gameplay"] is not None
-                clean.append(d)
-        return clean
+            out = self.llm.json_call(DIRECTIONS_SYSTEM, "需求：" + text, "directions", calls).get("directions") or []
+            picks, fits = [], {}
+            for d in out:
+                if not isinstance(d, dict):
+                    continue
+                k = str(d.get("id") or "").strip().lower()
+                if k in offline.LIBRARY and k not in picks:
+                    picks.append(k)
+                    if isinstance(d.get("fit"), str) and d["fit"].strip():
+                        fits[k] = d["fit"].strip()[:60]
+            return offline.pick_directions(text, picks, fits)
+        return self._try(ai, lambda: offline.directions(text))
 
     def route(self, text, calls):
         """Is this sentence an edit of the activity, or a copy to another site / event?"""
@@ -481,14 +468,16 @@ class Pipeline(object):
                 rules[k] = v
                 assume("gameplay_rules." + k, str(v), why)
         if gameplay == "quiz":
-            rules.setdefault("quiz_bank", "bf_persona_v1")
+            bank = slots.get("quiz_bank") or (offline.QUIZ_BANKS["redflags"] if offline.REDFLAG_RE.search(text or "") else None)
+            rules.setdefault("quiz_bank", bank if bank in offline.QUIZ_BANKS.values() else "bf_persona_v1")
         # tiers
         tiers = self._build_tiers(slots, s, pud, assume)
         style = slots.get("style")
         slug = (ev["slug"] if ev else "promo")
         cfg = {
             "schema_version": "o4-team-1",
-            "activity_id": "%s_%s_%s_2026" % (s["region"].lower(), slug, gameplay),
+            "activity_id": "%s_%s_%s_2026" % (s["region"].lower(), slug,
+                                              "redflags" if rules.get("quiz_bank") == offline.QUIZ_BANKS["redflags"] else gameplay),
             "source_prompt": text,
             "gameplay": gameplay,
             "region": s["region"],
@@ -602,6 +591,9 @@ class Pipeline(object):
             "chances_reset": "daily" if cfg["limits"]["reset_period"] == "daily" else "whole event",
             "win_cap": cfg["limits"]["per_user_wins"] if cfg["limits"]["per_user_wins"] is not None else "unlimited",
             "gameplay_rules": {k: v for k, v in (cfg.get("gameplay_rules") or {}).items() if k != "quiz_bank"},
+            "quiz_theme": ("3 Red Flags: modeled on TikTok's red flag filter, reveals 3 light, relatable shopping habits that feel too accurate. Playful, never insulting; "
+                           "share_text must contain the literal placeholder {persona}")
+            if (cfg.get("gameplay_rules") or {}).get("quiz_bank") == offline.QUIZ_BANKS["redflags"] else None,
             "tiers": [{"prize_id": t["prize_id"], "reward": t["reward"], "label_en": ck.reward_label_en(t["reward"]),
                        "stock": t["stock_total"], "odds": ck.pct(t["probability"])} for t in cfg["tiers"]],
             "style_hint": meta.get("style_hint"),
@@ -838,7 +830,9 @@ class Pipeline(object):
         if ev:
             meta["event"], meta["event_en"] = ev["name"], ev["en"]
         slug = ev["slug"] if ev else (base.get("activity_id", "").split("_")[1] if "_" in base.get("activity_id", "") else "promo")
-        new["activity_id"] = "%s_%s_%s_2026" % (target["region"].lower(), slug, new["gameplay"])
+        new["activity_id"] = "%s_%s_%s_2026" % (target["region"].lower(), slug,
+                                                "redflags" if (new.get("gameplay_rules") or {}).get("quiz_bank") == offline.QUIZ_BANKS["redflags"]
+                                                else new["gameplay"])
         if new["activity_id"] == base.get("activity_id"):
             new["activity_id"] += "_copy"
         new["assumptions"] = A

@@ -175,7 +175,7 @@
       var x = (d.directions || []).filter(function (y) { return y.key === S.pick; })[0];
       var b = document.getElementById("budget").value;
       busy(gen, true, "生成中");
-      api("/api/console/create", { session: d.session, gameplay: x ? x.gameplay : null, budget: b ? Number(b) : null, currency: S.currency })
+      api("/api/console/create", { session: d.session, gameplay: x ? x.gameplay : null, bank: x ? x.bank || null : null, budget: b ? Number(b) : null, currency: S.currency })
         .then(function (dr) { S.parse = null; S.text = ""; location.hash = "draft/" + dr.id; }).catch(fail).then(function () { busy(gen, false); });
     };
   }

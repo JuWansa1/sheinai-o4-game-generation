@@ -1,0 +1,630 @@
+{
+  "id": "bf_redflags_v1",
+  "note": "Black Friday '3 Red Flags' bank, modeled on TikTok's red flag filter: three light, relatable shopping habits that feel 'too accurate', not insults. Same engine as bf_persona_v1: 3 dimensions, every pole is a red flag, so each result is exactly 3 red flags. result_flags lists them on the card; ui overrides the page's persona wording. Items reuse the brief's catalog.",
+  "result_flags": true,
+  "ui": {
+    "en": {
+      "how2": "Get your 3 shopping red flags",
+      "seeCard": "See my red flags",
+      "shareCard": "Share my red flags",
+      "endedBody": "Thanks for playing. Your red flags are still yours to share.",
+      "computing": "Shuffling your red flags…",
+      "you": "You got",
+      "rarityNew": "1 of {t} red-flag combos",
+      "roastLabel": "Too accurate?",
+      "collection": "Red-flag combos unlocked: {n} / {t}",
+      "cardKept": "Your red flags are still yours.",
+      "friend": "Your friend got {name}. What are your 3 red flags?",
+      "sharePrompt": "Send it to the friend who'll say \"so accurate\".",
+      "flagsLabel": "Your 3 red flags"
+    },
+    "zh": {
+      "how2": "翻出你的 3 个购物 red flag",
+      "seeCard": "查看我的 red flags",
+      "shareCard": "分享我的 red flags",
+      "endedBody": "谢谢参与！你的 red flag 卡仍然可以分享。",
+      "computing": "正在翻你的 red flags…",
+      "you": "你测出来是",
+      "rarityNew": "{t} 种 red flag 组合之一",
+      "roastLabel": "说中了吗？",
+      "collection": "已解锁的 red flag 组合：{n} / {t}",
+      "cardKept": "你的 red flags 还在，随时可以分享。",
+      "friend": "你朋友测出来是「{name}」。你的 3 个 red flag 是什么？",
+      "sharePrompt": "发给最懂你的那个朋友，看 TA 说准不准。",
+      "flagsLabel": "你的 3 个 red flag"
+    }
+  },
+  "dimensions": {
+    "cart": {
+      "en": [
+        "Cart = wishlist",
+        "Buys at 2 AM"
+      ],
+      "zh": [
+        "购物车当收藏夹",
+        "凌晨两点下单"
+      ],
+      "codes": [
+        "wish",
+        "impulse"
+      ],
+      "tie": "last"
+    },
+    "price": {
+      "en": [
+        "Adds stuff for free shipping",
+        "\"But it was on sale\""
+      ],
+      "zh": [
+        "为了包邮凑单",
+        "“打折了等于省钱”"
+      ],
+      "codes": [
+        "shipping",
+        "onsale"
+      ],
+      "tie": "last"
+    },
+    "social": {
+      "en": [
+        "Buys it, tells no one",
+        "Overshares every haul"
+      ],
+      "zh": [
+        "买了谁也不说",
+        "每单都要晒给朋友"
+      ],
+      "codes": [
+        "secret",
+        "overshare"
+      ],
+      "tie": "last"
+    }
+  },
+  "attributes": [
+    {
+      "key": "speed",
+      "label": {
+        "en": "Checkout speed",
+        "zh": "下单速度"
+      },
+      "weights": {
+        "cart": 1
+      }
+    },
+    {
+      "key": "excuse",
+      "label": {
+        "en": "Sale logic",
+        "zh": "打折逻辑"
+      },
+      "weights": {
+        "price": 1
+      }
+    },
+    {
+      "key": "share",
+      "label": {
+        "en": "Overshare level",
+        "zh": "分享欲"
+      },
+      "weights": {
+        "social": 1
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "emoji": "🛒",
+      "text": {
+        "en": "How many items are in your cart right now?",
+        "zh": "你购物车里现在有几件东西？"
+      },
+      "options": [
+        {
+          "emoji": "🗂️",
+          "text": {
+            "en": "47. It's basically my mood board",
+            "zh": "47 件，基本就是我的灵感墙"
+          },
+          "scores": {
+            "cart": -2
+          },
+          "reaction": {
+            "en": "Curated, not purchased.",
+            "zh": "只收藏，不下单。"
+          }
+        },
+        {
+          "emoji": "⚡",
+          "text": {
+            "en": "Zero. If I like it, I already bought it",
+            "zh": "0 件，喜欢的都已经买了"
+          },
+          "scores": {
+            "cart": 2
+          },
+          "reaction": {
+            "en": "Cart? Never heard of her.",
+            "zh": "购物车？不存在的。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "emoji": "📦",
+      "text": {
+        "en": "You're $6 short of free shipping. You…",
+        "zh": "离包邮还差 6 美元，你会……"
+      },
+      "options": [
+        {
+          "emoji": "🧦",
+          "text": {
+            "en": "Add $12 of socks. Saving money!",
+            "zh": "加 12 美元的袜子，这叫省钱！"
+          },
+          "scores": {
+            "price": -2
+          },
+          "reaction": {
+            "en": "Shipping: free. Socks: also needed. Probably.",
+            "zh": "运费省了，袜子……应该也用得上。"
+          }
+        },
+        {
+          "emoji": "🏷️",
+          "text": {
+            "en": "Add the 60%-off coat. It's practically free",
+            "zh": "加那件 4 折大衣，约等于白送"
+          },
+          "scores": {
+            "price": 2
+          },
+          "reaction": {
+            "en": "Practically free. Sure.",
+            "zh": "约等于白送，好的。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "emoji": "📬",
+      "text": {
+        "en": "Your package arrives. You…",
+        "zh": "包裹到了，你会……"
+      },
+      "options": [
+        {
+          "emoji": "🤫",
+          "text": {
+            "en": "Open it quietly. Nobody needs to know",
+            "zh": "悄悄拆，悄悄穿，没人需要知道"
+          },
+          "scores": {
+            "social": -2
+          },
+          "reaction": {
+            "en": "A woman of mystery.",
+            "zh": "神秘感拉满。"
+          }
+        },
+        {
+          "emoji": "📸",
+          "text": {
+            "en": "Film the unboxing for the group chat first",
+            "zh": "先拍开箱发群里"
+          },
+          "scores": {
+            "social": 2
+          },
+          "reaction": {
+            "en": "The group chat thanks you.",
+            "zh": "群友表示感谢。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "emoji": "🌙",
+      "text": {
+        "en": "It's 2 AM and you can't sleep. You open the app and…",
+        "zh": "凌晨两点睡不着，你打开 App……"
+      },
+      "options": [
+        {
+          "emoji": "❤️",
+          "text": {
+            "en": "Save 30 things. Decide tomorrow",
+            "zh": "收藏 30 件，明天再说"
+          },
+          "scores": {
+            "cart": -2,
+            "social": -1
+          },
+          "reaction": {
+            "en": "Tomorrow-you has homework.",
+            "zh": "明天的你有作业了。"
+          }
+        },
+        {
+          "emoji": "💳",
+          "text": {
+            "en": "Check out, then send screenshots asking \"cute or not?\"",
+            "zh": "直接下单，再截图问朋友好不好看"
+          },
+          "scores": {
+            "cart": 2,
+            "social": 1
+          },
+          "reaction": {
+            "en": "Asking after buying. Classic.",
+            "zh": "先买再问，经典。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "emoji": "💬",
+      "text": {
+        "en": "A friend asks how much your new jacket was. You say…",
+        "zh": "朋友问你新外套多少钱，你说……"
+      },
+      "options": [
+        {
+          "emoji": "🚚",
+          "text": {
+            "en": "\"Shipping was free though\"",
+            "zh": "“但是包邮哦”"
+          },
+          "scores": {
+            "price": -2
+          },
+          "reaction": {
+            "en": "Leading with the good part.",
+            "zh": "先说重点。"
+          }
+        },
+        {
+          "emoji": "😇",
+          "text": {
+            "en": "\"It was on sale, so it basically paid for itself\"",
+            "zh": "“打折买的，等于赚了”"
+          },
+          "scores": {
+            "price": 2
+          },
+          "reaction": {
+            "en": "Financial genius, in spirit.",
+            "zh": "理财天才（精神上）。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "emoji": "👀",
+      "text": {
+        "en": "Someone says \"Wait, where's that from?\" You…",
+        "zh": "有人问“这件哪买的？”你会……"
+      },
+      "options": [
+        {
+          "emoji": "🙂",
+          "text": {
+            "en": "Smile and say \"Oh, had it forever\"",
+            "zh": "笑笑说“很久以前买的”"
+          },
+          "scores": {
+            "social": -2
+          },
+          "reaction": {
+            "en": "Gatekeeping, gently.",
+            "zh": "温柔地守住秘密。"
+          }
+        },
+        {
+          "emoji": "🔗",
+          "text": {
+            "en": "Send the link, my size, and the coupon code",
+            "zh": "链接、尺码、优惠码一起发过去"
+          },
+          "scores": {
+            "social": 2
+          },
+          "reaction": {
+            "en": "Customer service could never.",
+            "zh": "客服都没你热情。"
+          }
+        }
+      ]
+    }
+  ],
+  "personas": {
+    "quiet_curator": {
+      "code": [
+        "wish",
+        "shipping",
+        "secret"
+      ],
+      "emoji": "🗂️",
+      "color": [
+        "#434343",
+        "#8E9EAB"
+      ],
+      "name": {
+        "en": "The Quiet Curator",
+        "zh": "低调策展人"
+      },
+      "praise": {
+        "en": "Green flag: you never panic-buy. Every piece is a decision.",
+        "zh": "green flag：从不冲动消费，每一件都想得很清楚。"
+      },
+      "roast": {
+        "en": "A whole season saved in your cart. The one time you checked out was to hit free shipping, and you told no one.",
+        "zh": "购物车里收藏了一整季，唯一一次下单是为了凑包邮，而且谁都没告诉。"
+      },
+      "item": {
+        "id": "C052",
+        "name": {
+          "en": "Black Desktop Organizer",
+          "zh": "黑色桌面收纳架"
+        },
+        "price_usd": 5.64,
+        "orig_usd": 6.6,
+        "image": "/static/img/black_desktop_organizer_thumb.png",
+        "url": "https://us.shein.com/1pc-Solid-Multifunctional-Wire-Desk-Organizer-All-In-One-Book-Shelf-File-Tray-Card-Slot-Freestanding-Compact-Vertical-For-Home-Office-Mail-Letter-Storage-Space-Saving-Functional-Convenient-Practical-Office-Supplies-Must-Have-p-565539330.html?imgRatio=3-4&detailBusinessFrom=0-2&src_identifier=st%3D2%60sc%3DBlack%20Desktop%20Organizer%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_goods_detail1796353358098&mallCode=1&pageListType=4"
+      }
+    },
+    "group_chat_planner": {
+      "code": [
+        "wish",
+        "shipping",
+        "overshare"
+      ],
+      "emoji": "📋",
+      "color": [
+        "#2193B0",
+        "#6DD5ED"
+      ],
+      "name": {
+        "en": "The Group-Chat Planner",
+        "zh": "群聊采购员"
+      },
+      "praise": {
+        "en": "Green flag: you make shopping a team sport.",
+        "zh": "green flag：你把购物变成了团队活动。"
+      },
+      "roast": {
+        "en": "Your cart is open for a group vote, and when you're short of free shipping you ask: \"anyone want to split an order?\"",
+        "zh": "你的购物车开放全群投票，差包邮时还会问一句：有人要拼单吗？"
+      },
+      "item": {
+        "id": "C033",
+        "name": {
+          "en": "Forest Green Satin Square Scarf",
+          "zh": "墨绿缎面方巾"
+        },
+        "price_usd": 3.6,
+        "orig_usd": 4.0,
+        "image": "/static/img/forest_green_square_scarf_thumb.png",
+        "url": "https://us.shein.com/1pc-Solid-Color-Square-Bandana-Scarf-Headbands-Comfortable-Elegant-Unique-Classic-Spring-Autumn-New-Versatile-p-33680988.html?imgRatio=3-4&detailBusinessFrom=0-2&src_identifier=st%3D2%60sc%3DForest%20Green%20Satin%20Square%20Scarf%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_search1796353275168&mallCode=1&pageListType=4"
+      }
+    },
+    "sale_whisperer": {
+      "code": [
+        "wish",
+        "onsale",
+        "secret"
+      ],
+      "emoji": "🤫",
+      "color": [
+        "#B79891",
+        "#94716B"
+      ],
+      "name": {
+        "en": "The Sale Whisperer",
+        "zh": "打折密探"
+      },
+      "praise": {
+        "en": "Green flag: patience. You wait for the right price, every time.",
+        "zh": "green flag：有耐心，永远等得到好价。"
+      },
+      "roast": {
+        "en": "You wait for the price drop, buy it quietly, and act like it's been in your closet forever.",
+        "zh": "你等到降价才悄悄下单，然后假装它一直在你衣柜里。"
+      },
+      "item": {
+        "id": "C003",
+        "name": {
+          "en": "Oatmeal Knit Cardigan",
+          "zh": "燕麦色针织开衫"
+        },
+        "price_usd": 20.05,
+        "orig_usd": 26.69,
+        "image": "/static/img/oatmeal_knit_cardigan_thumb.png",
+        "url": "https://us.shein.com/Women-s-New-Autumn-Winter-Knit-Cardigan-Casual-Round-Neck-Long-Sleeve-Front-Button-Cardigan-Jacket-Apricot-Solid-Color-Ribbed-Knit-Sweater-Suitable-For-Daily-Wear-And-Commuting-p-560296153.html?imgRatio=3-4&detailBusinessFrom=0-1_560296153%7C0-2&src_identifier=st%3D2%60sc%3DOatmeal%20Knit%20Cardigan%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_goods_detail1796354426990&mallCode=1&pageListType=4"
+      }
+    },
+    "deal_announcer": {
+      "code": [
+        "wish",
+        "onsale",
+        "overshare"
+      ],
+      "emoji": "📣",
+      "color": [
+        "#11998E",
+        "#38EF7D"
+      ],
+      "name": {
+        "en": "The Deal Announcer",
+        "zh": "好价播报员"
+      },
+      "praise": {
+        "en": "Green flag: generous. Your friends never pay full price.",
+        "zh": "green flag：够仗义，你的朋友从来不用原价买。"
+      },
+      "roast": {
+        "en": "You haven't bought it yet, but you've already forwarded the deal to five people.",
+        "zh": "你自己还没下单，这个折扣已经转发给 5 个人了。"
+      },
+      "item": {
+        "id": "C011",
+        "name": {
+          "en": "Forest Green Heavyweight Cotton Tee",
+          "zh": "墨绿重磅纯棉 T 恤"
+        },
+        "price_usd": 5.75,
+        "orig_usd": 7.68,
+        "image": "/static/img/forest_green_tee_thumb.png",
+        "url": "https://us.shein.com/Women-s-Oversized-Drop-Shoulder-Crew-Neck-Short-Sleeve-Tee-Solid-Plain-Soft-Relaxed-Fit-Casual-Daily-Lounge-Streetwear-Top-p-583294014.html?imgRatio=3-4&detailBusinessFrom=0-1_583294014%7C0-2&src_identifier=st%3D2%60sc%3DForest%20Green%20Heavyweight%20Cotton%20Tee%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_goods_detail1796351165800&mallCode=1&pageListType=4"
+      }
+    },
+    "midnight_mystery": {
+      "code": [
+        "impulse",
+        "shipping",
+        "secret"
+      ],
+      "emoji": "🌙",
+      "color": [
+        "#8E2DE2",
+        "#F000FF"
+      ],
+      "name": {
+        "en": "The Midnight Mystery Buyer",
+        "zh": "深夜神秘买家"
+      },
+      "praise": {
+        "en": "Green flag: decisive. You know what you like.",
+        "zh": "green flag：果断，知道自己喜欢什么。"
+      },
+      "roast": {
+        "en": "Ordered at 2 AM, added a little something for free shipping, and the box arrived as a surprise. Even to you.",
+        "zh": "凌晨两点下单，顺手凑了个包邮，包裹到了连你自己都很惊喜。"
+      },
+      "item": {
+        "id": "C007",
+        "name": {
+          "en": "Navy Cropped Puffer Jacket",
+          "zh": "藏青短款羽绒服"
+        },
+        "price_usd": 32.67,
+        "orig_usd": 48.79,
+        "image": "/static/img/navy_puffer_jacket_thumb.png",
+        "url": "https://us.shein.com/SHEIN-EZwear-Zip-Up-Snap-Button-Corduroy-Padded-Coat-In-Fall-Winter-Everyday-Going-Out-Casual-Simple-Streetwear-Autumn-Winter-p-570445668.html?imgRatio=3-4&detailBusinessFrom=0-1_570445668%7C0-2&src_identifier=st%3D2%60sc%3DNavy%20Cropped%20Puffer%20Jacket%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_search1796353781174&mallCode=1&pageListType=4"
+      }
+    },
+    "unboxing_host": {
+      "code": [
+        "impulse",
+        "shipping",
+        "overshare"
+      ],
+      "emoji": "📦",
+      "color": [
+        "#FF5F6D",
+        "#FFC371"
+      ],
+      "name": {
+        "en": "The Unboxing Host",
+        "zh": "开箱主持人"
+      },
+      "praise": {
+        "en": "Green flag: your excitement is contagious.",
+        "zh": "green flag：你的快乐会传染。"
+      },
+      "roast": {
+        "en": "Fast checkout, expert free-shipping math, and the unboxing goes live the minute it lands. Your friends know your haul before you do.",
+        "zh": "下单快、凑单熟，包裹一到就开播开箱，朋友比你还先知道你买了什么。"
+      },
+      "item": {
+        "id": "C025",
+        "name": {
+          "en": "Light Grey Chunky Casual Sneakers",
+          "zh": "浅灰厚底休闲运动鞋"
+        },
+        "price_usd": 7.26,
+        "orig_usd": 19.7,
+        "image": "/static/img/gray_shoe_thumb.png",
+        "url": "https://us.shein.com/Lightweight-Running-Shoes-For-Women-Breathable-Lace-Up-Outdoor-Tennis-Training-Shoes-Comfortable-Casual-Commuter-Sneakers-Featuring-Breathable-p-375103656.html?imgRatio=3-4&detailBusinessFrom=0-2&src_identifier=st%3D2%60sc%3Dgray%20sports%20shoes%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_search1796347797267&mallCode=1&pageListType=4"
+      }
+    },
+    "it_was_on_sale": {
+      "code": [
+        "impulse",
+        "onsale",
+        "secret"
+      ],
+      "emoji": "🏷️",
+      "color": [
+        "#C9A227",
+        "#F5E6A8"
+      ],
+      "name": {
+        "en": "\"It Was on Sale\" Energy",
+        "zh": "“打折了嘛”本人"
+      },
+      "praise": {
+        "en": "Green flag: you never pay full price. Ever.",
+        "zh": "green flag：你这辈子没付过原价。"
+      },
+      "roast": {
+        "en": "See a discount, tap buy. When anyone asks: \"This? Oh, I've had it for ages.\"",
+        "zh": "看到折扣手就动了。有人问起：“这件？买了好久了。”"
+      },
+      "item": {
+        "id": "C010",
+        "name": {
+          "en": "Blush Wool-Blend Long Coat",
+          "zh": "裸粉羊毛混纺长大衣"
+        },
+        "price_usd": 58.98,
+        "orig_usd": 139.88,
+        "image": "/static/img/blush_long_coat_thumb.png",
+        "url": "https://us.shein.com/Womens-Elegantes-Lapel-Collar-Single-Breasted-Long-Woolen-Coat-Slim-Fit-Winter-Overcoat-Office-Work-Elegant-Chic-Vintage-Fall-Winter-Warm-Outerwear-p-578213882.html?imgRatio=3-4&detailBusinessFrom=0-1_578213882%7C0-2&src_identifier=st%3D2%60sc%3DBlush%20Wool-Blend%20Long%20Coat%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_goods_detail1796353270236&mallCode=1&pageListType=4"
+      }
+    },
+    "bf_main_character": {
+      "code": [
+        "impulse",
+        "onsale",
+        "overshare"
+      ],
+      "emoji": "✨",
+      "color": [
+        "#EE9CA7",
+        "#FFDDE1"
+      ],
+      "name": {
+        "en": "Black Friday Main Character",
+        "zh": "黑五主角"
+      },
+      "praise": {
+        "en": "Green flag: you make every sale feel like a holiday.",
+        "zh": "green flag：你让每次打折都像过节。"
+      },
+      "roast": {
+        "en": "See the sale, check out, post the haul, all in one move. You're not shopping, you're celebrating.",
+        "zh": "看到打折、下单、晒图，一气呵成。你不是在购物，你是在过节。"
+      },
+      "item": {
+        "id": "C008",
+        "name": {
+          "en": "Caramel Sequin Party Top",
+          "zh": "焦糖色亮片派对上衣"
+        },
+        "price_usd": 17.75,
+        "orig_usd": 26.89,
+        "image": "/static/img/caramel_sequin_party_top_thumb.png",
+        "url": "https://us.shein.com/SHEIN-ICON-Women-s-Sequin-Shoulder-Cut-Short-Casual-Versatile-Daily-Wear-Top-Summer-Top-p-411972161.html"
+      }
+    }
+  }
+}

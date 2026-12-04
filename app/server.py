@@ -332,6 +332,8 @@ class Handler(BaseHTTPRequestHandler):
                 pre_calls = sess["calls"]
                 if body.get("gameplay"):
                     slots["gameplay"] = body["gameplay"]
+                if body.get("bank"):
+                    slots["quiz_bank"] = body["bank"]
             if body.get("answers"):
                 text = text + "\n运营补充：" + body["answers"].strip()
             res = pl.create(text, budget=budget, slots=slots, currency=currency)

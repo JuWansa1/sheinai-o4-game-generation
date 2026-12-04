@@ -208,7 +208,7 @@ def _tiers(t):
 
 LIBRARY = {
     "persona": ("quiz", "黑五购物人格测试", "6 道情景题测出购物人格，拿到角色卡再开盲盒", "会夸又会自嘲的角色卡是天然的社交货币，分享不绑奖励", "完整页面"),
-    "redflags": ("quiz", "3 Red Flags 购物雷区测试", "选出你的 3 个购物雷区，得到一句毒舌又好笑的结论", "结论好笑，适合发给朋友对照", "仅方向说明（MVP 未实现）"),
+    "redflags": ("quiz", "3 Red Flags 购物雷区测试", "6 道题翻出你的 3 个购物 red flag，轻松自嘲，有被说中的感觉，测完开盲盒", "跟 TikTok 的 red flag 滤镜同款，结果像被说中，适合发给朋友问准不准", "完整页面"),
     "wheel": ("wheel", "幸运转盘", "点一下就转，结果立刻揭晓，零门槛", "上手最快；分享理由较弱，适合补充", "通用开奖页"),
     "scratch": ("scratch", "刮刮卡", "刮开涂层看结果，有一点期待感", "适合短周期大促", "通用开奖页"),
     "checkin": ("checkin", "连续签到", "每天来签到，攒够天数开奖", "带来连续回访", "通用开奖页"),
@@ -219,19 +219,37 @@ LIBRARY = {
 }
 
 
-def directions(text):
+# Quiz directions map to a content bank in app/content/ (gameplay_rules.quiz_bank).
+QUIZ_BANKS = {"persona": "bf_persona_v1", "redflags": "bf_redflags_v1"}
+REDFLAG_RE = re.compile(r"red\s*flags?|雷区|红旗", re.I)
+
+
+def make_direction(slot, key, requested=None, fit=None):
+    """Build one direction card from the fixed LIBRARY. Titles and gameplay never come from free text."""
+    gp, title, hook, share, page = LIBRARY[key]
+    return {"key": slot, "lib": key, "gameplay": gp, "title": title, "hook": hook, "share_reason": share,
+            "fit": fit or ("需求点名的玩法" if (requested and gp == requested and slot == "A") else page),
+            "implemented": True, "page": page, "bank": QUIZ_BANKS.get(key)}
+
+
+def pick_directions(text, picks=None, fits=None):
+    """Three distinct LIBRARY keys. Uses `picks` (from AI) where valid, fills the rest with defaults.
+    If the request names a gameplay, A is always that gameplay."""
     g = extract(text).get("gameplay")
-    if g and g != "quiz":
-        keys = [g, "persona", "redflags"]
-    else:
-        keys = ["persona", "redflags", "wheel"]
-    out = []
-    for k, key in zip("ABC", keys):
-        gp, title, hook, share, page = LIBRARY[key]
-        out.append({"key": k, "gameplay": gp, "title": title, "hook": hook, "share_reason": share,
-                    "fit": "需求点名的玩法" if (g and gp == g and k == "A") else page,
-                    "implemented": key != "redflags", "page": page})
-    return out
+    chosen = []
+    if REDFLAG_RE.search(text or ""):
+        chosen.append("redflags")
+    elif g:
+        chosen.append("persona" if g == "quiz" else g)
+    for k in list(picks or []) + ["persona", "redflags", "wheel"]:
+        if k in LIBRARY and k not in chosen:
+            chosen.append(k)
+    fits = fits or {}
+    return [make_direction(slot, k, g, fits.get(k)) for slot, k in zip("ABC", chosen[:3])]
+
+
+def directions(text):
+    return pick_directions(text)
 
 
 # ----------------------------------------------------------------------------- modify / reuse
@@ -326,6 +344,7 @@ def copy_for(cfg):
     top = cfg["tiers"][0]["reward"] if cfg.get("tiers") else {}
     ev_en, ev_zh = meta.get("event_en") or "", meta.get("event") or ""
     has_coupon = any(t["reward"]["type"] == "coupon" for t in cfg["tiers"])
+    redflags = g == "quiz" and (cfg.get("gameplay_rules") or {}).get("quiz_bank") == QUIZ_BANKS["redflags"]
     en = {"title": ("%s %s" % (ev_en, GP_EN.get(g, ("Prize Draw", ""))[0])).strip(),
           "subtitle": "%d chance%s per person%s. Top prize: %s." % (n, "" if n == 1 else "s", " per day" if daily else "", ck.reward_label_en(top)),
           "cta": GP_EN.get(g, ("", "Play now"))[1],
@@ -334,14 +353,22 @@ def copy_for(cfg):
               "No limit on prizes per person" if wins is None else "Up to %d prize%s per person" % (wins, "" if wins == 1 else "s")),
           "how_to_use": "Coupons land in Account > Coupons and apply at checkout when your order meets the minimum spend." if has_coupon
           else "Your reward is added to your account right away.",
-          "share_text": "I'm a {persona}. What kind of shopper are you?" if g == "quiz" else "Come play the %s with me." % ev_en}
+          "share_text": ("Got my 3 shopping red flags: {persona} 🚩 Too accurate. What are yours?" if redflags else
+                         "I'm a {persona}. What kind of shopper are you?" if g == "quiz" else "Come play the %s with me." % ev_en)}
+    if redflags:
+        en["title"] = ("%s 3 Red Flags" % ev_en).strip()
+        en["cta"] = "Find my red flags"
     zh = {"title": "%s%s" % (ev_zh, GP_ZH.get(g, ("抽奖", ""))[0]),
           "subtitle": "每人%s %d 次机会，头奖：%s" % ("每天" if daily else "", n, ck.reward_label_zh(top)),
           "cta": GP_ZH.get(g, ("", "立即参与"))[1],
           "rules": "每人%s %d 次机会，%s。各档概率在规则页公示。" % (
               "每天" if daily else "整场", n, "不限中奖次数" if wins is None else "整场最多中奖 %d 次" % wins),
           "how_to_use": "优惠券已放入「我的 > 优惠券」，订单满足门槛时结账自动抵扣。" if has_coupon else "奖励已直接发放到你的账户。",
-          "share_text": "我是{persona}，你是哪种购物人格？" if g == "quiz" else "我在玩「%s%s」，一起来试试！" % (ev_zh, GP_ZH.get(g, ("活动", ""))[0])}
+          "share_text": ("测出我的 3 个购物 red flag：{persona} 🚩 有被说中。你的呢？" if redflags else
+                         "我是{persona}，你是哪种购物人格？" if g == "quiz" else "我在玩「%s%s」，一起来试试！" % (ev_zh, GP_ZH.get(g, ("活动", ""))[0]))}
+    if redflags:
+        zh["title"] = "%s 3 Red Flags 测试" % ev_zh
+        zh["cta"] = "测出我的 red flags"
     copy_, no_prize, names = {}, {}, {}
     for loc in cfg["locales"]:
         zh_like = loc.split("-")[0] == "zh"

@@ -108,6 +108,10 @@ button:disabled { cursor: not-allowed; }
 .pcard .pemoji { font-size: 64px; line-height: 1; margin: 10px 0 6px; }
 .pcard h2 { font-size: 30px; line-height: 1.05; margin: 0 0 6px; font-weight: 900; letter-spacing: -.01em; }
 .pcard .rar { font-size: 13px; font-weight: 700; background: rgba(0,0,0,.18); display: inline-block; padding: 4px 10px; border-radius: 99px; }
+.pcard .flags { margin: 14px 0 0; position: relative; z-index: 1; }
+.pcard .flags small { display: block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .85; margin-bottom: 6px; }
+.pcard .flags ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pcard .flags li { background: rgba(0,0,0,.2); border-radius: 12px; padding: 7px 12px; font-size: 15px; font-weight: 800; }
 .pcard .praise { font-size: 17px; font-weight: 700; line-height: 1.35; margin: 16px 0 12px; position: relative; z-index: 1; }
 .attrs { display: grid; gap: 8px; margin: 10px 0 14px; position: relative; z-index: 1; }
 .attr { display: grid; grid-template-columns: 112px 1fr 34px; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; }
