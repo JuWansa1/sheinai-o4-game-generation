@@ -6,14 +6,18 @@ so the rest of the pipeline is identical in both modes. Handles common Chinese p
 import re
 
 from ..core import configkit as ck
-from ..core.sites import SITES, local_iso
+from ..core.sites import CURRENCY_ZH, SITES, local_iso
 
 CN = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
 N = r"(\d+|[一二两三四五六七八九十])"
 CURRENCIES = sorted([("巴西雷亚尔", "BRL"), ("墨西哥比索", "MXN"), ("新加坡元", "SGD"), ("沙特里亚尔", "SAR"), ("瑞典克朗", "SEK"),
                      ("美元", "USD"), ("澳元", "AUD"), ("英镑", "GBP"), ("欧元", "EUR"), ("日元", "JPY"), ("加元", "CAD"),
                      ("雷亚尔", "BRL"), ("比索", "MXN"), ("里亚尔", "SAR"), ("迪拉姆", "AED"), ("兹罗提", "PLN"), ("泰铢", "THB"),
-                     ("韩元", "KRW"), ("卢比", "INR"), ("印尼盾", "IDR"), ("瑞士法郎", "CHF"), ("法郎", "CHF")], key=lambda x: -len(x[0]))
+                     ("韩元", "KRW"), ("卢比", "INR"), ("印尼盾", "IDR"), ("瑞士法郎", "CHF"), ("法郎", "CHF")] +
+                    [(zh, code) for code, zh in CURRENCY_ZH.items()] +
+                    [("港币", "HKD"), ("台币", "TWD"), ("里拉", "TRY"), ("兰特", "ZAR"), ("奈拉", "NGN"), ("坚戈", "KZT"),
+                     ("宽扎", "AOA"), ("克瓦查", "ZMW"), ("格查尔", "GTQ"), ("图格里克", "MNT"), ("塞地", "GHS"),
+                     ("印度卢比", "INR"), ("阿联酋迪拉姆", "AED"), ("波兰兹罗提", "PLN")], key=lambda x: -len(x[0]))
 SITE_WORDS = sorted([(v[0].replace("站", ""), k) for k, v in SITES.items()] +
                     [("中东", "MENA"), ("沙特", "SA"), ("印尼", "ID"), ("英国", "GB")], key=lambda x: -len(x[0]))
 GAMEPLAY_KW = [("签到", "checkin"), ("拼团", "group_buy"), ("助力", "assist"), ("测试", "quiz"), ("人格", "quiz"), ("答题", "quiz"),

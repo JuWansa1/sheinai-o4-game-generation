@@ -79,7 +79,9 @@ def money(value, currency):
         return "?"
     v = int(value) if float(value).is_integer() else value
     sym = CURRENCY_SYMBOL.get(currency)
-    return "%s%s" % (sym, v) if sym else "%s %s" % (v, currency or "")
+    if not sym:
+        return "%s %s" % (v, currency or "")
+    return "%s %s" % (sym, v) if sym[-1].isalpha() else "%s%s" % (sym, v)  # 字母结尾的符号（kr、CHF、$MXN）后面空一格
 
 
 def reward_label_zh(r):

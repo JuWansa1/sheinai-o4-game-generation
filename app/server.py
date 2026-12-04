@@ -324,7 +324,7 @@ class Handler(BaseHTTPRequestHandler):
             currency = str(body.get("currency") or "").strip().upper()
             if currency not in ALLOWED_CURRENCIES:
                 return self.send_json(400, {"error": "currency_required",
-                                            "message": "请先在“我听懂的”里选择币种（只支持 %s）" % "、".join(ALLOWED_CURRENCIES)})
+                                            "message": "请先在“我听懂的”里选择币种（网站支持的 %d 种之一）" % len(ALLOWED_CURRENCIES)})
             slots = None
             pre_calls = []
             if sess and not body.get("answers"):

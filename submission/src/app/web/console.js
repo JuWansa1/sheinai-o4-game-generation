@@ -125,9 +125,10 @@
     return '<dl class="kv">' + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>";
   }
 
-  // 币种：网站只支持六种，必填。需求里说了且受支持就预选；否则留空让运营手选。
+  // 币种：只能选网站支持的币种（列表和中文名由服务端给出），必填。需求里说了且受支持就预选；否则留空让运营手选。
   function currencyRow(c) {
     var opts = c.options || CURRENCIES, val = S.currency || "";
+    if (c.labels) Object.keys(c.labels).forEach(function (k) { CUR_ZH[k] = c.labels[k]; });
     return '<dl class="kv" style="margin-top:6px"><dt>币种 <span class="req">*</span></dt><dd>' +
       '<select id="cur" class="' + (val ? "" : "missing") + '"><option value="">请选择币种</option>' +
       opts.map(function (k) { return '<option value="' + k + '"' + (k === val ? " selected" : "") + ">" + k + " · " + (CUR_ZH[k] || k) + "</option>"; }).join("") +
