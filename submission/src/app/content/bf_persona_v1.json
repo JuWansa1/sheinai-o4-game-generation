@@ -109,11 +109,15 @@
       "name": {"en": "The Wishlist Curator", "zh": "心愿单策展人"},
       "praise": {"en": "Your wishlist is so good it could be a magazine spread.", "zh": "你的心愿单精彩到可以直接当杂志内页。"},
       "roast": {"en": "You have 47 things \"saved for later\". Later is now. Later has been now for a while.", "zh": "你有 47 件“稍后再买”。稍后，就是现在。而且已经是现在很久了。"},
-      "item": {"id": "C007", "name": {"en": "Navy Cropped Puffer Jacket", "zh": "藏青短款羽绒服"}, "price_usd": 54.99, "orig_usd": 65.99}},
+      "item": {"id": "C007", "name": {"en": "Navy Cropped Puffer Jacket", "zh": "藏青短款羽绒服"}, "price_usd": 32.67, "orig_usd": 48.79,
+        "image": "/static/img/navy_puffer_jacket_thumb.png",
+        "url": "https://us.shein.com/SHEIN-EZwear-Zip-Up-Snap-Button-Corduroy-Padded-Coat-In-Fall-Winter-Everyday-Going-Out-Casual-Simple-Streetwear-Autumn-Winter-p-570445668.html?imgRatio=3-4&detailBusinessFrom=0-1_570445668%7C0-2&src_identifier=st%3D2%60sc%3DNavy%20Cropped%20Puffer%20Jacket%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_search1796353781174&mallCode=1&pageListType=4"}},
     "capsule_connoisseur": {"code": ["plan", "treat", "classic"], "emoji": "🧥", "color": ["#B79891", "#94716B"],
       "name": {"en": "The Capsule Connoisseur", "zh": "极简衣橱鉴赏家"},
       "praise": {"en": "Few pieces, all perfect. You buy once and wear it for years.", "zh": "件数不多，件件完美。买一次，穿很多年。"},
       "roast": {"en": "You spent three weeks choosing a beige. It was the right beige.", "zh": "你花了三周挑一个米色。不得不说，挑得很对。"},
-      "item": {"id": "C003", "name": {"en": "Oatmeal Knit Cardigan", "zh": "燕麦色针织开衫"}, "price_usd": 18.99, "orig_usd": 28.99}}
+      "item": {"id": "C003", "name": {"en": "Oatmeal Knit Cardigan", "zh": "燕麦色针织开衫"}, "price_usd": 20.05, "orig_usd": 26.69,
+        "image": "/static/img/oatmeal_knit_cardigan_thumb.png",
+        "url": "https://us.shein.com/Women-s-New-Autumn-Winter-Knit-Cardigan-Casual-Round-Neck-Long-Sleeve-Front-Button-Cardigan-Jacket-Apricot-Solid-Color-Ribbed-Knit-Sweater-Suitable-For-Daily-Wear-And-Commuting-p-560296153.html?imgRatio=3-4&detailBusinessFrom=0-1_560296153%7C0-2&src_identifier=st%3D2%60sc%3DOatmeal%20Knit%20Cardigan%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_goods_detail1796354426990&mallCode=1&pageListType=4"}}
   }
 }

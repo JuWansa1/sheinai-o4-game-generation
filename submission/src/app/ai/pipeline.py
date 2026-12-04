@@ -159,6 +159,12 @@ def _nice(n):
     return int(round(n / mag) * mag)
 
 
+def _face(n):
+    """Nearest coupon-like face value: 1, 2, 3, 5 × 10ⁿ."""
+    mag = 10 ** max(0, len(str(int(max(n, 1)))) - 1)
+    return min((k * m for m in (mag // 10 or 1, mag, mag * 10) for k in (1, 2, 3, 5)), key=lambda x: abs(x - n))
+
+
 def _rate_note(src, dst):
     return "1 %s ≈ %s %s" % (src, _fmt_num(round(USD_RATE[dst] / USD_RATE[src], 4)), dst)
 
@@ -340,16 +346,19 @@ class Pipeline(object):
             if c and c not in mentioned:
                 mentioned.append(c)
         squashed = re.sub(r"\s+", "", text or "")
-        for w, code in offline.CURRENCIES:
-            if w in squashed and code not in mentioned:
-                mentioned.append(code)
+        for w, code in offline.CURRENCIES:  # 长词在前；匹配到的词抹掉，免得“菲律宾比索”又被“比索”算成 MXN
+            if w in squashed:
+                squashed = squashed.replace(w, "#")
+                if code not in mentioned:
+                    mentioned.append(code)
         for code in re.findall(r"(?<![A-Za-z])([A-Z]{3})(?![A-Za-z])", text or ""):
             if code in USD_RATE and code not in mentioned:
                 mentioned.append(code)
-        sup = "、".join(ALLOWED_CURRENCIES)
+        sup = "支持的 %d 种币种" % len(ALLOWED_CURRENCIES)
 
         def out(value, source, note):
-            return {"value": value, "source": source, "mentioned": mentioned, "options": list(ALLOWED_CURRENCIES), "note": note}
+            return {"value": value, "source": source, "mentioned": mentioned, "options": list(ALLOWED_CURRENCIES),
+                    "labels": {c: CURRENCY_ZH.get(c, c) for c in ALLOWED_CURRENCIES}, "note": note}
 
         def zh(c):
             return "%s（%s）" % (CURRENCY_ZH.get(c, c), c)
@@ -359,12 +368,12 @@ class Pipeline(object):
             c = mentioned[0]
             if c in ALLOWED_CURRENCIES:
                 return out(c, "said", "按需求原文：%s" % zh(c))
-            return out(None, "unsupported", "需求里的 %s 网站不支持（只支持 %s），请手动选择" % (zh(c), sup))
+            return out(None, "unsupported", "需求里的 %s 不在网站%s里，请手动选择" % (zh(c), sup))
         s = site(regions[0]) if len(regions) == 1 else None
         if s and s["currency"] in ALLOWED_CURRENCIES:
             return out(s["currency"], "site", "需求没说币种，按%s币种 %s 预选，请确认" % (s["name_zh"], zh(s["currency"])))
         if s:
-            return out(None, "unsupported", "需求没说币种，%s的币种 %s 网站不支持（只支持 %s），请手动选择" % (s["name_zh"], zh(s["currency"]), sup))
+            return out(None, "unsupported", "需求没说币种，%s的币种 %s 不在网站%s里，请手动选择" % (s["name_zh"], zh(s["currency"]), sup))
         return out(None, "none", "需求没说币种，请手动选择")
 
     # ------------------------------------------------------------------ defaults
@@ -484,7 +493,8 @@ class Pipeline(object):
         raw = [t for t in (slots.get("tiers") or []) if isinstance(t, dict)]
         count = slots.get("tier_count") if isinstance(slots.get("tier_count"), int) else None
         cur = s["currency"]
-        hi, lo = COUPON_SCALE.get(cur, (20, 5))
+        rate = USD_RATE.get(cur, 1.0)  # 表里没有的币种按约 20 / 5 美元换算，取 1/2/3/5×10ⁿ 这样的整面值
+        hi, lo = COUPON_SCALE.get(cur) or ((20, 5) if 0.5 <= rate <= 2 else (_face(20 * rate), _face(5 * rate)))
         tiers = []
         for t in raw:
             rt = t.get("reward_type")

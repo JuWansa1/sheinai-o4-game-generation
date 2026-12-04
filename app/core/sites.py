@@ -36,17 +36,34 @@ ALIASES = {"UK": "GB", "KSA": "SA"}
 
 CURRENCY_ZH = {"USD": "美元", "AUD": "澳元", "BRL": "巴西雷亚尔", "CAD": "加元", "EUR": "欧元", "GBP": "英镑",
                "IDR": "印尼盾", "INR": "卢比", "JPY": "日元", "KRW": "韩元", "MXN": "墨西哥比索", "PLN": "兹罗提",
-               "SAR": "沙特里亚尔", "SEK": "瑞典克朗", "SGD": "新加坡元", "THB": "泰铢", "AED": "迪拉姆", "CHF": "瑞士法郎"}
-# 网站发奖只支持这六种币种；新建活动时运营必须在其中选定一个
-ALLOWED_CURRENCIES = ["USD", "CAD", "MXN", "EUR", "GBP", "CHF"]
-CURRENCY_SYMBOL = {"USD": "$", "AUD": "A$", "BRL": "R$", "CAD": "C$", "EUR": "€", "GBP": "£", "JPY": "¥",
-                   "MXN": "MX$", "SGD": "S$", "INR": "₹", "KRW": "₩"}
+               "SAR": "沙特里亚尔", "SEK": "瑞典克朗", "SGD": "新加坡元", "THB": "泰铢", "AED": "迪拉姆", "CHF": "瑞士法郎",
+               "NOK": "挪威克朗", "RUB": "卢布", "DKK": "丹麦克朗", "HKD": "港元", "KWD": "科威特第纳尔", "QAR": "卡塔尔里亚尔",
+               "BHD": "巴林第纳尔", "NZD": "新西兰元", "TWD": "新台币", "TRY": "土耳其里拉", "MAD": "摩洛哥迪拉姆",
+               "ZAR": "南非兰特", "PHP": "菲律宾比索", "EGP": "埃及镑", "COP": "哥伦比亚比索", "JOD": "约旦第纳尔",
+               "VND": "越南盾", "NGN": "尼日利亚奈拉", "PKR": "巴基斯坦卢比", "UYU": "乌拉圭比索", "GHS": "加纳塞地",
+               "CRC": "哥斯达黎加科朗", "DOP": "多米尼加比索", "DZD": "阿尔及利亚第纳尔", "GTQ": "危地马拉格查尔",
+               "KZT": "哈萨克斯坦坚戈", "MNT": "蒙古图格里克", "LKR": "斯里兰卡卢比", "MVR": "马尔代夫拉菲亚",
+               "AOA": "安哥拉宽扎", "ZMW": "赞比亚克瓦查", "GYD": "圭亚那元", "TTD": "特立尼达和多巴哥元"}
+# 网站发奖支持的币种及展示符号（顺序即控制台下拉框顺序）；新建活动时运营必须在其中选定一个
+CURRENCY_SYMBOL = {"USD": "$", "EUR": "€", "GBP": "£", "NOK": "kr", "AUD": "AU$", "CHF": "CHF", "CAD": "CA$", "SEK": "kr",
+                   "BRL": "R$", "PLN": "zł", "RUB": "₽", "MXN": "$MXN", "DKK": "kr.", "SAR": "SR", "JPY": "¥", "HKD": "HK$",
+                   "SGD": "S$", "KWD": "KWD", "AED": "AED", "QAR": "QR", "BHD": "BD", "NZD": "NZ$", "TWD": "NT$", "INR": "₹",
+                   "IDR": "Rp", "TRY": "TL", "MAD": "DH", "ZAR": "R", "PHP": "₱", "EGP": "EGP", "COP": "$", "JOD": "JOD",
+                   "VND": "₫", "NGN": "₦", "PKR": "Rs", "UYU": "N.＄", "GHS": "GH₵", "CRC": "₡", "DOP": "RD$", "DZD": "DA",
+                   "GTQ": "Q", "KZT": "〒", "MNT": "₮", "LKR": "LKR", "MVR": "Rf", "AOA": "Kz", "ZMW": "K", "GYD": "GYD",
+                   "TTD": "TT$"}
+ALLOWED_CURRENCIES = list(CURRENCY_SYMBOL)
+CURRENCY_SYMBOL.update({"KRW": "₩", "THB": "฿"})  # 站点表里有、但网站不支持发奖的币种，只用于展示
 RTL_LANGS = {"ar", "he", "fa", "ur"}
 
-#汇率
-USD_RATE = {"USD": 1.0, "EUR": 0.86, "GBP": 0.74, "JPY": 150.0, "KRW": 1400.0, "IDR": 16500.0, "INR": 88.0,
-            "AUD": 1.52, "CAD": 1.38, "BRL": 5.4, "MXN": 18.5, "PLN": 3.65, "SEK": 9.4, "SGD": 1.29,
-            "THB": 32.5, "SAR": 3.75, "AED": 3.6725, "CNY": 7.1, "CHF": 0.80}
+# 参考汇率：1 美元约合多少该币种（复用到其他币种站点时换算面值，运营需确认）
+USD_RATE = {"USD": 1.0, "EUR": 0.86, "GBP": 0.74, "NOK": 10.1, "AUD": 1.52, "CHF": 0.80, "CAD": 1.38, "SEK": 9.4,
+            "BRL": 5.4, "PLN": 3.65, "RUB": 80.0, "MXN": 18.5, "DKK": 6.4, "SAR": 3.75, "JPY": 150.0, "HKD": 7.78,
+            "SGD": 1.29, "KWD": 0.306, "AED": 3.6725, "QAR": 3.64, "BHD": 0.376, "NZD": 1.72, "TWD": 30.5, "INR": 88.0,
+            "IDR": 16500.0, "TRY": 41.0, "MAD": 9.1, "ZAR": 17.5, "PHP": 58.0, "EGP": 48.0, "COP": 3900.0, "JOD": 0.709,
+            "VND": 26300.0, "NGN": 1500.0, "PKR": 282.0, "UYU": 40.0, "GHS": 11.0, "CRC": 505.0, "DOP": 63.0,
+            "DZD": 130.0, "GTQ": 7.7, "KZT": 530.0, "MNT": 3600.0, "LKR": 300.0, "MVR": 15.42, "AOA": 915.0,
+            "ZMW": 23.0, "GYD": 209.0, "TTD": 6.78, "KRW": 1400.0, "THB": 32.5, "CNY": 7.1}
 
 
 def norm_region(code):
