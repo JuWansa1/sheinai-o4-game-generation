@@ -27,7 +27,7 @@
       roastLabel: "Shopping data, roasted", item: "Your signature piece", fictional: "fictional item · USD",
       savePoster: "Save poster", share: "Share", retake: "Retake", collection: "Shopper types you've unlocked: {n} / {t}",
       tapToOpen: "Tap the box to open it", opening: "Opening…", youGot: "You got", howToUse: "How to use",
-      empty: "Empty box", cardKept: "Your shopper card is still yours.", openAnother: "Open another box ({n} left)",
+      empty: "Empty box", emptyRel: "See what kind of duo you and a friend make.", invite: "Invite a friend", cardKept: "Your shopper card is still yours.", openAnother: "Open another box ({n} left)",
       backTomorrow: "New boxes tomorrow at midnight ({tz}).", allUsed: "That was your last box for this event.",
       done: "Done", shareCard: "Share my card",
       winCapNote: "You've already won your prize for this event, so boxes can't hold another one. You can still open them for fun.",
@@ -73,7 +73,7 @@
       roastLabel: "购物数据梗", item: "你的本命装备", fictional: "虚构商品 · 美元价",
       savePoster: "保存海报", share: "分享", retake: "再测一次", collection: "已解锁的购物人格：{n} / {t}",
       tapToOpen: "点一下盲盒打开", opening: "正在开盒…", youGot: "恭喜获得", howToUse: "怎么用",
-      empty: "这次是空盒", cardKept: "你的人格卡还在，随时可以分享。", openAnother: "再开一个（还剩 {n} 次）",
+      empty: "空盒子", emptyRel: "测测你和 TA 的人格卡关系", invite: "邀请 TA 来测", cardKept: "你的人格卡还在，随时可以分享。", openAnother: "再开一个（还剩 {n} 次）",
       backTomorrow: "明天零点（{tz}）会有新的开盒机会。", allUsed: "这是你本场最后一次开盒机会。",
       done: "好的", shareCard: "分享我的人格卡",
       winCapNote: "你在本场已经中过奖了，之后的盲盒不会再有奖品，开着玩没问题。",
@@ -602,8 +602,11 @@
     } else {
       var why = "";
       if (d.no_prize_reason === "win_cap_reached") why = '<p class="muted">' + esc(t("capReached")) + "</p>";
-      showModal('<button class="close" data-act="closeModal">✕</button><div class="giftbox open">🫙</div><h3>' + esc(t("empty")) + "</h3><p>" + esc(noPrizeText()) + "</p>" +
-        (isQuiz() && S.persona ? '<p class="muted">' + S.bank.personas[S.persona.key].emoji + " " + esc(t("cardKept")) + "</p>" : "") + why + meta + nextStepHTML(n));
+      // 有关系卡的题库：未中奖时把用户引向"测测你和 TA 的关系"；其他玩法沿用配置里的未中奖文案
+      var rel = isQuiz() && S.persona && S.bank && S.bank.relations;
+      var body = rel ? "<p><b>" + esc(t("emptyRel")) + "</b></p>" + (n > 0 ? '<button class="btn2" data-act="shareFromModal">↗ ' + esc(t("invite")) + "</button>" : "")
+        : "<p>" + esc(noPrizeText()) + "</p>" + (isQuiz() && S.persona ? '<p class="muted">' + S.bank.personas[S.persona.key].emoji + " " + esc(t("cardKept")) + "</p>" : "");
+      showModal('<button class="close" data-act="closeModal">✕</button><div class="giftbox open">🫙</div><h3>' + esc(t("empty")) + "</h3>" + body + why + meta + nextStepHTML(n));
     }
   }
 
