@@ -274,7 +274,7 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/api/console/health":
             pl = self.app.pipeline
             return self.send_json(200, {"ai_available": pl.use_ai, "mode": pl.mode, "model": pl.llm.model if pl.use_ai else None,
-                                        "featured": self.app.featured})
+                                        "featured": self.app.featured, "showcase": demo_config()["activity_id"]})
         if p == "/api/console/activities":
             return self.send_json(200, {"activities": self.app.store.list(), "featured": self.app.featured})
         m = re.match(r"^/api/console/activities/([\w\-]+)$", p)

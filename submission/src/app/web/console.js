@@ -92,6 +92,9 @@
   function loadHealth() {
     return api("/api/console/health").then(function (h) {
       S.health = h;
+      // 顶栏「用户视角」固定打开主打玩法（种子里调好的那场测试），不跟着"首页活动"变
+      var uv = document.getElementById("userview");
+      if (uv && h.showcase) uv.href = "/play?activity_id=" + encodeURIComponent(h.showcase);
       // 解析模式说明：文字和判断不变，只是不再写进顶栏，而是写进新建活动页副标题下面那一条
       S.modeLine = {
         ai: h.mode === "ai",
