@@ -69,9 +69,29 @@
   function fail(e) { toast(e.message || "出错了", true); }
 
   // ------------------------------------------------------------------ router
+  // 顶栏「用户视角」跟着当前在做的事走：
+  // 正在设计（草稿页）→ 整页打开这份草稿的用户端预览；在某场活动的数据页 → 打开这场活动；
+  // 其他时候 → 最近一次发布的活动。不写死任何一场。
+  function setUserView(parts) {
+    var a = document.getElementById("userview");
+    if (!a) return;
+    function put(href, label, tip) { a.href = href; a.textContent = label; a.title = tip; }
+    if (parts[0] === "draft" && parts[1]) return put("/play?draft=" + encodeURIComponent(parts[1]), "用户视角 · 预览本草稿 ↗", "整页打开这份草稿的用户端，抽奖为模拟，不消耗库存");
+    if (parts[0] === "act" && parts[1]) return put("/play?activity_id=" + encodeURIComponent(parts[1]), "用户视角 ↗", "用消费者的视角打开这场活动");
+    put("/play", "用户视角 ↗", "打开最近一次发布的活动");
+    api("/api/console/activities").then(function (d) {
+      // 服务端按最近发布时间排序；跳过没改过的手写示例，没有运营发布的活动时退回用户端首页活动
+      var mine = (d.activities || []).filter(function (x) { return !x.seed; });
+      var latest = mine[0] || (d.activities || []).filter(function (x) { return x.activity_id === d.featured; })[0];
+      var now = (location.hash.replace(/^#/, "") || "new").split("/")[0];
+      if (latest && now !== "draft" && now !== "act") put("/play?activity_id=" + encodeURIComponent(latest.activity_id), "用户视角 ↗", "打开最近一次发布的活动：" + (latest.title || latest.activity_id));
+    }).catch(function () {});
+  }
+
   function route() {
     var h = location.hash.replace(/^#/, "") || "new";
     var parts = h.split("/");
+    setUserView(parts);
     document.querySelectorAll("[data-nav]").forEach(function (a) { a.classList.toggle("on", a.dataset.nav === parts[0] || (parts[0] === "act" && a.dataset.nav === "list")); });
     if (parts[0] === "list") return viewList();
     if (parts[0] === "act") return viewActivity(parts[1]);
@@ -92,9 +112,7 @@
   function loadHealth() {
     return api("/api/console/health").then(function (h) {
       S.health = h;
-      // 顶栏「用户视角」固定打开主打玩法（种子里调好的那场测试），不跟着"首页活动"变
-      var uv = document.getElementById("userview");
-      if (uv && h.showcase) uv.href = "/play?activity_id=" + encodeURIComponent(h.showcase);
+
       // 解析模式说明：文字和判断不变，只是不再写进顶栏，而是写进新建活动页副标题下面那一条
       S.modeLine = {
         ai: h.mode === "ai",

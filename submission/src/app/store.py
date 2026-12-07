@@ -93,5 +93,6 @@ class Store(object):
                 out.append({"activity_id": a["activity_id"], "live_version": a["live_version"], "versions": len(a["versions"]),
                             "gameplay": cfg.get("gameplay"), "region": cfg.get("region"),
                             "title": ((cfg.get("copy") or {}).get("zh") or {}).get("title") or ((cfg.get("copy") or {}).get(cfg.get("default_locale")) or {}).get("title"),
-                            "time_window": cfg.get("time_window"), "updated_at": a["versions"][-1]["published_at"]})
+                            "time_window": cfg.get("time_window"), "updated_at": a["versions"][-1]["published_at"],
+                            "seed": len(a["versions"]) == 1 and a["versions"][0].get("note") == "示例活动（手写种子配置）"})
             return sorted(out, key=lambda x: x["updated_at"], reverse=True)
