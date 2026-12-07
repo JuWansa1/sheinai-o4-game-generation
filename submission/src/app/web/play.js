@@ -43,6 +43,21 @@
       rule3: "某个奖品发完后，再抽到它就算未中奖，不会换成别的奖品。",
       rule4: "分享完全自愿，不会获得额外次数。", myBoxes: "我的记录", noneYet: "还没抽过", emptyR: "未中",
       drawNo: "第 {n} 次 · {time} 由服务器开奖"
+    },
+    es: {
+      odds: "{p} de probabilidad por intento", chancesDaily: "Te quedan {n} de {t} intentos hoy", chancesEvent: "Te quedan {n} de {t} intentos",
+      noneDaily: "No te quedan intentos hoy. Habrá nuevos a medianoche ({tz}).", noneEvent: "Ya usaste todos tus intentos de este evento.",
+      notStartedBody: "Empieza el {start} ({tz}).", soldOutBody: "Puedes seguir jugando, pero los intentos ya no pueden tener premio.",
+      opening: "Sorteando…", empty: "Esta vez no hubo premio", openAnother: "Intentar de nuevo (quedan {n})",
+      backTomorrow: "Mañana a medianoche ({tz}) tendrás nuevos intentos.", allUsed: "Ese fue tu último intento de este evento.",
+      winCapNote: "Ya ganaste tu premio de este evento. Los demás intentos son solo por diversión.", capReached: "Ya ganaste tu premio de este evento. Los demás intentos son solo por diversión.",
+      netErrBody: "No pudimos confirmar qué pasó. No pierdes nada: si el intento se registró, el resultado está guardado en tu cuenta. Reintentar nunca gasta un intento extra.",
+      serverErrBody: "Algo falló de nuestro lado. Reintentar es seguro y nunca gasta un intento extra.",
+      noChancesTitle: "No te quedan intentos", pending: "Tu último intento no terminó.", recovered: "Lo encontramos. Este es el intento que hiciste antes.",
+      rule1: "{n} intentos por persona {per}.", rule2: "Cada resultado lo decide nuestro servidor con las probabilidades de arriba.",
+      rule3: "Cuando un premio se agota, el intento que lo habría ganado queda sin premio. Nunca lo cambiamos por otro.",
+      rule4: "Compartir es opcional y nunca da intentos extra.", myBoxes: "Mis intentos", noneYet: "Aún no hay intentos.", emptyR: "Sin premio",
+      drawNo: "Intento #{n} · decidido por nuestro servidor a las {time}"
     }
   };
 
@@ -93,7 +108,7 @@
       unavailable: "This activity isn't available right now.", reload: "Reload",
       generic: "Preview of a {g} activity, shown with the generic box page.",
       deco_quiz: "Shopper type", deco_mystery_box: "Surprise", deco_wheel: "Spin", deco_checkin: "Check-in", deco_calendar: "Countdown",
-      deco_box: "Mystery box", deco_draw: "Prize draw", deco_drop: "Drop {y}", deco_limited: "Limited"
+      deco_box: "Mystery box", deco_draw: "Prize draw", deco_drop: "Drop {y}", deco_limited: "Limited", exclusive: "Exclusive"
     },
     zh: {
       rules: "规则与概率", how1: "6 道二选一", how2: "生成你的购物人格卡", how3: "开一个盲盒",
@@ -141,7 +156,48 @@
       unavailable: "这个活动暂时无法访问。", reload: "重新加载",
       generic: "这是「{g}」活动的预览，先用通用的开盒页面展示。",
       deco_quiz: "人格", deco_mystery_box: "惊喜", deco_wheel: "转盘", deco_checkin: "签到", deco_calendar: "倒计时",
-      deco_box: "盲盒", deco_draw: "抽奖", deco_drop: "{y} 限定", deco_limited: "限时"
+      deco_box: "盲盒", deco_draw: "抽奖", deco_drop: "{y} 限定", deco_limited: "限时", exclusive: "限时"
+    },
+    // 西班牙语：测试导购不用（题库只有中英文），只给其他玩法的页面用；缺的键自动回退到英文
+    es: {
+      rules: "Reglas y probabilidades", how3: "Abre una caja sorpresa",
+      prizesTitleGeneric: "Abre una caja sorpresa",
+      left: "Quedan <b>{n}</b> / {t}", gone: "Agotado", odds: "{p} de probabilidad por caja",
+      chancesDaily: "Te quedan {n} de {t} cajas hoy", chancesEvent: "Te quedan {n} de {t} cajas",
+      noneDaily: "No te quedan cajas hoy. Habrá nuevas a medianoche ({tz}).", noneEvent: "Ya abriste todas tus cajas de este evento.",
+      openBox: "Abrir una caja sorpresa",
+      notStarted: "Empieza {when}", notStartedBody: "Las cajas se abren el {start} ({tz}).",
+      ended: "Este evento ha terminado", endedBody: "Gracias por participar.",
+      soldOut: "Ya se entregaron todos los premios", soldOutBody: "Puedes seguir jugando, pero las cajas ya no pueden tener premio.",
+      tapToOpen: "Toca la caja para abrirla", opening: "Abriendo…", youGot: "Ganaste", howToUse: "Cómo usarlo",
+      empty: "Caja vacía", invite: "Invita a un amigo", cardKept: "Gracias por participar.", openAnother: "Abrir otra caja (quedan {n})",
+      backTomorrow: "Mañana a medianoche ({tz}) tendrás nuevas cajas.", allUsed: "Esa fue tu última caja de este evento.",
+      done: "Listo",
+      winCapNote: "Ya ganaste tu premio de este evento, así que las cajas no pueden tener otro. Puedes seguir abriéndolas por diversión.",
+      capReached: "Ya ganaste tu premio de este evento. Las cajas extra ahora son solo por diversión.",
+      tierGone: "Esta habría sido {prize}, pero se acaban de agotar. Nunca la cambiamos por otro premio.",
+      netErr: "Fallo de conexión", netErrBody: "No pudimos confirmar qué pasó. No pierdes nada: si la caja se abrió, el resultado está guardado en tu cuenta. Reintentar nunca gasta una caja extra.",
+      serverErr: "Nuestro servidor falló", serverErrBody: "Algo falló de nuestro lado. Reintentar es seguro y nunca gasta una caja extra.",
+      retry: "Reintentar", later: "Más tarde", noChancesTitle: "No te quedan cajas",
+      pending: "Tu última caja no terminó de abrirse.", pendingBtn: "Ver resultado",
+      recovered: "La encontramos. Esta es la caja que abriste antes.",
+      preview: "Modo vista previa: los resultados son simulados y no usan stock real.",
+      colPrize: "Premio", colOdds: "Probabilidad", colTotal: "Total", colLeft: "Quedan", noPrize: "Sin premio", prizePool: "{total} premios en este evento · quedan {left}",
+      perDaily: "por día (se reinicia a medianoche, {tz})", perEvent: "durante todo el evento",
+      rule1: "{n} cajas por persona {per}.", ruleWins: "Hasta {w} premio(s) por persona durante todo el evento.", ruleUnlimited: "Sin límite de premios por persona.",
+      rule2: "El contenido de cada caja lo decide nuestro servidor con las probabilidades de arriba.",
+      rule3: "Cuando un premio se agota, la caja que lo habría tenido sale vacía. Nunca lo cambiamos por otro.",
+      rule4: "Compartir es opcional y nunca da cajas extra.", rule5: "Horario del evento: del {start} al {end} ({tz}).",
+      myBoxes: "Mis cajas", noneYet: "Aún no has abierto cajas.", won: "Ganado", emptyR: "Vacía",
+      copied: "Enlace copiado. ¡Envíaselo a un amigo!",
+      footer: "Todas las marcas, productos y premios de esta demo son ficticios.",
+      drawNo: "Caja #{n} · decidida por nuestro servidor a las {time}",
+      loginTitle: "Inicia sesión para abrir tu caja", loginBody: "Los premios van a tu cuenta y se aplican al pagar.", loginField: "Teléfono o correo",
+      loginBtn: "Confirmar", loginLater: "Ahora no", loginNote: "Demo: no está conectado a un sistema de cuentas real. Al confirmar se considera que iniciaste sesión.", loggedIn: "Sesión iniciada",
+      unavailable: "Esta actividad no está disponible ahora.", reload: "Recargar",
+      generic: "Vista previa de una actividad de tipo {g}, mostrada con la página genérica de cajas.",
+      deco_mystery_box: "Sorpresa", deco_wheel: "Gira", deco_checkin: "Check-in", deco_calendar: "Cuenta regresiva",
+      deco_box: "Caja sorpresa", deco_draw: "Sorteo", deco_drop: "Edición {y}", deco_limited: "Edición limitada", exclusive: "Exclusivo"
     }
   };
 
@@ -269,15 +325,27 @@
   }
   function isQuiz() { return S.act.gameplay === "quiz" && S.bank; }
   function tz() { return (S.act.time_window || {}).timezone || ""; }
+  // 日期、月份等用浏览器的本地化格式
+  var INTL = { zh: "zh-CN", en: "en-US", es: "es-ES" };
+  function intlLocale() { return INTL[S.lang] || "en-US"; }
+  // 活动节点名：配置里只有中文和英文，西班牙语页面用这里的译名，没有译名的用英文名
+  var EVENT_ES = { "New Year Countdown": "Cuenta regresiva de Año Nuevo", "Year-End Sale": "Rebajas de fin de año", "Anniversary Sale": "Aniversario",
+    "Member Day": "Día de miembros", "Back to School": "Regreso a clases", "Mid-Year Clearance": "Liquidación de mitad de año" };
+  function eventName(zhOk) {
+    var m = S.act.meta || {};
+    if (zhOk && S.lang === "zh" && m.event) return m.event;
+    if (S.lang === "es" && m.event_en) return EVENT_ES[m.event_en] || m.event_en;
+    return m.event_en || "";
+  }
   // 给人看的时区名：中文用浏览器自带的本地化名称（如「北美东部时间」），英文和不支持时显示原始值；只用于文案，不参与计算
   function tzLabel() {
-    if (S.lang !== "zh" || !tz()) return tz();
-    try { var p = new Intl.DateTimeFormat("zh-CN", { timeZone: tz(), timeZoneName: "longGeneric" }).formatToParts(new Date()); for (var i = 0; i < p.length; i++) if (p[i].type === "timeZoneName") return p[i].value; } catch (e) {}
+    if (S.lang === "en" || !tz()) return tz();
+    try { var p = new Intl.DateTimeFormat(intlLocale(), { timeZone: tz(), timeZoneName: "longGeneric" }).formatToParts(new Date()); for (var i = 0; i < p.length; i++) if (p[i].type === "timeZoneName") return p[i].value; } catch (e) {}
     return tz();
   }
   function fmtTime(iso) {
     try {
-      return new Date(iso).toLocaleString(S.lang === "zh" ? "zh-CN" : "en-US", { timeZone: tz() || undefined, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+      return new Date(iso).toLocaleString(intlLocale(), { timeZone: tz() || undefined, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
     } catch (e) { return iso; }
   }
   function remaining() {
@@ -306,7 +374,15 @@
       applyTheme();
       var langs = Object.keys(T);
       var want = Q.get("lang") || store("o4:lang") || S.act.default_locale;
-      S.lang = langs.indexOf(want) >= 0 && (S.act.locales.indexOf(want) >= 0 || want === "en") ? want : (S.act.locales.indexOf("zh") >= 0 && want === "zh" ? "zh" : "en");
+      if (S.act.gameplay === "quiz") {
+        S.lang = langs.indexOf(want) >= 0 && (S.act.locales.indexOf(want) >= 0 || want === "en") ? want : (S.act.locales.indexOf("zh") >= 0 && want === "zh" ? "zh" : "en");
+      } else {
+        // 其他玩法：只用活动自己的语言，整页（文案 + 页面自带文字）同一种语言；之前存的语言偏好不适用时改用活动默认语言
+        var has = function (l) { return langs.indexOf(l) >= 0 && S.act.locales.some(function (x) { return x.split("-")[0] === l; }); };
+        var dl = String(S.act.default_locale || "").split("-")[0];
+        want = String(want || "").split("-")[0];
+        S.lang = has(want) ? want : has(dl) ? dl : (S.act.locales.map(function (x) { return x.split("-")[0]; }).filter(has)[0] || "en");
+      }
       if (S.act.preview) S.previewLeft = S.act.limits.per_user_draws;
       var jobs = [refreshMe(), loadCheckin()];
       if (S.act.gameplay === "quiz") {
@@ -343,7 +419,7 @@
     if (th.secondary) r.setProperty("--secondary", th.secondary);
     if (th.background) r.setProperty("--bg", th.background);
     if (th.text) r.setProperty("--text", th.text);
-    document.title = copy("title") || "Mystery box";
+    document.title = copy("title") || (S.act.gameplay === "quiz" ? "Mystery box" : t("deco_box"));
   }
   function setDir() {
     var rtl = S.act.theme && S.act.theme.rtl && ["ar", "he", "fa", "ur"].indexOf(S.lang.split("-")[0]) >= 0;
@@ -353,7 +429,7 @@
 
   // ------------------------------------------------------------------ shared bits
   function topbar() {
-    var ev = (S.act.meta && S.act.meta.event_en) || "Mystery box";
+    var ev = eventName() || (S.act.gameplay === "quiz" ? "Mystery box" : t("deco_box"));
     var hasZh = S.act.locales.indexOf("zh") >= 0;
     return '<div class="topbar"><button type="button" class="chip dark home-link" data-act="home">' + esc(ev) + "</button><div class=\"top-actions\">" +
       (isQuiz() && store("o4:login") ? '<span class="chip login-chip">✓ ' + esc(t("loggedIn")) + "</span>" : "") +
@@ -363,7 +439,7 @@
   // 首页四周若隐若现的装饰小字：全部取自活动配置（活动名 / 站点 / 日期 / 时区 / 玩法），换活动自动跟着变；纯展示，不响应点击
   function decoText() {
     var a = S.act, tw = a.time_window || {}, meta = a.meta || {};
-    var ev = (S.lang === "zh" && meta.event) || meta.event_en || "";
+    var ev = eventName(true);
     var md = function (iso) {
       try {
         var p = {};
@@ -394,7 +470,7 @@
       (a.gameplay !== "quiz" && a.gameplay !== "mystery_box" && !hasStage() ? "<br>" + esc(t("generic", { g: a.gameplay })) : "") + "</div></div>";
     if (a.status === "not_started") {
       var ms = new Date(a.time_window.start) - new Date(), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
-      var when = S.lang === "zh" ? (d > 0 ? d + " 天 " : "") + h + " 小时后" : "in " + (d > 0 ? d + "d " : "") + h + "h";
+      var when = S.lang === "zh" ? (d > 0 ? d + " 天 " : "") + h + " 小时后" : (S.lang === "es" ? "en " : "in ") + (d > 0 ? d + "d " : "") + h + "h";
       return '<div class="banner info"><span class="emo">' + icon("clock") + '</span><div><b>' + esc(t("notStarted", { when: when })) + "</b>" +
         esc(t("notStartedBody", { start: fmtTime(a.time_window.start), tz: tzLabel() })) + "</div></div>";
     }
@@ -448,7 +524,7 @@
       cta = '<button class="cta" data-act="box"' + (!open || remaining() <= 0 ? " disabled" : "") + ">" + icon("gift") + " " + esc(copy("cta") || t("openBox")) + "</button>";
     }
     var html = decoText() + topbar() + statusBanner() + pendingBanner() + friend + (S.relation ? relationHTML() : "") +
-      '<div class="hero"><span class="badge">' + esc((a.meta && a.meta.event_en ? a.meta.event_en + " · " : "") + (S.lang === "zh" ? "限时" : "Exclusive")) + "</span>" +
+      '<div class="hero"><span class="badge">' + esc((eventName() ? eventName() + " · " : "") + t("exclusive")) + "</span>" +
       "<h1>" + esc(copy("title")) + "</h1><p>" + handMark(esc(copy("subtitle"))) + "</p></div>" +
       (isQuiz() ? '<div class="steps"><div class="step"><span class="n">' + icon("question") + '</span>' + esc(t("how1")) + '</div><div class="step"><span class="n">' + icon("idcard") + '</span>' +
         esc(t("how2")) + '</div><div class="step"><span class="n">' + icon("gift") + '</span>' + esc(t("how3")) + "</div></div>" : "") +
@@ -898,6 +974,18 @@
     archiveYour: "你的结果：{name}", archiveNone: "还没测过", archiveGo: "去看看", archiveEmpty: "还没有测试。",
     stagePrizes: "奖品", wheelPrizes: "转盘上的奖品"
   });
+  Object.assign(T.es, {
+    spin: "Girar", spinning: "Girando…", wheelNote: "El tamaño de cada parte es la probabilidad real. El servidor decide el resultado; la ruleta solo te lo muestra.",
+    thanks: "Sigue intentando", freeShipShort: "Envío gratis", ptsShort: "{n} pts", spinsLeft: "Te quedan {n} de {t} giros", noSpins: "No te quedan giros.",
+    ckStreak: "Días seguidos", ckCum: "Días registrados", ckGoal: "Meta: {n} días", ckToday: "Hoy", ckTomorrow: "Mañana", ckGift: "Sorteo",
+    ckBtn: "Registrarme hoy", ckDone: "Ya te registraste hoy · vuelve mañana", ckClaim: "Reclama tu sorteo de premio", ckClaimed: "Premio reclamado. Gracias por venir cada día.",
+    ckRuleC: "Seguidos: si faltas un día, la racha vuelve a empezar desde 1.", ckRuleT: "Acumulados: cuentan {n} días cualesquiera durante el evento.",
+    ckYay: "Registro hecho · día {n}", ckUnlocked: "{n} días. Tu sorteo de premio está desbloqueado.", ckNotOpen: "El registro no está abierto ahora.",
+    calOpened: "{n} de {t} casillas abiertas", calToday: "Hoy", calMissed: "Perdida", calOpen: "Abrir la casilla de hoy", calDoneToday: "La casilla de hoy está abierta · la próxima a medianoche ({tz})",
+    calArchive: "Todos los tests anteriores", calArchiveSub: "Cada test que puedes hacer y el resultado que obtuviste", archiveTitle: "Tests anteriores",
+    archiveYour: "Tu resultado: {name}", archiveNone: "Aún no lo has hecho", archiveGo: "Abrir", archiveEmpty: "Aún no hay tests.", share: "Compartir",
+    stagePrizes: "Qué hay dentro", wheelPrizes: "Premios de la ruleta"
+  });
 
   function hasStage() { return !!STAGED[S.act.gameplay]; }
   function stageHTML() { return ({ wheel: wheelHTML, checkin: checkinHTML, calendar: calendarHTML })[S.act.gameplay](); }
@@ -1081,8 +1169,8 @@
       cells += '<div class="' + cls + '" data-d="' + d + '"><span class="cal-n">' + parseInt(d.slice(8), 10) + "</span>" + inner + (lab ? '<span class="cal-l">' + esc(lab) + "</span>" : "") + "</div>";
     });
     var todayOpen = !!opened[today], can = isOpen() && remaining() > 0 && !todayOpen;
-    var wk = S.lang === "zh" ? ["日", "一", "二", "三", "四", "五", "六"] : ["S", "M", "T", "W", "T", "F", "S"];
-    var month = new Date(days[0] + "T12:00:00Z").toLocaleString(S.lang === "zh" ? "zh-CN" : "en-US", { month: "long", timeZone: "UTC" }).toUpperCase();
+    var wk = S.lang === "zh" ? ["日", "一", "二", "三", "四", "五", "六"] : S.lang === "es" ? ["D", "L", "M", "X", "J", "V", "S"] : ["S", "M", "T", "W", "T", "F", "S"];
+    var month = new Date(days[0] + "T12:00:00Z").toLocaleString(intlLocale(), { month: "long", timeZone: "UTC" }).toUpperCase();
     return '<div class="stage cal-stage card"><div class="cal-head"><div class="cal-month">' + esc(month) + "</div><small>" + esc(t("calOpened", { n: nOpen, t: days.length })) + "</small></div>" +
       '<div class="cal-grid">' + wk.map(function (w) { return '<div class="cal-w">' + w + "</div>"; }).join("") + cells + "</div>" +
       (can ? '<button class="cta gold" id="cal-go">' + esc(copy("cta") || t("calOpen")) + "</button>" : '<p class="chances">' + esc(todayOpen ? t("calDoneToday", { tz: tzLabel() }) : (isOpen() ? t("noneDaily", { tz: tzLabel() }) : "")) + "</p>") +

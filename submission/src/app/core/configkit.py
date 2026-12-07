@@ -126,6 +126,27 @@ def reward_label_en(r):
     return str(t)
 
 
+def reward_label_es(r):
+    t = (r or {}).get("type")
+    v = (r or {}).get("value")
+    cur = (r or {}).get("currency")
+    vs = int(v) if isinstance(v, (int, float)) and float(v).is_integer() else v
+    if t == "coupon":
+        s = "Cupón de %s" % money(v, cur)
+        if r.get("min_spend"):
+            s += " en compras desde %s" % money(r["min_spend"], cur)
+        return s
+    if t == "product":
+        return "Producto destacado por %s" % money(v, cur)
+    if t == "points":
+        return "%s puntos" % vs
+    if t == "free_shipping":
+        return "Envío gratis"
+    if t == "gift":
+        return "Regalo sorpresa"
+    return str(t)
+
+
 # ----------------------------------------------------------------------------- validation
 def _num(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool)

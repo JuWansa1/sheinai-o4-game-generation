@@ -20,7 +20,8 @@
   var REUSE_EXAMPLES = ["复制一份给英国站用于新年倒计时，12 月 26 日到 12 月 31 日，伦敦时间", "复制到澳大利亚站，币种换成澳元，时间保持不变"];
   var CURRENCIES = ["USD", "CAD", "MXN", "EUR", "GBP", "CHF"];
   var CUR_ZH = { USD: "美元", CAD: "加元", MXN: "墨西哥比索", EUR: "欧元", GBP: "英镑", CHF: "瑞士法郎" };
-  var S = { health: null, parse: null, pick: null, text: "", tab: "summary", currency: "", fix: null, split: null };
+  var LOC_ZH = { en: "英语", es: "西班牙语", zh: "中文" };
+  var S = { health: null, parse: null, pick: null, text: "", tab: "summary", currency: "", locale: "", fix: null, split: null };
 
   // 给人看的活动名：优先中文标题，其次默认语言标题；活动 ID 只作为小字备注（ID 是给系统用的）
   var SITE_ZH = { US: "美国站", CA: "加拿大站", MX: "墨西哥站", GB: "英国站", FR: "法国站", DE: "德国站", ES: "西班牙站", IT: "意大利站", NL: "荷兰站", AU: "澳大利亚站", JP: "日本站", BR: "巴西站", SA: "沙特站", AE: "阿联酋站", MENA: "中东站", PL: "波兰站", SE: "瑞典站", IE: "爱尔兰站", IN: "印度站", ID: "印尼站" };
@@ -121,7 +122,7 @@
     if (!S.text) return toast("先写一句话需求", true);
     busy(btn, true, "解析中");
     api("/api/console/directions", { text: S.text }).then(function (d) {
-      S.parse = d; S.pick = null; S.currency = (d.currency || {}).value || ""; S.fix = null; S.split = null;
+      S.parse = d; S.pick = null; S.currency = (d.currency || {}).value || ""; S.locale = (d.locale || {}).value || ""; S.fix = null; S.split = null;
       var first = (d.directions || []).filter(function (x) { return x.implemented; })[0];
       if (first) S.pick = first.key;
       renderParsed();
@@ -158,12 +159,29 @@
       '<div id="curmsg" class="' + (val ? "muted small" : "req small") + '">' + (val ? "已选择 " + esc(val) : "必填：请选择币种") + "</div></dd></dl>";
   }
 
+  // 页面语言：测试导购的题库自带中英文，不用选；其他玩法只能选页面已支持的语言（列表由服务端给出），必填。
+  function localeRow(c) {
+    var opts = c.options || ["en"], val = S.locale || "";
+    if (c.labels) Object.keys(c.labels).forEach(function (k) { LOC_ZH[k] = c.labels[k]; });
+    return '<dl class="kv" style="margin-top:6px"><dt>页面语言 <span class="req">*</span></dt><dd>' +
+      '<select id="loc" class="' + (val ? "" : "missing") + '"><option value="">请选择语言</option>' +
+      opts.map(function (k) { return '<option value="' + k + '"' + (k === val ? " selected" : "") + ">" + k + " · " + (LOC_ZH[k] || k) + "</option>"; }).join("") +
+      "</select> " + (c.note ? '<span class="' + (c.value ? "muted" : "filled") + ' small">' + esc(c.note) + "</span>" : "") +
+      '<div id="locmsg" class="' + (val ? "muted small" : "req small") + '">' + (val ? "已选择 " + esc(val) : "必填：请选择页面语言") + "</div></dd></dl>";
+  }
+  function pickedGameplay() {
+    var x = ((S.parse || {}).directions || []).filter(function (y) { return y.key === S.pick; })[0];
+    return x ? x.gameplay : null;
+  }
+  function needLocale() { return pickedGameplay() !== "quiz"; }
+
   function renderParsed() {
     var d = S.parse, el = document.getElementById("parsed");
     if (!d || !el) return;
     var pc = d.precheck || {}, html = "";
     if (pc.status) html += fixPanel(d);
-    html += '<div class="card"><h2>我听懂的</h2>' + slotRows(d.slots || {}) + (splitSites().length > 1 ? splitRow() : currencyRow(d.currency || {})) + "</div>";
+    html += '<div class="card"><h2>我听懂的</h2>' + slotRows(d.slots || {}) + (splitSites().length > 1 ? splitRow() : currencyRow(d.currency || {})) +
+      (needLocale() ? localeRow(d.locale || {}) : '<dl class="kv" style="margin-top:6px"><dt>页面语言</dt><dd class="muted small">测试导购题库自带中文和英文，按需求原文设置</dd></dl>') + "</div>";
     if (!pc.status) {
       html += '<div class="card"><h2>选一个玩法方向</h2><div class="dirs">' + (d.directions || []).map(function (x) {
         return '<div class="dir' + (x.key === S.pick ? " on" : "") + (x.implemented ? "" : " off") + '" data-dir="' + x.key + '"><span class="k">' + x.key + "</span><b>" + esc(x.title) + "</b>" +
@@ -179,26 +197,36 @@
         S.pick = x.key; renderParsed();
       };
     });
-    var gen = document.getElementById("gen"), cur = document.getElementById("cur");
+    var gen = document.getElementById("gen"), cur = document.getElementById("cur"), loc = document.getElementById("loc");
+    function ready() { return (!!S.currency || multi) && !!S.pick && (!needLocale() || !!S.locale || (multi && splitSites().every(function (r) { return !!(siteOf(r) || {}).locale; }))); }
     if (cur) cur.onchange = function () {
       S.currency = cur.value;
       cur.classList.toggle("missing", !S.currency);
       var m = document.getElementById("curmsg");
       if (m) m.textContent = S.currency ? "已选择 " + S.currency : "必填：请选择币种";
       if (m) m.className = S.currency ? "muted small" : "req small";
-      if (gen) gen.disabled = !S.currency || !S.pick;
+      if (gen) gen.disabled = !ready();
     };
     var multi = splitSites().length > 1;
-    if (gen) gen.disabled = (!S.currency && !multi) || !S.pick;
+    if (loc) loc.onchange = function () {
+      S.locale = loc.value;
+      loc.classList.toggle("missing", !S.locale);
+      var m = document.getElementById("locmsg");
+      if (m) m.textContent = S.locale ? "已选择 " + S.locale : "必填：请选择页面语言";
+      if (m) m.className = S.locale ? "muted small" : "req small";
+      if (gen) gen.disabled = !ready();
+    };
+    if (gen) gen.disabled = !ready();
     if (gen && multi) gen.textContent = "生成 " + splitSites().length + " 份配置草稿";
     if (gen) gen.onclick = function () {
       if (multi) return genSplit(d, gen);
       if (!S.currency) { if (cur) cur.focus(); return toast("请先在“我听懂的”里选择币种", true); }
+      if (needLocale() && !S.locale) { if (loc) loc.focus(); return toast("请先在“我听懂的”里选择页面语言", true); }
       if (!S.pick) return toast("没有可生成的玩法方向，请调整需求后重新解析", true);
       var x = (d.directions || []).filter(function (y) { return y.key === S.pick; })[0];
       var b = document.getElementById("budget").value;
       busy(gen, true, "生成中");
-      api("/api/console/create", { session: d.session, gameplay: x ? x.gameplay : null, bank: x ? x.bank || null : null, budget: b ? Number(b) : null, currency: S.currency })
+      api("/api/console/create", { session: d.session, gameplay: x ? x.gameplay : null, bank: x ? x.bank || null : null, budget: b ? Number(b) : null, currency: S.currency, locale: needLocale() ? S.locale : null })
         .then(function (dr) { S.parse = null; S.text = ""; location.hash = "draft/" + dr.id; }).catch(fail).then(function () { busy(gen, false); });
     };
   }
@@ -364,7 +392,7 @@
       return p.then(function () {
         var st = siteOf(r) || {};
         return api("/api/console/create", { session: d.session, gameplay: x ? x.gameplay : null, bank: x ? x.bank || null : null, budget: b ? Number(b) : null,
-          currency: st.currency, patch: { sites: [{ region: r, said: st.name_zh || r }] } }).then(function (dr) { ids.push({ id: dr.id, name: (st.name_zh || r) + " · " + st.currency }); });
+          currency: st.currency, locale: needLocale() ? (st.locale || S.locale) : null, patch: { sites: [{ region: r, said: st.name_zh || r }] } }).then(function (dr) { ids.push({ id: dr.id, name: (st.name_zh || r) + " · " + st.currency }); });
       });
     }, Promise.resolve()).then(function () {
       toast("已按站点生成 " + ids.length + " 份草稿，页面顶部可以切换");

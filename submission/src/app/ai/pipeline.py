@@ -17,7 +17,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from ..core import configkit as ck
-from ..core.sites import ALLOWED_CURRENCIES, CURRENCY_ZH, RTL_LANGS, SITES, USD_RATE, local_iso, norm_region, parse_ts, site, valid_tz
+from ..core.sites import ALLOWED_CURRENCIES, ALLOWED_LOCALES, CURRENCY_ZH, LOCALE_ZH, RTL_LANGS, SITES, USD_RATE, local_iso, norm_region, parse_ts, site, valid_tz
 from . import offline
 from .llm import LLM, AIUnavailable
 
@@ -389,8 +389,40 @@ class Pipeline(object):
             return out(None, "unsupported", "需求没说币种，%s的币种 %s 不在网站%s里，请手动选择" % (s["name_zh"], zh(s["currency"]), sup))
         return out(None, "none", "需求没说币种，请手动选择")
 
+    def locale_choice(self, slots, regions):
+        """Which supported page language to pre-select in 我听懂的, or None (operator must pick).
+
+        Applies to every gameplay except quiz (the quiz banks carry their own en/zh text).
+        A language the prompt names is kept only if every named language is supported; with no language named,
+        the site's main language is pre-selected if it is supported."""
+        mentioned = []
+        for l in slots.get("locales") or []:
+            c = _locale_norm(l)
+            if c and c.split("-")[0] not in mentioned:
+                mentioned.append(c.split("-")[0])
+        sup = "支持的语言（%s）" % "、".join(LOCALE_ZH.get(l, l) for l in ALLOWED_LOCALES)
+
+        def out(value, source, note):
+            return {"value": value, "source": source, "mentioned": mentioned, "options": list(ALLOWED_LOCALES),
+                    "labels": {l: LOCALE_ZH.get(l, l) for l in ALLOWED_LOCALES}, "note": note}
+
+        def zh(l):
+            return "%s（%s）" % (LOCALE_ZH.get(l, l), l)
+        if mentioned:
+            bad = [l for l in mentioned if l not in ALLOWED_LOCALES]
+            if bad:
+                return out(None, "unsupported", "需求里的 %s 暂不在页面%s里，请手动选择" % ("、".join(zh(l) for l in bad), sup))
+            return out(mentioned[0], "said", "按需求原文：%s" % zh(mentioned[0]))
+        s = site(regions[0]) if len(regions) == 1 else None
+        main = s["main_locale"].split("-")[0] if s else None
+        if main in ALLOWED_LOCALES:
+            return out(main, "site", "需求没说语言，按%s主语言 %s 预选，请确认" % (s["name_zh"], zh(main)))
+        if s:
+            return out(None, "unsupported", "需求没说语言，%s的主语言 %s 暂不在页面%s里，请手动选择" % (s["name_zh"], zh(main), sup))
+        return out(None, "none", "需求没说语言，请手动选择")
+
     # ------------------------------------------------------------------ defaults
-    def build_config(self, text, slots, region, currency=None):
+    def build_config(self, text, slots, region, currency=None, locale=None):
         s = site(region)
         if currency:
             s = dict(s, currency=currency)
@@ -405,7 +437,15 @@ class Pipeline(object):
         ev = _event(slots.get("event"))
         # locales
         locs = [l for l in (_locale_norm(x) for x in (slots.get("locales") or [])) if l]
-        if locs:
+        if locale:
+            # 运营在“我听懂的”里选定的页面语言（非测试导购玩法必填），覆盖需求原文和站点默认
+            said = list(dict.fromkeys(l.split("-")[0] for l in locs))
+            locs, dl = [locale], locale
+            if said != [locale]:
+                why = ("需求要求 %s，页面暂不支持" % "、".join(said)) if said else ("需求没说语言，%s主语言 %s" % (s["name_zh"], s["main_locale"]))
+                assume("locales", locale, "%s；按运营在控制台选定的 %s 设置" % (why, locale))
+                assume("default_locale", locale, "按运营在控制台选定的语言")
+        elif locs:
             locs = list(dict.fromkeys(locs))
             dl = _locale_norm(slots.get("default_locale"))
             if not dl or dl not in locs:
@@ -613,7 +653,7 @@ class Pipeline(object):
         self._merge_copy(cfg, offline.copy_for(cfg))
         for e in ck.check_copy(cfg):
             self._drop_text(cfg, e["path"])
-        extra = [l for l in cfg["locales"] if l.split("-")[0] not in ("en", "zh")]
+        extra = [l for l in cfg["locales"] if l.split("-")[0] not in ("en", "zh", "es")]
         return ["文案使用系统模板（规则模式，未调用 AI）" + ("；%s 暂用英文模板，上线前需翻译" % "、".join(extra) if extra else "")]
 
     def write_copy(self, cfg, calls):
@@ -701,7 +741,7 @@ class Pipeline(object):
         return cfg
 
     # ------------------------------------------------------------------ public flows
-    def create(self, text, budget=None, slots=None, currency=None):
+    def create(self, text, budget=None, slots=None, currency=None, locale=None):
         calls = []
         if slots is None:
             slots = self.extract(text, calls)
@@ -710,7 +750,7 @@ class Pipeline(object):
             return {"status": status, "config": None, "issues": issues, "questions": questions, "calls": calls,
                     "slots": slots, "mode": "ai" if calls else "rules",
                     "validation": {"passed": False, "errors": [i["message"] for i in issues]}}
-        cfg = self.build_config(text, slots, regions[0], currency=currency)
+        cfg = self.build_config(text, slots, regions[0], currency=currency, locale=locale)
         notes = self.write_copy(cfg, calls)
         self._finish(cfg, calls)
         v = ck.validate(cfg, budget=budget)
