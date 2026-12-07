@@ -1,144 +1,486 @@
+/* 运营后台：和用户端 /play 同一套复古印刷 + 弥散光晕的语言，但更安静、更像一张办公桌——
+   奶油纸卡片、可可墨字、衬线标题、橡皮章徽标、档案夹标签页、账本表格。只改样子，不改结构和文字。
+   调风格只改 :root 这一组变量 */
 :root {
-  --bg: #f5f6f8; --card: #fff; --line: #e6e8ec; --text: #1d2129; --sub: #646a73; --muted: #8f959e;
-  --brand: #3370ff; --brand-soft: #e8f0ff; --ok: #00a870; --ok-soft: #e3f7ef; --warn: #d97706; --warn-soft: #fff4e0;
-  --err: #e5484d; --err-soft: #fdeceb; --radius: 10px;
+  /* 纸和墨 */
+  /* 两套色系：默认蓝色；<html data-theme="yellow"> 时换成下面 :root[data-theme="yellow"] 那组橘黄。
+     所有组件只用这里的变量，换色系只改这一组 */
+  --paper: #F6F9FF;                 /* 卡片：冷白纸，和蓝色背景同一个色温 */
+  --paper-2: #FBFDFF;               /* 输入框 / 次级底色，比卡片更浅一点 */
+  /* 墨色都取背景的同一个色系：蓝色系是 深海军蓝 → 钴蓝 → 矢车菊蓝 → 冰蓝，只有「通过」用青绿 */
+  --ink: #16264A;                   /* 正文：深海军蓝，代替纯黑 */
+  --ink-1: #1F3FA8;                 /* 主墨色：深钴蓝（主按钮、选中、链接、焦点） */
+  --ink-2: #4A78E0;                 /* 第二墨色：矢车菊蓝（主推示例、O4 印章、强调） */
+  --ink-3: #9CC0F5;                 /* 点缀：冰蓝（信纸后面那张撕边纸） */
+  --ink-ok: #2F7A6B;                /* 通过 / 已上线：青绿 */
+  --shadow-tint: 20, 40, 100;       /* 纸影的颜色（RGB），跟着色系走 */
+  --rule: color-mix(in srgb, var(--ink) 22%, transparent);        /* 细线 */
+  --rule-dot: color-mix(in srgb, var(--ink) 30%, transparent);    /* 账本点线 */
+  --soft-1: color-mix(in srgb, var(--ink-1) 10%, var(--paper));   /* 主墨色的浅底 */
+  --soft-2: color-mix(in srgb, var(--ink-2) 12%, var(--paper));
+  --soft-3: color-mix(in srgb, var(--ink-3) 14%, var(--paper));
+  --soft-ok: color-mix(in srgb, var(--ink-ok) 12%, var(--paper));
+  --paper-shadow: 0 1px 2px rgba(var(--shadow-tint), .12), 0 10px 26px rgba(var(--shadow-tint), .12);   /* 软纸影 */
+  --torn-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5L7 2 12 6 19 3 23 7 31 4 36 8 44 3 49 5 56 1 63 6 68 4 75 7 81 2 88 5 94 3 101 7 107 4 113 6 120 2 126 5 133 3 139 8 146 4 152 6 159 2 165 5 172 3 180 5V10H0Z'/%3E%3C/svg%3E");   /* 撕纸上边的锯齿（和 /play 同一条） */
+  --torn-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5L7 8 12 4 19 7 23 3 31 6 36 2 44 7 49 5 56 9 63 4 68 6 75 3 81 8 88 5 94 7 101 3 107 6 113 4 120 8 126 5 133 7 139 2 146 6 152 4 159 8 165 5 172 7 180 5V0H0Z'/%3E%3C/svg%3E");   /* 同一条锯齿上下翻过来：齿朝下，用在纸的下沿 */
+  --torn-size: 150px 9px;           /* 撕边锯齿一段的宽、高 */
+  --misreg: 2px 2px 0 color-mix(in srgb, var(--ink-1) 30%, transparent);              /* 套色错位 */
+  --grain-opacity: .16;
+  /* 字体：只用系统自带 */
+  --font: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-display: "Didot", "Bodoni 72", "Bodoni MT", "Times New Roman", "Songti SC", "STSong", serif;
+  /* 字体只分三个角色，别的地方只引用这三个：
+     --font-title 衬线，现在只留给 O4 印章 logo 和几个装饰性序号；页面标题、卡片标题、大数字都改用 --font-body 加粗（见下面字号层级）
+     --font-body  正文和所有能点能填的东西（说明、输入框、示例、按钮、标签页、表格）：系统黑体
+     --font-label 小标签（预算上限、表头、运营后台、模式、状态章）：同一个黑体，小号、拉开字距 */
+  --font-title: var(--font-display);
+  --font-body: var(--font);
+  --font-label: "Avenir Next", "Futura", var(--font);   /* 小标签用圆润的几何黑体（参考海报四角那种），中文回落到系统黑体 */
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --caps: .12em;
+  /* 字号层级（参考比赛落地页的排版）：标题粗、正文常规偏淡、关键信息加粗、元信息等宽 */
+  --fs-title: clamp(26px, 3.4vw, 36px); --fw-title: 800; --ls-title: -.01em; --lh-title: 1.15;   /* 页面大标题 */
+  --fs-h2: 21px; --fw-h2: 700;                                  /* 卡片 / 分区标题 */
+  --fs-body: 15.5px; --lh-body: 1.8;                            /* 说明正文 */
+  --fs-meta: 12.5px; --ls-meta: .06em;                          /* 日期、编号、表头等元信息，用等宽 */
+  --fs-eyebrow: 12px; --ls-eyebrow: .3em; --eyebrow-dash: 18px; /* 小眉标：h3 前面一小段横线 */
+  --fs-pill: 13px; --fs-nav: 15px; --fw-nav: 500; --fs-btn: 15px; --fw-btn: 600;
+  --fw-key: 700; --ink-key: var(--ink);                         /* 关键信息：加粗 + 深墨 */
+  --radius: 4px;
+  /* 旧变量名保留，console.js 之外的地方可能会引用 */
+  --sub: color-mix(in srgb, var(--ink) 75%, transparent); --muted: color-mix(in srgb, var(--ink) 55%, transparent);
+  --warn: #A4521C; --err: #A3261C;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
-a { color: var(--brand); text-decoration: none; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink); font: 15px/1.6 var(--font-body);
+  background: var(--glass-cream);   /* 书架背景调淡后透出来的底色：跟着色系走的浅色 */
+}
+/* 背景 = 隔着毛玻璃看一面书架：分远、近两层。远层元素小而多、略清楚，带一点透视；近层是几根又大又糊的立柱和隔板，像离镜头很近 */
+:root {
+  --glass-deep: #3F6FD8;   /* 凹处：最饱和的钴蓝 */
+  --glass-mid: #7FA3EE;    /* 中间调：长春花蓝 */
+  --glass-lit: #C2D6FA;    /* 被照亮的面：冰蓝 */
+  --glass-cream: #F2F7FF;  /* 隔板前沿、立柱上的亮光 */
+  --glass-far-blur: 11px;
+  --glass-near-blur: 32px;
+  --bg-strength: .62;      /* 背景整体有多浓：1 = 原样，越小越淡，底下透出一层浅色，前景更突出 */
+  --theme-dot-blue: #4A78E0; --theme-dot-yellow: #F6BC55;   /* 顶栏两个色系色点：各自色系的代表色，写在这里，切换色系时不变 */
+  --top-margin-c: #DCE8FF;  /* 顶栏左边那对页边线的颜色：冰蓝（黄色系里另设） */
+  --top-bg-lighten: 5;     /* 顶栏本体比网点纸色再亮多少（HSL 亮度 +5%）、再灰多少（饱和度 -10%）；只在蓝色系用，黄色系里是 0 */
+  --top-bg-desat: 10;
+}
+:root[data-theme="yellow"] {   /* 橘黄色系：琥珀 / 赭石 / 焦糖，和蓝色系一一对应 */
+  --top-margin-c: #FFF1D6;   /* 顶栏页边线：赤陶底上用奶油色 */
+  --top-bg-lighten: 0; --top-bg-desat: 0;   /* 黄色系顶栏保持原色 */
+  --paper: #FFF6E6; --paper-2: #FFFBF3;
+  --ink: #4A2A12; --ink-1: #8A3A12; --ink-2: #C8693A; --ink-3: #E39A2B; --ink-ok: #5E6B2E;
+  --shadow-tint: 120, 60, 10;
+  --glass-deep: #EE9A2A; --glass-mid: #F6BC55; --glass-lit: #FBDB9C; --glass-cream: #FFF4DC;
+}
+body::before {   /* 远层：粗细不一的立柱/隔板/格子，每块自带明暗（光从右上来），整体微微透视 */
+  content: ""; position: fixed; inset: -80px; z-index: -2; pointer-events: none; opacity: var(--bg-strength); filter: blur(var(--glass-far-blur));
+  transform: perspective(1400px) rotateY(-6deg) rotateX(2deg) scale(1.15);
+  background:
+    radial-gradient(70% 60% at 86% 6%, color-mix(in srgb, var(--glass-cream) 92%, transparent), transparent 68%),   /* 右上斜照进来的大片亮光 */
+    radial-gradient(14% 12% at 63% 30%, color-mix(in srgb, var(--glass-cream) 80%, transparent), transparent),       /* 两个小亮斑 */
+    radial-gradient(10% 9% at 31% 57%, color-mix(in srgb, var(--glass-cream) 70%, transparent), transparent),
+    radial-gradient(48% 42% at 0% 100%, color-mix(in srgb, var(--glass-deep) 80%, transparent), transparent 70%),   /* 左下更暖更深 */
+    /* 立柱：从 2px 的漏光细线到 70px 的宽柱，亮边在右、暗边在左 */
+    linear-gradient(90deg, var(--glass-mid), var(--glass-cream)) 7% 100% / 64px 84% no-repeat,
+    linear-gradient(var(--glass-cream) 0 0) 15% 0 / 2px 58% no-repeat,
+    linear-gradient(90deg, var(--glass-lit), var(--glass-cream) 80%, var(--glass-mid)) 27% 0 / 26px 66% no-repeat,
+    linear-gradient(var(--glass-cream) 0 0) 41% 100% / 4px 48% no-repeat,
+    linear-gradient(90deg, var(--glass-deep), var(--glass-lit)) 49% 100% / 14px 60% no-repeat,
+    linear-gradient(90deg, var(--glass-mid), var(--glass-cream) 70%, var(--glass-lit)) 68% 100% / 44px 74% no-repeat,
+    linear-gradient(var(--glass-cream) 0 0) 79% 0 / 3px 40% no-repeat,
+    linear-gradient(90deg, var(--glass-lit), var(--glass-cream)) 93% 100% / 9px 56% no-repeat,
+    /* 横隔板：厚板到细线都有，上沿亮、下沿压暗，只跨一段 */
+    linear-gradient(var(--glass-cream), var(--glass-lit) 60%, var(--glass-deep)) 0 18% / 54% 30px no-repeat,
+    linear-gradient(var(--glass-cream) 0 0) 100% 31% / 30% 2px no-repeat,
+    linear-gradient(var(--glass-cream), var(--glass-mid)) 100% 45% / 48% 12px no-repeat,
+    linear-gradient(var(--glass-cream) 0 0) 20% 58% / 36% 3px no-repeat,
+    linear-gradient(var(--glass-cream), var(--glass-lit) 50%, var(--glass-deep)) 0 72% / 66% 22px no-repeat,
+    linear-gradient(var(--glass-cream), var(--glass-lit)) 100% 87% / 40% 7px no-repeat,
+    /* 格子里的块面：被照到的盒子从右上往左下渐暗，凹进去的空格从里往外变浅 */
+    linear-gradient(225deg, var(--glass-cream), var(--glass-lit) 70%) 0 39% / 21% 25% no-repeat,
+    linear-gradient(200deg, var(--glass-mid), var(--glass-deep) 80%) 39% 40% / 17% 20% no-repeat,
+    linear-gradient(225deg, var(--glass-cream), var(--glass-lit)) 85% 20% / 15% 30% no-repeat,
+    linear-gradient(200deg, var(--glass-mid), var(--glass-deep)) 17% 93% / 14% 20% no-repeat,
+    linear-gradient(225deg, var(--glass-lit), var(--glass-mid)) 58% 92% / 24% 17% no-repeat,
+    linear-gradient(200deg, var(--glass-mid), var(--glass-deep)) 100% 70% / 19% 23% no-repeat,
+    linear-gradient(225deg, var(--glass-lit), var(--glass-mid)) 62% 8% / 8% 9% no-repeat,
+    linear-gradient(160deg, var(--glass-lit), var(--glass-mid) 45%, var(--glass-deep));   /* 底色：右上亮、左下深 */
+}
+html::after {   /* 近层：离镜头很近的几根大立柱和一块厚隔板，又大又糊、半透明；z-index 和远层同为 -2，排在 body::before 之后所以盖在远层上面；飘字是 -1，再盖在两层之上 */
+  content: ""; position: fixed; inset: -100px; z-index: -2; pointer-events: none; opacity: var(--bg-strength); filter: blur(var(--glass-near-blur));
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--glass-deep) 85%, transparent), color-mix(in srgb, var(--glass-lit) 75%, transparent) 75%, transparent) 4% 0 / 15% 100% no-repeat,   /* 左边一根宽柱，被画框切掉一半 */
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--glass-cream) 60%, transparent) 40%, transparent) 83% 0 / 9% 100% no-repeat,   /* 右边一道亮光柱 */
+    linear-gradient(color-mix(in srgb, var(--glass-cream) 55%, transparent), color-mix(in srgb, var(--glass-deep) 70%, transparent)) 0 104% / 72% 140px no-repeat;   /* 底部一块厚隔板，被下边切掉 */
+}
+body::after {   /* 胶片颗粒，盖在最上面但不挡点击 */
+  content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: var(--grain-opacity); mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .18 0 0 0 0 .16 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a { color: var(--ink-1); text-decoration: none; }
 button { font: inherit; cursor: pointer; }
 .hidden { display: none !important; }
 
-.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 28px; padding: 0 28px; height: 56px; background: #fff; border-bottom: 1px solid var(--line); }
-.brand { font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 8px; }
-.brand small { color: var(--muted); font-weight: 400; font-size: 13px; }
-.logo { background: #111; color: #f2c94c; border-radius: 6px; padding: 1px 7px; font-weight: 800; letter-spacing: .5px; }
-.top nav { display: flex; gap: 4px; }
-.top nav a { padding: 6px 12px; border-radius: 6px; color: var(--sub); }
-.top nav a.on, .top nav a:hover { background: var(--brand-soft); color: var(--brand); }
-.mode { margin-left: auto; font-size: 12px; padding: 4px 10px; border-radius: 99px; background: var(--ok-soft); color: var(--ok); }
-.mode.rules { background: #f0f1f3; color: var(--sub); }
+/* 顶栏：吸顶的实色条（和信纸后面那张网点纸同色，稍压深；黄色系里是赤陶色），白色小字分在左中右，滚动时底下的内容完全挡住。
+   顶栏底纹：成组的细竖条纹（每组两条细线，组和组隔得比较开），上下沿各再一组同样的细横线，合起来像账本纸；左边 logo 前面一对靠得很近的页边线（冰蓝 / 奶油色）。
+   只是背景，不占位置；下面的撕边仍是纯色 */
+.top {
+  --top-ink: #fff;
+  --top-shadow: none;   /* 实色底上白字已经够清楚，不需要阴影 */
+  --top-bg: color-mix(in srgb, var(--ink-2) 88%, var(--ink-1));   /* 顶栏本体颜色（下面 @supports 里再按变量提亮、减饱和） */
+  --top-rule: color-mix(in srgb, #fff 5%, transparent);    /* 竖线 / 横线：几乎看不见的白，只当纹理 */
+  --top-rule-pair: 4px;                                     /* 每组两条细线之间的距离 */
+  --top-rule-step: 72px;                                    /* 每组之间的间距：成组的细条纹，比满铺的格子稀 */
+  --top-hrule-inset: 8px;                                   /* 横线：上下各一组，离顶栏上沿 / 下沿多远 */
+  --top-margin: color-mix(in srgb, var(--top-margin-c) 24%, transparent);   /* 页边线：也压到很淡 */
+  --top-margin-x: 20px;                                     /* 页边线离左边多远 */
+  background:
+    linear-gradient(90deg, transparent var(--top-margin-x), var(--top-margin) var(--top-margin-x) calc(var(--top-margin-x) + 1px), transparent calc(var(--top-margin-x) + 1px) calc(var(--top-margin-x) + 4px), var(--top-margin) calc(var(--top-margin-x) + 4px) calc(var(--top-margin-x) + 5px), transparent calc(var(--top-margin-x) + 5px)),
+    linear-gradient(var(--top-rule), var(--top-rule)) 0 var(--top-hrule-inset) / 100% 1px no-repeat,
+    linear-gradient(var(--top-rule), var(--top-rule)) 0 calc(var(--top-hrule-inset) + var(--top-rule-pair)) / 100% 1px no-repeat,
+    linear-gradient(var(--top-rule), var(--top-rule)) 0 calc(100% - var(--top-hrule-inset)) / 100% 1px no-repeat,
+    linear-gradient(var(--top-rule), var(--top-rule)) 0 calc(100% - var(--top-hrule-inset) - var(--top-rule-pair)) / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--top-rule) 0 1px, transparent 1px var(--top-rule-pair), var(--top-rule) var(--top-rule-pair) calc(var(--top-rule-pair) + 1px), transparent calc(var(--top-rule-pair) + 1px) var(--top-rule-step)),
+    var(--top-bg);
+  position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 20px 36px;
+  color: var(--top-ink); text-shadow: var(--top-shadow);
+}
+.top::after {   /* 顶栏下沿：一层撕纸毛边，顶栏本体同色，齿的大小和信纸后面那张撕边纸一样，伸出顶栏 9px */
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 9px; pointer-events: none; background: var(--top-bg);
+  -webkit-mask: var(--torn-bottom) 0 0 / var(--torn-size) repeat-x; mask: var(--torn-bottom) 0 0 / var(--torn-size) repeat-x;
+}
+@supports (color: hsl(from red h s l)) {   /* 顶栏本体按 --top-bg-lighten / --top-bg-desat 再提亮、减饱和；不支持这种写法的浏览器就用原色 */
+  .top { --top-bg: hsl(from color-mix(in srgb, var(--ink-2) 88%, var(--ink-1)) h calc(s - var(--top-bg-desat)) calc(l + var(--top-bg-lighten))); }
+}
+/* 左上角字标：拼贴海报标题的感觉——「O4 一句话配置活动 运营后台」整组印在同一张奶油色模切贴纸上：
+   贴纸 = 每个字外面一圈很粗的奶油色描边（paint-order 让描边画在字的下面），描边粗到字与字、词与词之间连成一整块，底下再一层软灰投影。
+   字是深主墨色；O4 和「一句话配置活动」用粗体，「运营后台」用小号斜体衬线混排。不倾斜，只是描边和滤镜，不占位置，顶栏高度不变 */
+.brand {
+  --logo-ink: color-mix(in srgb, var(--ink-1) 80%, #000);   /* 字：主墨色再压深（蓝色系深蓝 / 黄色系深棕） */
+  --logo-paper: var(--paper);                                /* 贴纸：奶油色 */
+  --logo-scale: 1.12;                                        /* 整组字标（字号 + 贴纸边）一起放大多少 */
+  --logo-cut: calc(12px * var(--logo-scale));                /* 描边总粗细：字外面露出约一半的贴纸边 */
+  --logo-shadow: rgba(var(--shadow-tint), .35);
+  color: var(--logo-ink); text-shadow: none;
+  -webkit-text-stroke: var(--logo-cut) var(--logo-paper); paint-order: stroke fill;
+  font-family: var(--font-title); font-weight: 800; font-size: calc(15px * var(--logo-scale)); line-height: 1.2; letter-spacing: .04em; display: flex; align-items: center; gap: 4px;
+  filter: drop-shadow(0 3px 4px var(--logo-shadow));
+}
+.brand small { font-family: var(--font-title); font-style: italic; font-size: calc(12.5px * var(--logo-scale)); font-weight: 600; letter-spacing: .06em; }
+.logo { font-family: var(--font-label); font-size: calc(24px * var(--logo-scale)); font-weight: 900; letter-spacing: -.02em; line-height: 1; }
+.top nav { display: flex; gap: 22px; }
+.top nav a { padding: 4px 0; font-family: var(--font-label); font-size: var(--fs-nav); font-weight: var(--fw-nav); letter-spacing: .08em; color: var(--top-ink); border-bottom: 1.5px solid transparent; opacity: .8; }
+.top nav a:hover { opacity: 1; }
+.top nav a.on { opacity: 1; border-bottom-color: currentColor; }   /* 选中：白字 + 一道白色细下划线 */
+.theme-switch { justify-self: end; display: flex; gap: 10px; }   /* 色系切换：两个小色点，当前那个外面一圈白环 */
+.theme-switch button { width: 16px; height: 16px; padding: 0; border-radius: 50%; border: 1.5px solid color-mix(in srgb, #fff 70%, transparent); cursor: pointer; }
+.theme-switch [data-theme-pick="blue"] { background: var(--theme-dot-blue); }     /* 色点就是那套色系的代表色，不随当前色系变 */
+.theme-switch [data-theme-pick="yellow"] { background: var(--theme-dot-yellow); }
+.theme-switch button[aria-pressed="true"] { outline: 2px solid #fff; outline-offset: 2px; }
+.theme-switch button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-main { max-width: 1240px; margin: 0 auto; padding: 24px 28px 80px; }
-h1 { font-size: 22px; margin: 0 0 4px; }
-h2 { font-size: 16px; margin: 0 0 12px; }
-h3 { font-size: 14px; margin: 0 0 8px; color: var(--sub); font-weight: 600; }
-.lead { color: var(--sub); margin: 0 0 20px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+main { max-width: 1240px; margin: 0 auto; padding: 28px 28px 80px; }
+/* 新建活动页（只有这一页有 #txt，页面没有别的钩子，所以用 main:has(#txt) 限定）：输入框是主角，示例和预算降为次要 */
+main:has(#txt) { --new-max: 1200px; --side-w: 380px; --col-gap: 32px; --ex-h: 40px; --action-h: 44px; --lead-gap: 28px; max-width: var(--new-max); padding-top: 56px; }
+/* --new-max：新建页内容最宽多少；--side-w：右栏（示例 + 预算）宽度；--col-gap：左右两栏间距；--ex-h：每个示例按钮高度；--action-h：预算框和「解析需求」按钮同高；--lead-gap：副标题和下面卡片的距离 */
+h1 { font-family: var(--font-body); font-weight: var(--fw-title); font-size: var(--fs-title); line-height: var(--lh-title); margin: 0 0 6px; letter-spacing: var(--ls-title); }
+main:has(#txt) h1 { margin-bottom: 12px; }
+h2 { font-family: var(--font-body); font-weight: var(--fw-h2); font-size: var(--fs-h2); margin: 0 0 12px; }
+.card > h2:first-child::before {   /* 卡片标题前一小块彩色索引标签，像档案夹分隔页 */
+  content: ""; display: inline-block; width: 6px; height: .95em; margin-right: 10px; vertical-align: -.1em; background: var(--ink-2); border-radius: 1px;
+}
+h3 { font-family: var(--font-mono); font-size: var(--fs-eyebrow); margin: 0 0 8px; color: var(--muted); font-weight: 500; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; display: flex; align-items: center; gap: 10px; }   /* 小眉标 */
+h3::before { content: ""; width: var(--eyebrow-dash); border-top: 1px solid currentColor; }   /* 眉标前面一小段横线 */
+.lead { color: var(--sub); margin: 0 0 22px; font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); }
+main:has(#txt) .lead { max-width: 50em; margin-bottom: var(--lead-gap, 52px); color: color-mix(in srgb, var(--ink) 60%, transparent); }
+.lead-list { list-style: none; padding: 0; }   /* 副标题两条：说明 + 解析模式，同样字号颜色，前面各一个小圆点 */
+.lead-list li { position: relative; padding-left: 18px; }
+.lead-list li + li { margin-top: 4px; }
+.lead-list li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-2); }
+.lead-list li:empty { display: none; }   /* 模式还没查到时先不显示这一条 */
+.card {   /* 卡片：奶油纸 + 软纸影 + 左上角一小截胶带 */
+  position: relative; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; box-shadow: var(--paper-shadow);
+}
+main:has(#txt) #parsed { margin-top: 32px; }   /* 解析结果（提示单 / 我听懂的）和上面的输入卡片拉开 */
+main:has(#txt) > .card {   /* 输入卡片：左右两栏。左：输入框 + 解析按钮；右：示例 + 预算。只用 CSS 排，HTML 不动 */
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--side-w); grid-template-areas: "ltxt lex" "txt chips" "parse budget";
+  gap: 10px var(--col-gap); align-items: start; padding: 28px 32px;
+}
+main:has(#txt) > .card::before, main:has(#txt) > .card::after { font-size: 13px; font-weight: 600; color: var(--sub); }   /* 两栏顶上的小标签：同一行、同样式，下面的输入框和第一个示例顶边对齐 */
+main:has(#txt) > .card::before { content: "输入需求："; grid-area: ltxt; }
+main:has(#txt) > .card::after { content: "试试示例："; grid-area: lex; }
+main:has(#txt) > .card > .row { display: contents; }   /* 预算和按钮原本在同一行里，拆开分别放进两栏 */
+main:has(#txt) #txt { grid-area: txt; align-self: stretch; }
+main:has(#txt) > .card .chips { grid-area: chips; }
+main:has(#txt) > .card .row.grow { grid-area: budget; flex-direction: column; align-items: stretch; gap: 6px; }   /* 预算：标签在上，输入框在下占满右栏 */
+main:has(#txt) #budget { width: 100%; }
+main:has(#txt) #parse { grid-area: parse; justify-self: end; align-self: end; }   /* 和右边预算输入框底边对齐 */
 .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .grow { flex: 1; }
 .muted { color: var(--muted); }
 .small { font-size: 12px; }
 
-textarea, input[type=text], input[type=number] { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: inherit; background: #fff; color: var(--text); outline: none; }
-textarea:focus, input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
-textarea { resize: vertical; min-height: 96px; }
-.btn { border: 1px solid var(--line); background: #fff; color: var(--text); padding: 8px 16px; border-radius: 8px; white-space: nowrap; }
-.btn:hover { border-color: #c9cdd4; }
-.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
-.btn.primary:hover { background: #245bdb; }
-.btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
-.btn.danger { color: var(--err); border-color: #f4c7c7; }
-.btn[disabled] { opacity: .5; cursor: not-allowed; }
+textarea, input[type=text], input[type=number] {
+  width: 100%; border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px; font: inherit; background: var(--paper-2); color: var(--ink); outline: none;
+}
+textarea {   /* 大输入框：信纸横线 */
+  resize: vertical; min-height: 96px; line-height: 26px;
+  background: repeating-linear-gradient(transparent 0 25px, color-mix(in srgb, var(--ink-1) 9%, transparent) 25px 26px) 0 9px / 100% 26px local, var(--paper-2);
+}
+textarea:focus, input:focus { border-color: var(--ink-1); box-shadow: 0 0 0 3px var(--soft-1); }
+main:has(#txt) #txt {   /* 大输入框：普通工具输入框，清楚的边框；点进去边框变主题色 + 一圈浅光（沿用上面通用的 :focus） */
+  --txt-pad: 14px 16px; --txt-radius: 6px;
+  min-height: 180px; font-size: 16px; line-height: 1.65; padding: var(--txt-pad); border-radius: var(--txt-radius);
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); background: var(--paper);
+}
+main:has(#txt) #txt:focus { border-color: var(--ink-1); }   /* 上面这条比通用 :focus 更具体，要单独再写一次聚焦色 */
+main:has(#txt) #txt::placeholder { color: color-mix(in srgb, var(--ink) 35%, transparent); }
+main:has(#txt) #budget { min-width: 160px; height: var(--action-h); padding: 0 12px; font-size: 14px; background: var(--paper-2); border-color: color-mix(in srgb, var(--ink) 35%, transparent); }
+main:has(#txt) .row:has(> #budget) > .muted { color: var(--ink-key); font-size: 14px; font-weight: var(--fw-key); letter-spacing: .02em; }   /* 预算上限标签：深墨色，看得清 */
+.btn {
+  border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink); padding: 8px 16px; border-radius: 3px; white-space: nowrap;
+  font-family: var(--font-body); font-size: var(--fs-btn); font-weight: var(--fw-btn); letter-spacing: .02em; transition: transform .08s, box-shadow .08s;
+}
+.btn:hover { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+.btn:active:not([disabled]) { transform: translate(1px, 1px); }
+.btn.primary { background: var(--ink-1); border-color: var(--ink-1); color: var(--paper); box-shadow: var(--misreg); }   /* 主按钮：深梅紫 + 套色错位 */
+.btn.primary:hover { background: color-mix(in srgb, var(--ink-1) 88%, #000); }
+main:has(#txt) #parse { height: var(--action-h); padding: 0 30px; font-size: 16px; letter-spacing: .08em; }   /* 页面上唯一的强色按钮；和预算框一样高，排成一行操作条 */
+.btn.ok { background: var(--ink-ok); border-color: var(--ink-ok); color: var(--paper); box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink-ok) 30%, transparent); }
+.btn.danger { color: var(--err); border-color: color-mix(in srgb, var(--err) 40%, transparent); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; box-shadow: none; }
 .btn.sm { padding: 4px 10px; font-size: 12px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.chip { border: 1px dashed #c9cdd4; background: #fafbfc; color: var(--sub); border-radius: 99px; padding: 3px 12px; font-size: 12px; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chip:hover { border-color: var(--brand); color: var(--brand); }
-.chip.hl { background: #fff4bf; border: 1px solid #f0c419; color: #5c4400; font-weight: 600; }  /* 主推示例：完整页面的人格测试 */
-.chip.hl:hover { background: #ffe98a; border-color: #d9a900; color: #5c4400; }
+main:has(#txt) .chips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; }   /* 示例：右栏里一行一个的快捷填充按钮 */
+.chip {   /* 示例句：小纸条，虚线框 */
+  border: 1px dashed var(--rule-dot); background: var(--paper-2); color: var(--sub); border-radius: 2px; padding: 3px 12px; font-size: 12px; cursor: pointer;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.chip:hover { border-color: var(--ink-1); color: var(--ink-1); }
+.chip.hl { background: var(--soft-2); border: 1px solid color-mix(in srgb, var(--ink-2) 55%, transparent); color: var(--ink-1); font-weight: 600; }  /* 主推示例：完整页面的人格测试 */
+.chip.hl:hover { background: color-mix(in srgb, var(--ink-2) 22%, var(--paper)); border-color: var(--ink-2); color: var(--ink-1); }
+main:has(#txt) .chip {   /* 每个示例像一张可以点的纸签：细墨框 + 前面一个「+」 */
+  display: block; max-width: none; height: var(--ex-h); line-height: calc(var(--ex-h) - 2px); padding: 0 14px; font-size: 13.5px; color: var(--ink); background: var(--paper-2);
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 4px; transition: transform .1s, border-color .1s, background .1s;
+}
+main:has(#txt) .chip::before { content: "+"; display: inline-block; width: 1.1em; margin-right: 4px; font-weight: 700; color: var(--ink-1); }
+main:has(#txt) .chip:hover { border-color: var(--ink-1); background: var(--soft-1); transform: translateY(-1px); }
+main:has(#txt) .chip.hl { border-color: var(--ink-2); background: var(--soft-2); color: var(--ink); font-weight: 600; }   /* 主推示例：珊瑚色框 + 星标 */
+main:has(#txt) .chip.hl::before { content: "★"; color: var(--ink-2); }
+main:has(#txt) .chip.hl:hover { background: color-mix(in srgb, var(--ink-2) 22%, var(--paper)); }
+@media (max-width: 860px) {   /* 窄屏：两栏叠成一栏，按钮紧跟输入框，顺序 输入框 → 按钮 → 示例 → 预算 */
+  main:has(#txt) > .card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ltxt" "txt" "parse" "lex" "chips" "budget"; padding: 22px 20px; }
+  main:has(#txt) #parse { justify-self: stretch; }
+}
 
-.badge { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 99px; background: #f0f1f3; color: var(--sub); }
-.badge.ok { background: var(--ok-soft); color: var(--ok); }
-.badge.warn { background: var(--warn-soft); color: var(--warn); }
-.badge.err { background: var(--err-soft); color: var(--err); }
-.badge.blue { background: var(--brand-soft); color: var(--brand); }
+.badge {   /* 状态：橡皮章（细框 + 小型大写） */
+  display: inline-block; font-size: var(--fs-pill); padding: 0 9px; border-radius: 999px; border: 1px solid currentColor; color: var(--sub);
+  font-family: var(--font-body); font-weight: 600; letter-spacing: .03em; line-height: 1.6;
+}
+.badge.ok { color: var(--ink-ok); background: var(--soft-ok); }
+.badge.warn { color: var(--warn); background: var(--soft-3); }
+.badge.err { color: var(--err); background: var(--soft-2); }
+.badge.blue { color: var(--ink-1); background: var(--soft-1); }
 
-.alert { border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
-.alert.err { background: var(--err-soft); color: #a8282c; }
-.alert.warn { background: var(--warn-soft); color: #92530a; }
-.alert.info { background: var(--brand-soft); color: #1e4fc2; }
+.alert { border-radius: 2px; padding: 12px 14px 12px 16px; margin-bottom: 12px; border-left: 3px solid currentColor; }   /* 提示：便签，左边一道色边 */
+.alert.err { background: color-mix(in srgb, var(--err) 10%, var(--paper)); color: var(--err); }
+.alert.warn { background: var(--soft-3); color: #7A3D12; }
+.alert.info { background: var(--soft-1); color: var(--ink-1); }
 .alert ul { margin: 6px 0 0; padding-left: 20px; }
+/* 解析失败 / 需要补充的提示单（标题 + 问题列表 + 「请回答」列表）：做成一张警示便签——
+   标题是一枚「需修改」式的双线印章，问题前面一个小感叹号，要回答的问题编号并带一条答题横线 */
+.alert:is(.err, .warn):has(> b + ul) {
+  --alert-c: var(--err);
+  position: relative; margin: 26px 0 18px; padding: 24px 28px 20px; border: 1px solid color-mix(in srgb, var(--alert-c) 28%, transparent); border-radius: 8px;
+  background: color-mix(in srgb, var(--alert-c) 5%, var(--paper)); color: var(--ink); box-shadow: var(--paper-shadow); line-height: 1.8;
+}
+.alert.warn:has(> b + ul) { --alert-c: var(--warn); }
+.alert:is(.err, .warn):has(> b + ul)::before {   /* 顶上一道警示色细条，像便签的胶边 */
+  content: ""; position: absolute; inset: 0 0 auto; height: 5px; border-radius: 8px 8px 0 0;
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--alert-c) 72%, #000) 0 8px, color-mix(in srgb, var(--alert-c) 60%, var(--paper)) 8px 16px);   /* 深红斜纹：深色条 + 偏深的间隔，整体是一条深红胶带 */
+}
+.alert:is(.err, .warn):has(> b + ul) > b:first-child {   /* 标题：双线印章 */
+  display: inline-block; padding: 2px 12px; font-family: var(--font-body); font-size: 18px; font-weight: var(--fw-key); color: var(--alert-c);
+  border: 1.5px solid currentColor; outline: 1px solid currentColor; outline-offset: 2px; border-radius: 3px;
+}
+.alert:is(.err, .warn):has(> b + ul) > ul { margin: 14px 0 18px; padding: 0; list-style: none; }
+.alert:is(.err, .warn):has(> b + ul) > ul > li { position: relative; padding-left: 28px; margin: 4px 0; }
+.alert:is(.err, .warn):has(> b + ul) > ul > li::before {   /* 问题：前面一个实心小圆章里的「!」 */
+  content: "!"; position: absolute; left: 0; top: .3em; width: 18px; height: 18px; border-radius: 50%; background: var(--alert-c); color: var(--paper);
+  font: 700 12px/18px var(--font-body); text-align: center;
+}
+.alert:is(.err, .warn):has(> b + ul) > div {   /* 「请回答」：和上面的问题用一道虚线隔开 */
+  padding-top: 14px; border-top: 1px dashed color-mix(in srgb, var(--alert-c) 35%, transparent); color: var(--sub); font-size: 13px;
+}
+.alert:is(.err, .warn):has(> b + ul) > div > b { font-family: var(--font-label); font-size: 12.5px; letter-spacing: .12em; color: var(--ink-1); }
+.alert:is(.err, .warn):has(> b + ul) > div > ul { margin: 8px 0 12px; padding: 0; list-style: none; counter-reset: q; font-size: 15px; color: var(--ink); }
+.alert:is(.err, .warn):has(> b + ul) > div > ul > li {   /* 要回答的问题：编号 + 下面一条答题横线 */
+  counter-increment: q; position: relative; padding: 8px 0 8px 30px; border-bottom: 1px dotted var(--rule-dot);
+}
+.alert:is(.err, .warn):has(> b + ul) > div > ul > li::before { content: counter(q) "."; position: absolute; left: 4px; font-family: var(--font-title); font-weight: 600; color: var(--ink-1); }
 
-.kv { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; }
-.kv dt { color: var(--muted); }
-.kv dd { margin: 0; }
-.filled { background: var(--warn-soft); border-radius: 4px; padding: 0 4px; }
-select { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; background: #fff; color: var(--text); }
-select.missing { border-color: var(--err); box-shadow: 0 0 0 3px var(--err-soft); }
-.req { color: var(--err); }
+.kv { display: grid; grid-template-columns: 120px 1fr; gap: 0 20px; }   /* 一行一条，行与行靠上下内边距和点线分开 */
+.kv dt { color: var(--muted); font-family: var(--font-label); font-variant: small-caps; letter-spacing: .04em; padding: 12px 0; line-height: 1.6; border-bottom: 1px dotted color-mix(in srgb, var(--rule-dot) 70%, transparent); }
+.kv dd { margin: 0; padding: 12px 0; line-height: 1.6; border-bottom: 1px dotted color-mix(in srgb, var(--rule-dot) 70%, transparent); }   /* 账本点线：标签和内容同一条，稍淡 */
+#parsed .kv dd, .box .kv dd { font-weight: var(--fw-key); color: var(--ink-key); }   /* 「我听懂的」和二次确认里的值加粗；标签（dt）保持淡色 */
+:is(#parsed, .box) .kv dd .muted { font-weight: 400; color: var(--muted); }   /* 没识别到的「—」/ 说明文字仍然淡 */
+.grid4 + table td:nth-child(2), td b { font-weight: var(--fw-key); color: var(--ink-key); }   /* 奖品表：奖品名一列、「剩余」（原本就包在 b 里）加粗 */
+.kv dd > #curmsg { margin-top: 6px; }   /* 币种：下拉框和下面的「已选择」之间留一点 */
+.filled { background: linear-gradient(transparent 55%, color-mix(in srgb, var(--ink-3) 30%, transparent) 55%); border-radius: 0; padding: 0 2px; }   /* AI 帮填的值：杏橙下划荧光 */
+select { border: 1px solid var(--rule); border-radius: 3px; padding: 6px 10px; font: inherit; background: var(--paper-2); color: var(--ink); }
+select.missing { border-color: var(--err); box-shadow: 0 0 0 3px var(--soft-2); }
+/* 下拉弹窗：支持「可自定义下拉框」的浏览器（新版 Chrome / Edge）里，弹出的列表也换成我们的纸面样式；
+   不支持的浏览器（Safari / Firefox）自动用系统原生弹窗，功能完全一样。只改样子，选择逻辑还是原生 <select> */
+@supports (appearance: base-select) {
+  select, select::picker(select) { appearance: base-select; }
+  select { display: inline-flex; align-items: center; gap: 10px; min-width: 180px; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+  select:hover { border-color: color-mix(in srgb, var(--ink-1) 50%, transparent); }
+  select:focus-visible { outline: none; border-color: var(--ink-1); box-shadow: 0 0 0 3px var(--soft-1); }
+  select::picker-icon { color: var(--ink-1); transition: rotate .15s; }
+  select:open::picker-icon { rotate: 180deg; }
+  select::picker(select) {   /* 弹出的列表：和卡片同一张纸，细线框 + 软纸影 */
+    margin-top: 6px; padding: 6px; max-height: min(360px, 60vh); overflow-y: auto;
+    background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule); border-radius: 10px; box-shadow: var(--paper-shadow);
+  }
+  select option { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 6px; font-size: 15px; }
+  select option:hover, select option:focus-visible { background: var(--soft-1); color: var(--ink-1); outline: none; }
+  select option:checked { color: var(--ink-1); font-weight: 600; }
+  select option::checkmark { color: var(--ink-1); }   /* 已选中那项前面的小勾用主墨色 */
+  select option[value=""] { color: var(--muted); }    /* 「请选择…」这种空选项淡一点 */
+}
+.req { color: var(--ink-2); }
 
-.dirs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.dir { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 16px; cursor: pointer; position: relative; background: #fff; }
-.dir:hover { border-color: #9db7ff; }
-.dir.on { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.dirs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.dir {   /* 三个方向：像三张索引卡 */
+  border: 1px solid var(--rule); border-radius: 3px; padding: 18px 16px 16px; cursor: pointer; position: relative; background: var(--paper-2); box-shadow: var(--paper-shadow);
+  transition: transform .12s, box-shadow .12s;
+}
+.dir:hover { transform: translateY(-2px); }
+.dir.on { border-color: var(--ink-1); box-shadow: var(--misreg), var(--paper-shadow); background: var(--paper); }
 .dir.off { cursor: not-allowed; opacity: .55; }
-.dir .k { position: absolute; top: 12px; right: 14px; font-weight: 800; color: #c9cdd4; font-size: 20px; }
-.dir b { display: block; font-size: 15px; margin-bottom: 6px; }
+.dir .k { position: absolute; top: 10px; right: 14px; font-family: var(--font-title); font-weight: 400; color: color-mix(in srgb, var(--ink-2) 55%, transparent); font-size: 26px; line-height: 1; }
+.dir b { display: block; font-family: var(--font-body); font-weight: var(--fw-key); font-size: 16px; margin-bottom: 6px; }
 .dir p { margin: 4px 0; color: var(--sub); font-size: 13px; }
 
-.draft { display: grid; grid-template-columns: 400px 1fr; gap: 20px; align-items: start; }
-.phone { position: sticky; top: 76px; background: #111; border-radius: 36px; padding: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.18); }
-.phone iframe { width: 375px; height: 720px; border: 0; border-radius: 26px; background: #fff; display: block; }
-.phone .cap { color: #9aa0a6; text-align: center; font-size: 12px; padding: 8px 0 2px; }
-.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin: -4px 0 16px; overflow-x: auto; }
-.tabs button { border: 0; background: none; padding: 10px 14px; color: var(--sub); border-bottom: 2px solid transparent; white-space: nowrap; }
-.tabs button.on { color: var(--brand); border-color: var(--brand); font-weight: 600; }
-.tabs .n { font-size: 11px; background: #f0f1f3; border-radius: 99px; padding: 0 6px; margin-left: 4px; }
-.tabs .n.warn { background: var(--warn-soft); color: var(--warn); }
-.tabs .n.err { background: var(--err-soft); color: var(--err); }
-pre { background: #0f1115; color: #d6deeb; border-radius: 8px; padding: 14px; overflow: auto; max-height: 520px; font-size: 12px; line-height: 1.5; margin: 0; }
-.summary { white-space: pre-wrap; background: #fafbfc; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; line-height: 1.9; }
+.draft { display: grid; grid-template-columns: 400px 1fr; gap: 32px; align-items: start; margin-top: 28px; }
+/* 草稿页的标题区：标题收小一点，需求原话做成一段淡色引文，不再和标题抢 */
+.draft > * { min-width: 0; }   /* 右栏别被一长排标签撑宽（窄屏会横向溢出） */
+main:has(> .draft) .lead { max-width: 52em; margin: 4px 0 0; padding: 2px 0 2px 14px; border-left: 2px solid var(--ink-2); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--sub); }
+.draft .card { padding: 26px 28px; }
+.draft #act { margin-top: 28px; }   /* 确认生效和上面的标签卡片分开一点 */
+.draft #act .muted { margin: 0 0 18px; }
+.draft #act .actions .btn {   /* 确认生效 / 放弃：板正一点——等高、加长、不要套色错位的影子，字距略开 */
+  min-width: 200px; padding: 12px 32px; border-radius: 4px; text-align: center; letter-spacing: .08em; box-shadow: none;
+}
+.draft #act .actions .btn:active:not([disabled]) { transform: none; }
+.phone {   /* 手机预览：浅色磨砂机身 + 细边，不再是一整块深色 */
+  position: sticky; top: 84px; padding: 10px; border-radius: 40px;
+  background: color-mix(in srgb, var(--paper) 55%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); box-shadow: var(--paper-shadow), 0 24px 60px rgba(var(--shadow-tint), .18);
+}
+.phone iframe { width: 375px; height: 720px; border: 0; border-radius: 26px; background: var(--paper); display: block; }
+.phone .cap { color: var(--sub); text-align: center; font-size: 12px; padding: 10px 0 2px; font-family: var(--font-label); letter-spacing: .06em; }
+.tabs { display: flex; gap: 4px; padding: 4px; margin: 0 0 22px; overflow-x: auto; background: var(--soft-1); border-radius: 10px; }   /* 分段切换条 */
+.tabs button {   /* 档案夹标签 */
+  border: 0; background: none; padding: 8px 16px; color: var(--sub); border-radius: 7px; white-space: nowrap; font-family: var(--font-body);
+}
+.tabs button:hover { color: var(--ink-1); }
+.tabs button.on { color: var(--ink-1); background: var(--paper-2); font-weight: 600; box-shadow: 0 1px 3px rgba(var(--shadow-tint), .15); }
+.tabs .n { display: inline-block; min-width: 18px; font-size: 11px; line-height: 18px; text-align: center; background: color-mix(in srgb, var(--ink-1) 14%, var(--paper)); color: var(--ink-1); border-radius: 9px; padding: 0 5px; margin-left: 6px; font-family: var(--font-body); }   /* 数量：小圆角徽标 */
+.tabs .n.warn { background: var(--soft-3); color: var(--warn); }
+.tabs .n.err { background: var(--soft-2); color: var(--err); }
+pre { background: #2E2522; color: #EDE3D3; border-radius: 3px; padding: 14px; overflow: auto; max-height: 520px; font-size: 12px; line-height: 1.5; margin: 0; font-family: var(--font-mono); }   /* 代码：深可可底 */
+.summary {   /* 摘要：一张干净的浅纸，行距放宽（不画横线，长句换行时不会压线） */
+  white-space: pre-wrap; border: 1px solid var(--rule); border-radius: 8px; padding: 20px 24px; line-height: 2; background: var(--paper-2);
+}
 
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { color: var(--muted); font-weight: 500; background: #fafbfc; }
-td code, .path { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #4e5969; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px dotted var(--rule-dot); vertical-align: top; }   /* 账本：点线分隔 */
+th { color: var(--muted); font-weight: 500; background: none; font-family: var(--font-mono); font-size: var(--fs-meta); letter-spacing: var(--ls-meta); border-bottom: 1.5px solid var(--ink); }
+td code, .path { font-family: var(--font-mono); font-size: var(--fs-meta); color: color-mix(in srgb, var(--ink) 75%, transparent); }
 .before { color: var(--err); text-decoration: line-through; }
-.after { color: var(--ok); font-weight: 600; }
+.after { color: var(--ink-ok); font-weight: 600; }
 
-.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding-top: 16px; margin-top: 8px; border-top: 1px solid var(--line); }
-.timeline { list-style: none; padding: 0; margin: 0; font-size: 12px; color: var(--sub); }
-.timeline li { padding: 2px 0 2px 14px; position: relative; }
-.timeline li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: #c9cdd4; }
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding-top: 16px; margin-top: 8px; border-top: 1px dashed var(--rule-dot); }
+.timeline { list-style: none; padding: 0; margin: 0; font-family: var(--font-mono); font-size: var(--fs-meta); letter-spacing: var(--ls-meta); color: var(--sub); }
+.timeline li { padding: 5px 0 5px 16px; position: relative; }   /* 每条之间留开一点 */
+.timeline li::before {   /* 时间线：小四角星 */
+  content: ""; position: absolute; left: 1px; top: 7px; width: 9px; height: 9px; background: var(--ink-2);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
 
-.feishu { border: 1px solid #dee0e3; border-radius: 10px; overflow: hidden; max-width: 560px; box-shadow: 0 4px 16px rgba(31,35,41,.08); }
-.feishu .hd { background: #3370ff; color: #fff; padding: 12px 16px; font-weight: 600; display: flex; justify-content: space-between; }
+.feishu { border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; max-width: 560px; box-shadow: var(--paper-shadow); }   /* 审批卡片预览：模拟飞书消息，保持清楚的结构 */
+.feishu .hd { background: var(--ink-1); color: var(--paper); padding: 12px 16px; font-weight: 600; display: flex; justify-content: space-between; font-family: var(--font-body); }
 .feishu .hd small { opacity: .8; font-weight: 400; }
-.feishu .bd { padding: 14px 16px; background: #fff; }
-.feishu .ft { padding: 12px 16px; background: #fafbfc; border-top: 1px solid #eee; display: flex; gap: 8px; align-items: center; }
+.feishu .bd { padding: 14px 16px; background: var(--paper-2); }
+.feishu .ft { padding: 12px 16px; background: var(--paper); border-top: 1px dashed var(--rule-dot); display: flex; gap: 8px; align-items: center; }
+.draft #act .feishu + .muted { margin: var(--feishu-note-gap, 24px) 0 22px; }   /* 审批卡下面那句「演示环境…」：和卡片、下面的时间线都拉开一点。
+   选择器要写到 .draft #act 这一级，不然会被上面 .draft #act .muted 的 margin 盖掉（之前 16px 没生效就是这个原因） */
 
 .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.stat { background: #fafbfc; border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
-.stat b { display: block; font-size: 22px; }
-.stat span { color: var(--muted); font-size: 12px; }
-.bar { height: 6px; background: #eef0f3; border-radius: 99px; overflow: hidden; margin-top: 4px; }
-.bar i { display: block; height: 100%; background: var(--brand); border-radius: 99px; }
-.acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-.act { cursor: pointer; transition: box-shadow .15s; margin: 0; }
-.act:hover { box-shadow: 0 4px 16px rgba(31,35,41,.08); }
-.act b { display: block; font-size: 15px; margin-bottom: 4px; }
+.stat {   /* 数据格：票根 */
+  background: var(--paper-2); border: 1px solid var(--rule); border-radius: 3px; padding: 14px; position: relative;
+}
+.stat b { display: block; font-family: var(--font-body); font-weight: var(--fw-title); font-size: 28px; line-height: 1.15; letter-spacing: var(--ls-title); color: var(--ink-key); }   /* 数据格大数字：加粗
+.stat span { color: var(--muted); font-size: 12px; font-family: var(--font-label); font-variant: small-caps; letter-spacing: .05em; }
+.bar { height: 5px; background: color-mix(in srgb, var(--ink) 10%, transparent); border-radius: 0; overflow: hidden; margin-top: 4px; }
+.bar i { display: block; height: 100%; background: var(--ink-1); border-radius: 0; }
+/* 详情页「数据看板」那张卡（有数据格 + 奖品表的那张）：上下间距拉开。只认这张卡，草稿页的成本估算等不受影响 */
+.card:has(> .grid4 + table) {
+  --dash-h2-gap: 22px;      /* 标题和数据格之间 */
+  --dash-stat-pad: 22px;    /* 数据格上下内边距 */
+  --dash-num-gap: 8px;      /* 大数字和下面那行小字之间 */
+  --dash-table-gap: 32px;   /* 数据格和奖品表之间 */
+  --dash-row-pad: 12px;     /* 奖品表每行上下内边距（原来 8px） */
+  --dash-bar-gap: 8px;      /* 「已发 / 库存」文字和进度条之间 */
+  --dash-foot-gap: 24px;    /* 奖品表和最下面那行计数之间 */
+}
+.card:has(> .grid4 + table) > h2 { margin-bottom: var(--dash-h2-gap); }
+.card:has(> .grid4 + table) .stat { padding-block: var(--dash-stat-pad); }
+.card:has(> .grid4 + table) .stat b { margin-bottom: var(--dash-num-gap); }
+.card:has(> .grid4 + table) > .grid4 { margin-bottom: var(--dash-table-gap); }   /* 表格自带的行内 margin-top:14px 会和这个合并，取大的那个 */
+.card:has(> .grid4 + table) :is(th, td) { padding-block: var(--dash-row-pad); }
+.card:has(> .grid4 + table) .bar { margin: var(--dash-bar-gap) 0 4px; }
+.card:has(> .grid4 + table) > p:last-child { margin-top: var(--dash-foot-gap); }
+.acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.act { cursor: pointer; transition: transform .15s, box-shadow .15s; margin: 0; }
+.act:hover { transform: translateY(-2px); box-shadow: var(--misreg), var(--paper-shadow); }
+.act b { display: block; font-family: var(--font-body); font-weight: var(--fw-key); font-size: 16px; margin-bottom: 4px; }
 
-.modal { position: fixed; inset: 0; background: rgba(15,17,21,.45); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
-.modal .box { background: #fff; border-radius: 12px; width: 560px; max-width: 100%; max-height: 90vh; overflow: auto; padding: 22px; }
+.modal { position: fixed; inset: 0; background: color-mix(in srgb, var(--ink-1) 28%, transparent); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+.modal .box { background: var(--paper); border-radius: 4px; width: 560px; max-width: 100%; max-height: 90vh; overflow: auto; padding: 24px; box-shadow: 0 0 0 6px var(--paper-2), 0 0 0 7px var(--rule), 0 20px 50px rgba(58, 46, 42, .25); }
 .check { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0; }
-.toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: #1d2129; color: #fff; padding: 10px 18px; border-radius: 8px; z-index: 60; max-width: 80vw; }
+.check input { accent-color: var(--ink-1); }
+.toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 3px; z-index: 60; max-width: 80vw; font-family: var(--font-body); box-shadow: var(--paper-shadow); }
 .toast.err { background: var(--err); }
 .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: sp .7s linear infinite; vertical-align: -2px; margin-right: 6px; }
 @keyframes sp { to { transform: rotate(360deg); } }
-.empty { text-align: center; color: var(--muted); padding: 48px 0; }
+.empty { text-align: center; color: var(--muted); padding: 48px 0; font-family: var(--font-body); }
 
-.brand, .top nav a, .mode { white-space: nowrap; }
+.brand, .top nav a { white-space: nowrap; }
 @media (max-width: 760px) {
-  .top { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px 16px; }
+  .top { grid-template-columns: 1fr auto; padding: 12px 16px; gap: 8px 12px; }   /* 窄屏：第一行标题 + 模式，第二行导航 */
+  .top nav { grid-column: 1 / -1; grid-row: 2; }
+  .top { --top-margin: transparent; }   /* 窄屏左边距只有 16px，页边线放不下，只留竖线 */
+  .top nav a { padding: 4px 8px; letter-spacing: .06em; }
   .brand small { display: none; }
-  .mode { margin-left: 0; }
+  .card:has(> .grid4 + table) { --dash-stat-pad: 16px; --dash-table-gap: 24px; }   /* 窄屏数据格一格一行，内边距收一点 */
+  .brand { --logo-scale: 1.04; --logo-cut: calc(10px * var(--logo-scale)); }   /* 窄屏：只放大一点，贴纸轮廓细一点 */
+  .logo { font-size: calc(20px * var(--logo-scale)); }
   main { padding: 16px; }
   .dirs, .grid4 { grid-template-columns: 1fr !important; }
-  .kv { grid-template-columns: 84px 1fr; }
+  .kv { grid-template-columns: 84px 1fr; gap: 0 12px; }
   .phone { transform: scale(.82); transform-origin: top center; margin-bottom: -130px; }
 }
 @media (max-width: 1000px) {
-  .draft { grid-template-columns: 1fr; }
+  .draft { grid-template-columns: minmax(0, 1fr); }   /* 窄屏一栏；minmax(0) 防止手机预览的原始宽度把这一栏撑出屏幕 */
   .phone { position: static; margin: 0 auto; width: max-content; }
   .dirs, .grid4 { grid-template-columns: 1fr 1fr; }
 }
+

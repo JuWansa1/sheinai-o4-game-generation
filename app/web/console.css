@@ -119,13 +119,6 @@ html::after {   /* 近层：离镜头很近的几根大立柱和一块厚隔板�
     linear-gradient(90deg, transparent, color-mix(in srgb, var(--glass-cream) 60%, transparent) 40%, transparent) 83% 0 / 9% 100% no-repeat,   /* 右边一道亮光柱 */
     linear-gradient(color-mix(in srgb, var(--glass-cream) 55%, transparent), color-mix(in srgb, var(--glass-deep) 70%, transparent)) 0 104% / 72% 140px no-repeat;   /* 底部一块厚隔板，被下边切掉 */
 }
-html::before {   /* 背景里若隐若现的几句白色英文（参考海报上的小字）：每句自己慢慢浮现、停一会、再淡掉，错开出现；纯装饰，不挡点击 */
-  --float-words: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cg fill='%23fff' font-family='Didot, Georgia, serif' font-size='34' font-weight='300' letter-spacing='.5'%3E%3Ctext x='4%25' y='31%25' text-anchor='start' opacity='0'%3EVisual%3Canimate attributeName='opacity' values='0%3B.85%3B.85%3B0%3B0' keyTimes='0%3B.18%3B.42%3B.6%3B1' dur='24s' begin='0s' repeatCount='indefinite'/%3E%3C/text%3E%3Ctext x='96%25' y='58%25' text-anchor='end' opacity='0'%3EConcept%3Canimate attributeName='opacity' values='0%3B.85%3B.85%3B0%3B0' keyTimes='0%3B.18%3B.42%3B.6%3B1' dur='24s' begin='-6s' repeatCount='indefinite'/%3E%3C/text%3E%3Ctext x='50%25' y='95%25' text-anchor='middle' opacity='0'%3EOne sentence, one campaign.%3Canimate attributeName='opacity' values='0%3B.85%3B.85%3B0%3B0' keyTimes='0%3B.18%3B.42%3B.6%3B1' dur='24s' begin='-12s' repeatCount='indefinite'/%3E%3C/text%3E%3Ctext x='70%25' y='15%25' text-anchor='middle' opacity='0'%3Emade of light%3Canimate attributeName='opacity' values='0%3B.85%3B.85%3B0%3B0' keyTimes='0%3B.18%3B.42%3B.6%3B1' dur='24s' begin='-17s' repeatCount='indefinite'/%3E%3C/text%3E%3C/g%3E%3C/svg%3E");
-  --float-words-still: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cg fill='%23fff' font-family='Didot, Georgia, serif' font-size='34' font-weight='300' letter-spacing='.5'%3E%3Ctext x='4%25' y='31%25' text-anchor='start' opacity='.4'%3EVisual%3C/text%3E%3Ctext x='96%25' y='58%25' text-anchor='end' opacity='.4'%3EConcept%3C/text%3E%3Ctext x='50%25' y='95%25' text-anchor='middle' opacity='.4'%3EOne sentence, one campaign.%3C/text%3E%3Ctext x='70%25' y='15%25' text-anchor='middle' opacity='.4'%3Emade of light%3C/text%3E%3C/g%3E%3C/svg%3E");   /* 系统开了「减少动态效果」时用这张不动的 */
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; filter: blur(.8px); opacity: var(--bg-strength);   /* 一点点虚，像隔着玻璃 */
-  background: var(--float-words) 0 0 / 100% 100% no-repeat;
-}
-@media (prefers-reduced-motion: reduce) { html::before { background-image: var(--float-words-still); } }
 body::after {   /* 胶片颗粒，盖在最上面但不挡点击 */
   content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: var(--grain-opacity); mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .18 0 0 0 0 .16 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -480,7 +473,6 @@ td code, .path { font-family: var(--font-mono); font-size: var(--fs-meta); color
   .card:has(> .grid4 + table) { --dash-stat-pad: 16px; --dash-table-gap: 24px; }   /* 窄屏数据格一格一行，内边距收一点 */
   .brand { --logo-scale: 1.04; --logo-cut: calc(10px * var(--logo-scale)); }   /* 窄屏：只放大一点，贴纸轮廓细一点 */
   .logo { font-size: calc(20px * var(--logo-scale)); }
-  html::before { display: none; }   /* 窄屏没有空白边可以放飘字，会压到标题上，干脆不显示 */
   main { padding: 16px; }
   .dirs, .grid4 { grid-template-columns: 1fr !important; }
   .kv { grid-template-columns: 84px 1fr; gap: 0 12px; }

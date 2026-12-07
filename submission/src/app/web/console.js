@@ -70,26 +70,39 @@
   }
   window.addEventListener("hashchange", route);
 
+  // 把解析模式写进页面上的空位（新建活动页副标题下面）；健康检查和页面谁先好都没关系
+  function paintModeLine() {
+    var m = S.modeLine, el = document.querySelector("[data-mode-line]");
+    if (!m || !el) return;
+    el.className = "mode-line" + (m.ai ? " ai" : "");
+    el.textContent = m.text;
+    el.title = m.title;
+  }
+
   function loadHealth() {
     return api("/api/console/health").then(function (h) {
       S.health = h;
-      var m = document.getElementById("mode");
-      m.className = "mode" + (h.mode === "ai" ? "" : " rules");
-      m.textContent = h.mode === "ai" ? "AI 解析 · " + h.model : "规则解析模式（无需 AI）";
-      m.title = h.mode === "ai" ? "一句话由 AI 解析，失败时自动退回内置规则" : "需求解析与文案由内置规则和模板完成；配置了可用的 AI key 后会自动切换";
+      // 解析模式说明：文字和判断不变，只是不再写进顶栏，而是写进新建活动页副标题下面那一条
+      S.modeLine = {
+        ai: h.mode === "ai",
+        text: h.mode === "ai" ? "AI 解析 · " + h.model : "规则解析模式（无需 AI）",
+        title: h.mode === "ai" ? "一句话由 AI 解析，失败时自动退回内置规则" : "需求解析与文案由内置规则和模板完成；配置了可用的 AI key 后会自动切换"
+      };
+      paintModeLine();
     }).catch(function () {});
   }
 
   // ------------------------------------------------------------------ new activity
   function viewNew() {
     $main.innerHTML =
-      '<h1>一句话配置一场活动</h1><p class="lead">说清站点、玩法、时间、次数和奖品；没说的系统会按规则补全，并在“系统补全”里标出来让你核对。</p>' +
+      '<h1>一句话配置一场活动</h1><ul class="lead lead-list"><li>说清站点、玩法、时间、次数和奖品；没说的系统会按规则补全，并在“系统补全”里标出来让你核对。</li><li data-mode-line></li></ul>' +
       '<div class="card"><textarea id="txt" placeholder="例如：美国站黑五刮刮卡，11 月 27 日到 30 日，每人每天 2 次，奖品 50 美元券 100 张、免邮 2000 张">' + esc(S.text) + "</textarea>" +
       '<div class="chips">' + EXAMPLES.map(function (e, i) { return '<span class="chip' + (i === 0 ? " hl" : "") + '" data-ex="' + i + '" title="' + esc(e) + '">示例 ' + (i + 1) + "：" + esc(e.slice(0, 22)) + "…</span>"; }).join("") + "</div>" +
       '<div class="row" style="margin-top:14px"><div class="row grow"><span class="muted small">预算上限（可选）</span><input id="budget" type="number" min="0" style="width:140px" placeholder="不填则不检查"></div>' +
       '<button class="btn primary" id="parse">解析需求</button></div></div><div id="parsed"></div>';
     $main.querySelectorAll("[data-ex]").forEach(function (c) { c.onclick = function () { document.getElementById("txt").value = EXAMPLES[+c.dataset.ex]; }; });
     document.getElementById("parse").onclick = doParse;
+    paintModeLine();
     if (S.parse) renderParsed();
   }
 
