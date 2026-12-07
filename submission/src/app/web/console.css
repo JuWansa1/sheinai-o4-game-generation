@@ -553,3 +553,62 @@ main:has(#txt) .chip:hover { transform: none; }
 /* 背景统一成一块纯色（跟着色系走的浅底色），去掉书架/毛玻璃那几层渐变 */
 body::before, html::after { display: none; }
 body { background: var(--glass-cream); }
+
+/* ================================================================ 背景统一：对齐公司内部协同工具（SChat）的 UI 语言
+   纯白底 + 顶部一道很淡的蓝色光晕（只有这一处渐变）；顶栏半透明白、深色字；主色 #1456F0；
+   卡片纯白 16px 圆角、淡蓝软阴影；按钮胶囊形；系统字体。橘色系只换主色，背景同样是干净的浅底。 */
+:root {
+  --sc-primary: #1456F0; --sc-primary-2: #197AFA; --sc-text: #020B18; --sc-sub: #5A6474; --sc-line: #E6EBF3; --sc-bg: #F7F9FC;
+  --ink: var(--sc-text); --ink-1: var(--sc-primary); --sub: var(--sc-sub); --rule: #DCE3EE;
+  --paper: #FFFFFF; --paper-2: #FFFFFF; --soft-1: #EEF3FF;
+  --font-body: -apple-system, system-ui, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --font-label: var(--font-body); --font-title: var(--font-body);
+  --ui-border: var(--sc-line); --ui-shadow: 0 1px 16px rgba(56, 134, 252, .12); --ui-radius: 16px;
+}
+:root[data-theme="yellow"] {
+  --sc-primary: #C8571A; --sc-text: #2A1A0E; --sc-sub: #6B5A4A; --sc-line: #F0E6DA; --sc-bg: #FBF8F4;
+  --ink: var(--sc-text); --ink-1: var(--sc-primary); --paper: #FFFFFF; --paper-2: #FFFFFF; --soft-1: #FFF1E6;
+  --ui-shadow: 0 1px 16px rgba(200, 87, 26, .10);
+}
+body { background: linear-gradient(180deg, color-mix(in srgb, var(--sc-primary) 9%, #fff) 0, var(--sc-bg) 320px) no-repeat, var(--sc-bg); color: var(--sc-text); }
+body::before, html::after, body::after { display: none !important; }
+
+.top { background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--sc-text); border-bottom: 1px solid var(--sc-line); padding: 12px 32px; }
+.brand { color: var(--sc-text); }
+.brand .logo { background: var(--sc-primary); color: #fff; }
+.brand small { color: var(--sc-sub); opacity: 1; }
+.top nav a { color: var(--sc-sub); opacity: 1; font-weight: 500; }
+.top nav a:hover { color: var(--sc-text); }
+.top nav a.on { color: var(--sc-primary); background: var(--soft-1); font-weight: 600; }
+.theme-switch button { border-color: var(--sc-line); }
+.theme-switch button[aria-pressed="true"] { outline-color: var(--sc-primary); }
+
+h1 { color: var(--sc-text); font-weight: 700; letter-spacing: 0; }
+.lead, main:has(#txt) .lead { color: var(--sc-sub); }
+.lead-list li::before { background: var(--sc-primary); }
+.card { background: #fff; border: 1px solid var(--sc-line); box-shadow: var(--ui-shadow); border-radius: var(--ui-radius); }
+.dir, .split-opt { background: #fff; border-color: var(--sc-line); border-radius: 12px; }
+.dir.on { box-shadow: 0 0 0 2px var(--sc-primary); border-color: var(--sc-primary); }
+.dir .k { color: color-mix(in srgb, var(--sc-primary) 45%, transparent); font-family: var(--font-body); }
+textarea, input[type=text], input[type=number], input[type=date], select, main:has(#txt) #txt, main:has(#txt) #budget { background: #fff; border-color: #D5DDE9; border-radius: 10px; }
+textarea:focus, input:focus, main:has(#txt) #txt:focus { border-color: var(--sc-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc-primary) 14%, transparent); }
+
+.btn { border-radius: 100px; padding: 9px 20px; background: #fff; border-color: #D5DDE9; color: var(--sc-text); }
+.btn:hover { border-color: var(--sc-primary); color: var(--sc-primary); }
+.btn.primary, main:has(#txt) #parse { background: var(--sc-primary); border-color: var(--sc-primary); color: #fff; border-radius: 100px; }
+.btn.primary:hover { background: color-mix(in srgb, var(--sc-primary) 88%, #000); color: #fff; }
+.btn.ghost { background: #fff; border-color: var(--sc-primary); color: var(--sc-primary); }
+.draft #act .actions .btn { border-radius: 100px; }
+main:has(#txt) .chip { background: #fff; border-color: var(--sc-line); border-radius: 10px; color: var(--sc-text); }
+main:has(#txt) .chip:hover { border-color: var(--sc-primary); background: var(--soft-1); }
+main:has(#txt) .chip::before { color: var(--sc-primary); }
+main:has(#txt) .chip.hl { background: var(--soft-1); border-color: color-mix(in srgb, var(--sc-primary) 40%, transparent); }
+main:has(#txt) .chip.hl::before { color: var(--sc-primary); }
+.tabs { background: var(--sc-bg); border: 1px solid var(--sc-line); }
+.tabs button.on { color: var(--sc-primary); background: #fff; }
+.badge.blue { color: var(--sc-primary); background: var(--soft-1); }
+.phone { background: #fff; border-color: var(--sc-line); box-shadow: var(--ui-shadow); }
+.summary { background: var(--sc-bg); border-color: var(--sc-line); }
+.filled { background: color-mix(in srgb, #F5A524 22%, transparent); border-radius: 4px; padding: 0 4px; }
+.kv dd { border-bottom-color: var(--sc-line); border-bottom-style: solid; }
+.tier-tbl input { border: 1px solid #D5DDE9; border-radius: 10px; background: #fff; color: var(--sc-text); font: inherit; } .tier-tbl input:focus { border-color: var(--sc-primary); outline: none; } .fix { border-left: 4px solid #F5A524; } .fix.blocked { border-left-color: #E5484D; }
