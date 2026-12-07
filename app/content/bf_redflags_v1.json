@@ -1,6 +1,6 @@
 {
   "id": "bf_redflags_v1",
-  "note": "Black Friday '3 Red Flags' bank, modeled on TikTok's red flag filter: three light, relatable shopping habits that feel 'too accurate', not insults. Same engine as bf_persona_v1: 3 dimensions, every pole is a red flag, so each result is exactly 3 red flags. result_flags lists them on the card; ui overrides the page's persona wording. Items reuse the brief's catalog.",
+  "note": "Black Friday '3 Red Flags' bank, modeled on the popular social-media red flag filter: three light, relatable shopping habits that feel 'too accurate', not insults. Same engine as bf_persona_v1: 3 dimensions, every pole is a red flag, so each result is exactly 3 red flags. result_flags lists them on the card; ui overrides the page's persona wording. Items reuse the brief's catalog.",
   "result_flags": true,
   "ui": {
     "en": {
@@ -377,8 +377,7 @@
         },
         "price_usd": 5.64,
         "orig_usd": 6.6,
-        "image": "/static/img/black_desktop_organizer_thumb.png",
-        "url": "https://us.shein.com/1pc-Solid-Multifunctional-Wire-Desk-Organizer-All-In-One-Book-Shelf-File-Tray-Card-Slot-Freestanding-Compact-Vertical-For-Home-Office-Mail-Letter-Storage-Space-Saving-Functional-Convenient-Practical-Office-Supplies-Must-Have-p-565539330.html?imgRatio=3-4&detailBusinessFrom=0-2&src_identifier=st%3D2%60sc%3DBlack%20Desktop%20Organizer%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_goods_detail1796353358098&mallCode=1&pageListType=4"
+        "image": "/static/img/black_desktop_organizer_thumb.png"
       }
     },
     "group_chat_planner": {
@@ -412,8 +411,7 @@
         },
         "price_usd": 3.6,
         "orig_usd": 4.0,
-        "image": "/static/img/forest_green_square_scarf_thumb.png",
-        "url": "https://us.shein.com/1pc-Solid-Color-Square-Bandana-Scarf-Headbands-Comfortable-Elegant-Unique-Classic-Spring-Autumn-New-Versatile-p-33680988.html?imgRatio=3-4&detailBusinessFrom=0-2&src_identifier=st%3D2%60sc%3DForest%20Green%20Satin%20Square%20Scarf%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_search1796353275168&mallCode=1&pageListType=4"
+        "image": "/static/img/forest_green_square_scarf_thumb.png"
       }
     },
     "sale_whisperer": {
@@ -447,8 +445,7 @@
         },
         "price_usd": 20.05,
         "orig_usd": 26.69,
-        "image": "/static/img/oatmeal_knit_cardigan_thumb.png",
-        "url": "https://us.shein.com/Women-s-New-Autumn-Winter-Knit-Cardigan-Casual-Round-Neck-Long-Sleeve-Front-Button-Cardigan-Jacket-Apricot-Solid-Color-Ribbed-Knit-Sweater-Suitable-For-Daily-Wear-And-Commuting-p-560296153.html?imgRatio=3-4&detailBusinessFrom=0-1_560296153%7C0-2&src_identifier=st%3D2%60sc%3DOatmeal%20Knit%20Cardigan%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_goods_detail1796354426990&mallCode=1&pageListType=4"
+        "image": "/static/img/oatmeal_knit_cardigan_thumb.png"
       }
     },
     "deal_announcer": {
@@ -482,8 +479,7 @@
         },
         "price_usd": 5.75,
         "orig_usd": 7.68,
-        "image": "/static/img/forest_green_tee_thumb.png",
-        "url": "https://us.shein.com/Women-s-Oversized-Drop-Shoulder-Crew-Neck-Short-Sleeve-Tee-Solid-Plain-Soft-Relaxed-Fit-Casual-Daily-Lounge-Streetwear-Top-p-583294014.html?imgRatio=3-4&detailBusinessFrom=0-1_583294014%7C0-2&src_identifier=st%3D2%60sc%3DForest%20Green%20Heavyweight%20Cotton%20Tee%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_goods_detail1796351165800&mallCode=1&pageListType=4"
+        "image": "/static/img/forest_green_tee_thumb.png"
       }
     },
     "midnight_mystery": {
@@ -517,8 +513,7 @@
         },
         "price_usd": 32.67,
         "orig_usd": 48.79,
-        "image": "/static/img/navy_puffer_jacket_thumb.png",
-        "url": "https://us.shein.com/SHEIN-EZwear-Zip-Up-Snap-Button-Corduroy-Padded-Coat-In-Fall-Winter-Everyday-Going-Out-Casual-Simple-Streetwear-Autumn-Winter-p-570445668.html?imgRatio=3-4&detailBusinessFrom=0-1_570445668%7C0-2&src_identifier=st%3D2%60sc%3DNavy%20Cropped%20Puffer%20Jacket%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_search1796353781174&mallCode=1&pageListType=4"
+        "image": "/static/img/navy_puffer_jacket_thumb.png"
       }
     },
     "unboxing_host": {
@@ -552,8 +547,7 @@
         },
         "price_usd": 7.26,
         "orig_usd": 19.7,
-        "image": "/static/img/gray_shoe_thumb.png",
-        "url": "https://us.shein.com/Lightweight-Running-Shoes-For-Women-Breathable-Lace-Up-Outdoor-Tennis-Training-Shoes-Comfortable-Casual-Commuter-Sneakers-Featuring-Breathable-p-375103656.html?imgRatio=3-4&detailBusinessFrom=0-2&src_identifier=st%3D2%60sc%3Dgray%20sports%20shoes%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_search1796347797267&mallCode=1&pageListType=4"
+        "image": "/static/img/gray_shoe_thumb.png"
       }
     },
     "it_was_on_sale": {
@@ -587,8 +581,7 @@
         },
         "price_usd": 58.98,
         "orig_usd": 139.88,
-        "image": "/static/img/blush_long_coat_thumb.png",
-        "url": "https://us.shein.com/Womens-Elegantes-Lapel-Collar-Single-Breasted-Long-Woolen-Coat-Slim-Fit-Winter-Overcoat-Office-Work-Elegant-Chic-Vintage-Fall-Winter-Warm-Outerwear-p-578213882.html?imgRatio=3-4&detailBusinessFrom=0-1_578213882%7C0-2&src_identifier=st%3D2%60sc%3DBlush%20Wool-Blend%20Long%20Coat%60sr%3D0%60ps%3D1&src_module=search&src_tab_page_id=page_goods_detail1796353270236&mallCode=1&pageListType=4"
+        "image": "/static/img/blush_long_coat_thumb.png"
       }
     },
     "bf_main_character": {
@@ -622,8 +615,7 @@
         },
         "price_usd": 17.75,
         "orig_usd": 26.89,
-        "image": "/static/img/caramel_sequin_party_top_thumb.png",
-        "url": "https://us.shein.com/SHEIN-ICON-Women-s-Sequin-Shoulder-Cut-Short-Casual-Versatile-Daily-Wear-Top-Summer-Top-p-411972161.html"
+        "image": "/static/img/caramel_sequin_party_top_thumb.png"
       }
     }
   }

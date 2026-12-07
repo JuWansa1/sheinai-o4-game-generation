@@ -415,12 +415,12 @@ td code, .path { font-family: var(--font-mono); font-size: var(--fs-meta); color
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
 }
 
-.feishu { border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; max-width: 560px; box-shadow: var(--paper-shadow); }   /* 审批卡片预览：模拟内部 IM 消息，保持清楚的结构 */
-.feishu .hd { background: var(--ink-1); color: var(--paper); padding: 12px 16px; font-weight: 600; display: flex; justify-content: space-between; font-family: var(--font-body); }
-.feishu .hd small { opacity: .8; font-weight: 400; }
-.feishu .bd { padding: 14px 16px; background: var(--paper-2); }
-.feishu .ft { padding: 12px 16px; background: var(--paper); border-top: 1px dashed var(--rule-dot); display: flex; gap: 8px; align-items: center; }
-.draft #act .feishu + .muted { margin: var(--feishu-note-gap, 24px) 0 22px; }   /* 审批卡下面那句「演示环境…」：和卡片、下面的时间线都拉开一点。
+.im-card { border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; max-width: 560px; box-shadow: var(--paper-shadow); }   /* 审批卡片预览：模拟内部 IM 消息，保持清楚的结构 */
+.im-card .hd { background: var(--ink-1); color: var(--paper); padding: 12px 16px; font-weight: 600; display: flex; justify-content: space-between; font-family: var(--font-body); }
+.im-card .hd small { opacity: .8; font-weight: 400; }
+.im-card .bd { padding: 14px 16px; background: var(--paper-2); }
+.im-card .ft { padding: 12px 16px; background: var(--paper); border-top: 1px dashed var(--rule-dot); display: flex; gap: 8px; align-items: center; }
+.draft #act .im-card + .muted { margin: var(--im-card-note-gap, 24px) 0 22px; }   /* 审批卡下面那句「演示环境…」：和卡片、下面的时间线都拉开一点。
    选择器要写到 .draft #act 这一级，不然会被上面 .draft #act .muted 的 margin 盖掉（之前 16px 没生效就是这个原因） */
 
 .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -554,7 +554,7 @@ main:has(#txt) .chip:hover { transform: none; }
 body::before, html::after { display: none; }
 body { background: var(--glass-cream); }
 
-/* ================================================================ 背景统一：对齐公司内部协同工具（SChat）的 UI 语言
+/* ================================================================ 背景统一：对齐公司内部协同工具的 UI 语言
    纯白底 + 顶部一道很淡的蓝色光晕（只有这一处渐变）；顶栏半透明白、深色字；主色 #1456F0；
    卡片纯白 16px 圆角、淡蓝软阴影；按钮胶囊形；系统字体。橘色系只换主色，背景同样是干净的浅底。 */
 :root {
@@ -613,10 +613,10 @@ main:has(#txt) .chip.hl::before { color: var(--sc-primary); }
 .kv dd { border-bottom-color: var(--sc-line); border-bottom-style: solid; }
 .tier-tbl input { border: 1px solid #D5DDE9; border-radius: 10px; background: #fff; color: var(--sc-text); font: inherit; } .tier-tbl input:focus { border-color: var(--sc-primary); outline: none; } .fix { border-left: 4px solid #F5A524; } .fix.blocked { border-left-color: #E5484D; }
 /* 审批卡：按公司内部 IM 的消息卡片样式（白底、蓝色标题条、胶囊按钮），不写真实产品名，避免触发 G3 真实品牌扫描 */
-.feishu { border: 1px solid var(--sc-line); border-radius: 14px; box-shadow: var(--ui-shadow); background: #fff; }
-.feishu .hd { background: var(--sc-primary); color: #fff; align-items: center; gap: 8px; }
-.feishu .hd .im-dot { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #fff; color: var(--sc-primary); font-size: 10.5px; font-weight: 800; margin-right: 8px; }
-.feishu .bd, .feishu .ft { background: #fff; }
-.feishu .ft { border-top: 1px solid var(--sc-line); }
-.feishu .hd { justify-content: flex-start; } .feishu .hd small { margin-left: auto; }
+.im-card { border: 1px solid var(--sc-line); border-radius: 14px; box-shadow: var(--ui-shadow); background: #fff; }
+.im-card .hd { background: var(--sc-primary); color: #fff; align-items: center; gap: 8px; }
+.im-card .hd .im-dot { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #fff; color: var(--sc-primary); font-size: 10.5px; font-weight: 800; margin-right: 8px; }
+.im-card .bd, .im-card .ft { background: #fff; }
+.im-card .ft { border-top: 1px solid var(--sc-line); }
+.im-card .hd { justify-content: flex-start; } .im-card .hd small { margin-left: auto; }
 .act-id { display: inline-block; margin-left: 12px; vertical-align: middle; font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--sc-sub); background: var(--sc-bg); border: 1px solid var(--sc-line); border-radius: 6px; padding: 5px 8px; letter-spacing: 0; }

@@ -67,7 +67,7 @@ EXTRACT_SYSTEM = """你是大促活动配置系统里的“槽位抽取器”，
 DIRECTIONS_SYSTEM = """你是大促互动玩法策划。根据运营的一句话需求，从下面固定的方向库里挑 3 个最合适的方向，按推荐顺序排列。
 只能用库里的 id，不能自创新玩法、不能改名、不能合并。方向库：
 - persona：黑五购物人格测试（quiz：6 道情景题→人格角色卡→开盒抽奖）
-- redflags：3 Red Flags 购物雷区测试（quiz：TikTok red flag 滤镜同款，6 道题→3 个轻松好笑、有被说中感的购物 red flag→开盒抽奖）
+- redflags：3 Red Flags 购物雷区测试（quiz：社交平台上流行的 red flag 滤镜同款，6 道题→3 个轻松好笑、有被说中感的购物 red flag→开盒抽奖）
 - wheel：幸运转盘
 - scratch：刮刮卡
 - checkin：连续签到
@@ -601,7 +601,7 @@ class Pipeline(object):
             "chances_reset": "daily" if cfg["limits"]["reset_period"] == "daily" else "whole event",
             "win_cap": cfg["limits"]["per_user_wins"] if cfg["limits"]["per_user_wins"] is not None else "unlimited",
             "gameplay_rules": {k: v for k, v in (cfg.get("gameplay_rules") or {}).items() if k != "quiz_bank"},
-            "quiz_theme": ("3 Red Flags: modeled on TikTok's red flag filter, reveals 3 light, relatable shopping habits that feel too accurate. Playful, never insulting; "
+            "quiz_theme": ("3 Red Flags: modeled on the popular social-media red flag filter, reveals 3 light, relatable shopping habits that feel too accurate. Playful, never insulting; "
                            "share_text must contain the literal placeholder {persona}")
             if (cfg.get("gameplay_rules") or {}).get("quiz_bank") == offline.QUIZ_BANKS["redflags"] else None,
             "tiers": [{"prize_id": t["prize_id"], "reward": t["reward"], "label_en": ck.reward_label_en(t["reward"]),

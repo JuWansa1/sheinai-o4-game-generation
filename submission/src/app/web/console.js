@@ -476,7 +476,7 @@
     }
     if (d.state === "pending_approval") {
       var c = (d.approval || {}).card || {};
-      el.innerHTML = "<h2>等待审批</h2>" + '<div class="feishu"><div class="hd"><span class="im-dot">IM</span>审批 · ' + esc(c.title || "活动变更待审批") + "<small>" + esc(c.channel || "") + '</small></div><div class="bd"><dl class="kv">' +
+      el.innerHTML = "<h2>等待审批</h2>" + '<div class="im-card"><div class="hd"><span class="im-dot">IM</span>审批 · ' + esc(c.title || "活动变更待审批") + "<small>" + esc("内部 IM（演示，未真实对接）") + '</small></div><div class="bd"><dl class="kv">' +
         "<dt>活动</dt><dd>" + esc(cfg ? actName(cfg) : c.activity_id) + (cfg ? '<div class="muted small">' + esc(c.activity_id) + "</div>" : "") + "</dd><dt>类型</dt><dd>" + esc(KIND[c.kind] || c.kind) + "</dd><dt>需求原文</dt><dd>" + esc(c.text) + "</dd>" +
         "<dt>需要审批的原因</dt><dd>" + (c.reasons || []).map(esc).join("<br>") + "</dd>" +
         "<dt>关键改动</dt><dd>" + ((c.changes || []).length ? c.changes.slice(0, 6).map(function (x) { return '<span class="path">' + esc(x.path) + "</span>：" + short(x.before) + " → <b>" + short(x.after) + "</b>"; }).join("<br>") + (c.changes.length > 6 ? "<br>…共 " + c.changes.length + " 处" : "") : "新建整场活动") + "</dd>" +
