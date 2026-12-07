@@ -336,6 +336,11 @@ GP_EN = {"wheel": ("Lucky Wheel", "Spin now"), "scratch": ("Scratch Card", "Scra
          "calendar": ("Countdown Calendar", "Open today's door"), "assist": ("Friend Boost", "Invite friends")}
 GP_ZH = {"wheel": ("幸运转盘", "立即转一转"), "scratch": ("刮刮卡", "立即刮奖"), "checkin": ("签到有礼", "今日签到"), "group_buy": ("拼团开奖", "发起拼团"),
          "quiz": ("穿搭测试", "开始测试"), "mystery_box": ("惊喜盲盒", "开一个盲盒"), "calendar": ("倒数日历", "打开今天的格子"), "assist": ("好友助力", "邀请好友助力")}
+GP_ES = {"wheel": ("Ruleta de la suerte", "Girar ahora"), "scratch": ("Raspa y gana", "Raspar ahora"), "checkin": ("Premios por registro", "Registrarme"),
+         "group_buy": ("Sorteo en grupo", "Crear un grupo"), "quiz": ("Test de estilo", "Empezar el test"), "mystery_box": ("Caja sorpresa", "Abrir una caja"),
+         "calendar": ("Calendario de cuenta regresiva", "Abrir la casilla de hoy"), "assist": ("Ayuda de amigos", "Invitar amigos")}
+EVENT_ES = {"New Year Countdown": "Cuenta regresiva de Año Nuevo", "Year-End Sale": "Rebajas de fin de año", "Anniversary Sale": "Aniversario",
+            "Member Day": "Día de miembros", "Back to School": "Regreso a clases", "Mid-Year Clearance": "Liquidación de mitad de año"}
 PALETTES = {"warm": ("#B3261E", "#F6B93B", "#FFF3E0", "#1B1B1B"), "calm": ("#1F3A34", "#C9A227", "#F5F0E6", "#1B1B1B"),
             "default": ("#111111", "#F2C94C", "#FFF6DA", "#161616")}
 
@@ -373,14 +378,26 @@ def copy_for(cfg):
     if redflags:
         zh["title"] = "%s 3 Red Flags 测试" % ev_zh
         zh["cta"] = "测出我的 red flags"
+    ev_es = EVENT_ES.get(ev_en, ev_en)
+    gp_es = GP_ES.get(g, ("Sorteo", ""))[0]
+    es = {"title": "%s · %s" % (ev_es, gp_es) if ev_es else gp_es,
+          "subtitle": "%d oportunidad%s por persona%s. Premio mayor: %s." % (n, "" if n == 1 else "es", " al día" if daily else "", ck.reward_label_es(top)),
+          "cta": GP_ES.get(g, ("", "Jugar ahora"))[1],
+          "rules": "%d oportunidad%s por persona%s. %s. Las probabilidades están en la página de reglas." % (
+              n, "" if n == 1 else "es", " al día" if daily else " durante todo el evento",
+              "Sin límite de premios por persona" if wins is None else "Hasta %d premio%s por persona" % (wins, "" if wins == 1 else "s")),
+          "how_to_use": "Los cupones llegan a Cuenta > Cupones y se aplican al pagar cuando tu pedido alcanza el mínimo." if has_coupon
+          else "Tu premio se añade a tu cuenta al instante.",
+          "share_text": "¡Juega conmigo en %s!" % ("%s · %s" % (ev_es, gp_es) if ev_es else gp_es)}
     copy_, no_prize, names = {}, {}, {}
     for loc in cfg["locales"]:
-        zh_like = loc.split("-")[0] == "zh"
-        copy_[loc] = dict(zh if zh_like else en)
-        no_prize[loc] = "这次没有中奖，谢谢参与！你的下一次机会还在。" if zh_like else "Not this time. Thanks for playing!"
+        base = loc.split("-")[0]
+        copy_[loc] = dict(zh if base == "zh" else es if base == "es" else en)
+        no_prize[loc] = ("这次没有中奖，谢谢参与！你的下一次机会还在。" if base == "zh" else
+                         "Esta vez no hubo suerte. ¡Gracias por jugar!" if base == "es" else "Not this time. Thanks for playing!")
+    label = {"zh": ck.reward_label_zh, "es": ck.reward_label_es}
     for t in cfg["tiers"]:
-        names[t["prize_id"]] = {loc: (ck.reward_label_zh(t["reward"]) if loc.startswith("zh") else ck.reward_label_en(t["reward"]))
-                                for loc in cfg["locales"]}
+        names[t["prize_id"]] = {loc: label.get(loc.split("-")[0], ck.reward_label_en)(t["reward"]) for loc in cfg["locales"]}
     style = meta.get("style_hint") or ""
     pal = PALETTES["warm"] if any(k in style for k in ("热烈", "热情", "活力", "喜庆")) else (
         PALETTES["calm"] if any(k in style for k in ("稳重", "高级", "沉稳")) else PALETTES["default"])

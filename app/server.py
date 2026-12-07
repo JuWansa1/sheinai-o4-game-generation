@@ -17,7 +17,7 @@ from .ai.llm import LLM, load_env_file
 from .ai.pipeline import Pipeline
 from .core import configkit as ck
 from .core.engine import Engine
-from .core.sites import ALLOWED_CURRENCIES
+from .core.sites import ALLOWED_CURRENCIES, ALLOWED_LOCALES
 from .seed import demo_config, extra_demo_configs
 from .store import Store, now_iso
 
@@ -415,6 +415,7 @@ class Handler(BaseHTTPRequestHandler):
             status, issues, questions, regions = pl.precheck(box["slots"])
             return self.send_json(200, {"session": sid, "slots": box["slots"], "directions": dirs,
                                         "currency": pl.currency_choice(text, box["slots"], regions),
+                                        "locale": pl.locale_choice(box["slots"], regions),
                                         "precheck": {"status": status, "issues": issues, "questions": questions}})
         if p == "/api/console/create":
             sess = app.sessions.get(body.get("session") or "")
@@ -426,6 +427,14 @@ class Handler(BaseHTTPRequestHandler):
             if currency not in ALLOWED_CURRENCIES:
                 return self.send_json(400, {"error": "currency_required",
                                             "message": "请先在“我听懂的”里选择币种（网站支持的 %d 种之一）" % len(ALLOWED_CURRENCIES)})
+            # 页面语言：测试导购的题库自带中英文，不受限；其他玩法必须选网站页面已支持的语言
+            gp = body.get("gameplay") or ((sess or {}).get("slots") or {}).get("gameplay") or "quiz"  # 没说玩法时 build_config 默认测试导购
+            locale = None
+            if gp != "quiz":
+                locale = str(body.get("locale") or "").strip().lower()
+                if locale not in ALLOWED_LOCALES:
+                    return self.send_json(400, {"error": "locale_required",
+                                                "message": "请先在“我听懂的”里选择页面语言（目前支持：%s）" % "、".join(ALLOWED_LOCALES)})
             slots = None
             pre_calls = []
             if sess and not body.get("answers"):
@@ -437,7 +446,7 @@ class Handler(BaseHTTPRequestHandler):
                     slots["quiz_bank"] = body["bank"]
             if body.get("answers"):
                 text = text + "\n运营补充：" + body["answers"].strip()
-            res = pl.create(text, budget=budget, slots=slots, currency=currency)
+            res = pl.create(text, budget=budget, slots=slots, currency=currency, locale=locale)
             res["calls"] = pre_calls + res.get("calls", [])
             d = app.store.add_draft("create", text, res)
             return self.send_json(200, self.draft_view(d))
