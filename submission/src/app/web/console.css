@@ -550,3 +550,6 @@ main:has(#txt) .chip:hover { transform: none; }
 .fix-actions .hint { margin-right: auto; color: var(--muted); font-size: 13px; }
 .split-note { margin-top: 6px; color: var(--sub); font-size: 13.5px; }
 .split-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; } .split-bar b { margin-right: 6px; }
+/* 背景统一成一块纯色（跟着色系走的浅底色），去掉书架/毛玻璃那几层渐变 */
+body::before, html::after { display: none; }
+body { background: var(--glass-cream); }
