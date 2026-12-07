@@ -27,7 +27,8 @@
       rule1: "{n} draws per person {per}.", rule2: "Every draw is decided by our server using the odds above.",
       rule3: "When a prize runs out, a draw that would have won it wins nothing. We never swap in a different prize.",
       rule4: "Sharing is optional and never earns extra draws.", myBoxes: "My draws", noneYet: "No draws yet.", emptyR: "No prize",
-      drawNo: "Draw #{n} · decided by our server at {time}"
+      drawNo: "Draw #{n} · decided by our server at {time}",
+      loginTitle: "Log in to play", loginBody: "Prizes go to your account and apply at checkout."
     },
     zh: {
       odds: "每次中奖概率 {p}", chancesDaily: "今天还剩 {n} / {t} 次机会", chancesEvent: "还剩 {n} / {t} 次机会",
@@ -42,7 +43,8 @@
       rule1: "每人{per} {n} 次机会。", rule2: "每次结果都由服务器按上面的概率决定。",
       rule3: "某个奖品发完后，再抽到它就算未中奖，不会换成别的奖品。",
       rule4: "分享完全自愿，不会获得额外次数。", myBoxes: "我的记录", noneYet: "还没抽过", emptyR: "未中",
-      drawNo: "第 {n} 次 · {time} 由服务器开奖"
+      drawNo: "第 {n} 次 · {time} 由服务器开奖",
+      loginTitle: "登录后参与", loginBody: "奖品会存进你的账户，结账时直接可用。"
     },
     es: {
       odds: "{p} de probabilidad por intento", chancesDaily: "Te quedan {n} de {t} intentos hoy", chancesEvent: "Te quedan {n} de {t} intentos",
@@ -57,7 +59,8 @@
       rule1: "{n} intentos por persona {per}.", rule2: "Cada resultado lo decide nuestro servidor con las probabilidades de arriba.",
       rule3: "Cuando un premio se agota, el intento que lo habría ganado queda sin premio. Nunca lo cambiamos por otro.",
       rule4: "Compartir es opcional y nunca da intentos extra.", myBoxes: "Mis intentos", noneYet: "Aún no hay intentos.", emptyR: "Sin premio",
-      drawNo: "Intento #{n} · decidido por nuestro servidor a las {time}"
+      drawNo: "Intento #{n} · decidido por nuestro servidor a las {time}",
+      loginTitle: "Inicia sesión para jugar", loginBody: "Los premios van a tu cuenta y se aplican al pagar."
     }
   };
 
@@ -432,7 +435,7 @@
     var ev = eventName() || (S.act.gameplay === "quiz" ? "Mystery box" : t("deco_box"));
     var hasZh = S.act.locales.indexOf("zh") >= 0;
     return '<div class="topbar"><button type="button" class="chip dark home-link" data-act="home">' + esc(ev) + "</button><div class=\"top-actions\">" +
-      (isQuiz() && store("o4:login") ? '<span class="chip login-chip">✓ ' + esc(t("loggedIn")) + "</span>" : "") +
+      (store("o4:login") ? '<span class="chip login-chip">✓ ' + esc(t("loggedIn")) + "</span>" : "") +
       (hasZh ? '<button class="iconbtn" data-act="lang" aria-label="Switch language">' + (S.lang === "zh" ? "EN" : "中") + "</button>" : "") +
       '<button class="iconbtn" data-act="rules" aria-label="' + esc(t("rules")) + '">ⓘ</button></div></div>';
   }
@@ -746,12 +749,20 @@
     var inp = document.getElementById("loginId"), name = inp && inp.value.trim();
     store("o4:login", { name: name || "demo", at: new Date().toISOString() });
     toast(t("loggedIn"));
-    closeModal(); openBoxModal();
+    var next = S.afterLogin || openBoxModal;
+    S.afterLogin = null;
+    closeModal();
+    if (hasStage()) { renderAfter(); setTimeout(next, 60); } else next();
+  }
+  // 每种玩法参与前都要先登录（演示登录）；登录后接着做刚才那一步
+  function needLogin(next) {
+    if (store("o4:login")) return false;
+    S.afterLogin = next; showLogin(); return true;
   }
 
   function openBoxModal() {
     if (S.busy) return;
-    if (isQuiz() && !store("o4:login")) return showLogin();
+    if (needLogin(openBoxModal)) return;
     var n = remaining();
     if (n <= 0) return showNoChances();
     showModal('<button class="close" data-act="closeModal" aria-label="close">✕</button><p class="muted">' + esc(t("tapToOpen")) + '</p><button class="giftbox" id="gift" aria-label="' +
@@ -1057,6 +1068,7 @@
   }
   function wheelSpin() {
     if (S.busy || !isOpen()) return;
+    if (needLogin(wheelSpin)) return;
     if (remaining() <= 0) return showNoChances();
     var g = document.getElementById("wheel-rot");
     doDraw({
@@ -1119,6 +1131,7 @@
   }
   function doCheckin() {
     if (S.busy) return;
+    if (needLogin(doCheckin)) return;
     S.busy = true;
     var go = document.getElementById("ck-go"); if (go) go.disabled = true;
     var req = S.act.preview ? Promise.resolve({ status: 200, data: (function () { var c = ckState(); c.count += 1; c.checked_today = true; c.unlocked = c.count >= c.required; return c; })() })
@@ -1133,6 +1146,7 @@
   }
   function checkinClaim() {
     if (S.busy) return;
+    if (needLogin(checkinClaim)) return;
     if (remaining() <= 0) return showNoChances();
     doDraw({
       start: function () { var b = document.getElementById("ck-claim"); if (b) { b.disabled = true; b.textContent = t("opening"); } },
@@ -1183,6 +1197,7 @@
   }
   function calendarOpen() {
     if (S.busy) return;
+    if (needLogin(calendarOpen)) return;
     if (remaining() <= 0) return showNoChances();
     var cell = $app.querySelector(".cal-cell.today");
     doDraw({
