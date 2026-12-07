@@ -92,6 +92,6 @@ class Store(object):
                 cfg = a["versions"][a["live_version"] - 1]["config"] if a["live_version"] else {}
                 out.append({"activity_id": a["activity_id"], "live_version": a["live_version"], "versions": len(a["versions"]),
                             "gameplay": cfg.get("gameplay"), "region": cfg.get("region"),
-                            "title": ((cfg.get("copy") or {}).get(cfg.get("default_locale")) or {}).get("title"),
+                            "title": ((cfg.get("copy") or {}).get("zh") or {}).get("title") or ((cfg.get("copy") or {}).get(cfg.get("default_locale")) or {}).get("title"),
                             "time_window": cfg.get("time_window"), "updated_at": a["versions"][-1]["published_at"]})
             return sorted(out, key=lambda x: x["updated_at"], reverse=True)

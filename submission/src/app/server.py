@@ -85,6 +85,31 @@ def site_today(cfg):
     return datetime.now(tzinfo_for(tw.get("timezone"), off)).date()
 
 
+PATCHABLE = ("sites", "tiers", "start", "end", "timezone", "per_user_wins", "wins_unlimited", "per_user_draws", "draws_scope")
+
+
+def merge_slots(slots, patch):
+    out = json.loads(json.dumps(slots))
+    for k in PATCHABLE:
+        if k in patch:
+            out[k] = patch[k]
+    if "tiers" in patch:
+        out["tier_count"] = len(patch["tiers"] or [])
+        out["tier_order"] = "explicit"
+    return out
+
+
+def parse_view(pl, sid, sess):
+    from .core.sites import SITES
+    status, issues, questions, regions = pl.precheck(sess["slots"])
+    sites = [{"region": r, "name_zh": v[0], "currency": v[2], "timezone": v[5]} for r, v in sorted(SITES.items())
+             if v[2] in ALLOWED_CURRENCIES]
+    return {"session": sid, "slots": sess["slots"], "directions": sess.get("dirs") or [],
+            "currency": pl.currency_choice(sess["text"], sess["slots"], regions),
+            "precheck": {"status": status, "issues": issues, "questions": questions},
+            "sites": sites}
+
+
 class App(object):
     def __init__(self, data_dir):
         load_env_file()
@@ -411,11 +436,15 @@ class Handler(BaseHTTPRequestHandler):
             if "error" in box:
                 return self.send_json(503, {"error": "ai_unavailable", "message": "AI 服务暂时不可用：%s。发奖服务和已上线活动不受影响。" % box["error"]})
             sid = uuid.uuid4().hex[:10]
-            app.sessions[sid] = {"text": text, "slots": box["slots"], "calls": calls + dcalls}
-            status, issues, questions, regions = pl.precheck(box["slots"])
-            return self.send_json(200, {"session": sid, "slots": box["slots"], "directions": dirs,
-                                        "currency": pl.currency_choice(text, box["slots"], regions),
-                                        "precheck": {"status": status, "issues": issues, "questions": questions}})
+            app.sessions[sid] = {"text": text, "slots": box["slots"], "calls": calls + dcalls, "dirs": dirs}
+            return self.send_json(200, parse_view(pl, sid, app.sessions[sid]))
+        if p == "/api/console/recheck":
+            # 运营在"补全信息"里直接改字段（站点、奖品、时间、中奖上限），不用回头重写整句需求
+            sess = app.sessions.get(body.get("session") or "")
+            if not sess:
+                return self.send_json(400, {"error": "session_expired", "message": "解析结果已过期，请重新点一次“解析需求”"})
+            sess["slots"] = merge_slots(sess["slots"], body.get("patch") or {})
+            return self.send_json(200, parse_view(pl, body["session"], sess))
         if p == "/api/console/create":
             sess = app.sessions.get(body.get("session") or "")
             text = (body.get("text") or (sess or {}).get("text") or "").strip()
@@ -435,6 +464,8 @@ class Handler(BaseHTTPRequestHandler):
                     slots["gameplay"] = body["gameplay"]
                 if body.get("bank"):
                     slots["quiz_bank"] = body["bank"]
+                if body.get("patch"):   # 一句话点名多个站点时，按站点拆成多场：每场带自己的站点
+                    slots = merge_slots(slots, body["patch"])
             if body.get("answers"):
                 text = text + "\n运营补充：" + body["answers"].strip()
             res = pl.create(text, budget=budget, slots=slots, currency=currency)
@@ -529,7 +560,7 @@ class Handler(BaseHTTPRequestHandler):
             if risk.get("approval"):
                 card = {"title": "活动变更待审批", "activity_id": cfg["activity_id"], "kind": d["kind"], "text": d["text"],
                         "reasons": risk.get("reasons"), "changes": ck.scored_changes(res.get("changes") or [])[:20],
-                        "cost": ck.cost_estimate(cfg), "submitted_at": now_iso(), "channel": "飞书（演示，未真实对接）"}
+                        "cost": ck.cost_estimate(cfg), "submitted_at": now_iso(), "channel": "内部 IM（演示，未真实对接）"}
                 app.store.update_draft(did, state="pending_approval", approval={"card": card, "decision": None},
                                        event="运营二次确认，提交审批")
                 return self.send_json(200, self.draft_view(app.store.draft(did)))

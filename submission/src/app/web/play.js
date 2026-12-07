@@ -30,19 +30,19 @@
       drawNo: "Draw #{n} · decided by our server at {time}"
     },
     zh: {
-      odds: "每次 {p} 中奖概率", chancesDaily: "今天还剩 {n} / {t} 次机会", chancesEvent: "还剩 {n} / {t} 次机会",
+      odds: "每次中奖概率 {p}", chancesDaily: "今天还剩 {n} / {t} 次机会", chancesEvent: "还剩 {n} / {t} 次机会",
       noneDaily: "今天的机会用完了，明天零点（{tz}）刷新。", noneEvent: "本场活动的机会已经用完。",
-      notStartedBody: "将在 {start}（{tz}）开放。", soldOutBody: "活动还能玩，只是已经不会再抽到奖品。",
+      notStartedBody: "{start}（{tz}）开始。", soldOutBody: "奖品已经发完了，还能继续玩，但不会再中奖。",
       opening: "开奖中…", empty: "这次没中", openAnother: "再来一次（还剩 {n} 次）",
       backTomorrow: "明天零点（{tz}）会有新的机会。", allUsed: "这是你本场最后一次机会。",
-      winCapNote: "你在本场已经中过奖了，之后的抽奖不会再有奖品，玩着开心就好。", capReached: "你在本场已经中过奖了，之后的抽奖只是图个开心。",
-      netErrBody: "暂时无法确认结果，但不会有任何损失：如果已经开奖，结果已保存在你的账户里。重试不会多扣次数。",
-      serverErrBody: "我们这边出了点问题。重试是安全的，不会多扣次数。",
-      noChancesTitle: "机会用完了", pending: "你上一次抽奖没有完成。", recovered: "找到了，这是你之前那次抽奖的结果。",
+      winCapNote: "你这场已经中过奖了，再抽不会中奖，可以随便玩玩。", capReached: "你这场已经中过奖了，再抽不会中奖。",
+      netErrBody: "暂时拿不到结果，别担心：如果已经开奖，结果会存在你的账户里。重试不会多扣次数。",
+      serverErrBody: "系统出了点问题，请重试，不会多扣次数。",
+      noChancesTitle: "机会用完了", pending: "你上一次抽奖没有完成。", recovered: "这是你上次抽奖的结果。",
       rule1: "每人{per} {n} 次机会。", rule2: "每次结果都由服务器按上面的概率决定。",
-      rule3: "某档奖品发完后，原本会抽中它的那次记为未中奖，不会改发其他奖品。",
-      rule4: "分享完全自愿，不会获得额外次数。", myBoxes: "我的抽奖记录", noneYet: "还没有抽过。", emptyR: "未中",
-      drawNo: "第 {n} 次 · 由服务器于 {time} 判定"
+      rule3: "某个奖品发完后，再抽到它就算未中奖，不会换成别的奖品。",
+      rule4: "分享完全自愿，不会获得额外次数。", myBoxes: "我的记录", noneYet: "还没抽过", emptyR: "未中",
+      drawNo: "第 {n} 次 · {time} 由服务器开奖"
     }
   };
 
@@ -91,53 +91,57 @@
       loginTitle: "Log in to open your box", loginBody: "Prizes go to your account and apply at checkout.", loginField: "Phone or email",
       loginBtn: "Confirm login", loginLater: "Not now", loginNote: "Demo: not connected to a real account system. Tapping confirm counts as logged in.", loggedIn: "Logged in",
       unavailable: "This activity isn't available right now.", reload: "Reload",
-      generic: "Preview of a {g} activity, shown with the generic box page."
+      generic: "Preview of a {g} activity, shown with the generic box page.",
+      deco_quiz: "Shopper type", deco_mystery_box: "Surprise", deco_wheel: "Spin", deco_checkin: "Check-in", deco_calendar: "Countdown",
+      deco_box: "Mystery box", deco_draw: "Prize draw", deco_drop: "Drop {y}", deco_limited: "Limited"
     },
     zh: {
-      rules: "规则与概率", how1: "6 道二选一", how2: "拿到你的人格卡", how3: "开一个盲盒",
-      prizesTitle: "测完就能开盲盒", prizesTitleGeneric: "开盲盒赢好礼",
-      left: "剩 <b>{n}</b> / {t}", gone: "已抢光", odds: "每次开盒 {p} 概率",
+      rules: "规则与概率", how1: "6 道二选一", how2: "生成你的购物人格卡", how3: "开一个盲盒",
+      prizesTitle: "测完就能开盲盒", prizesTitleGeneric: "开盲盒抽奖品",
+      left: "剩 <b>{n}</b> / {t}", gone: "已抢光", odds: "每次中奖概率 {p}",
       chancesDaily: "今天还剩 {n} / {t} 次开盒机会", chancesEvent: "还剩 {n} / {t} 次开盒机会",
       noneDaily: "今天的机会用完了，明天零点（{tz}）刷新。", noneEvent: "本场活动的开盒机会已经用完。",
       start: "开始测试", seeCard: "查看我的人格卡", openBox: "开一个盲盒",
-      notStarted: "{when}开始", notStartedBody: "测试和开盒将在 {start}（{tz}）开放。",
-      ended: "活动已结束", endedBody: "谢谢参与！你的人格卡仍然可以分享。",
-      soldOut: "奖品已全部发完", soldOutBody: "测试还能玩，也一样有趣；只是盲盒里已经不会再有奖品。",
-      computing: "正在读取你的购物车能量…", you: "你是", rarity: "目前 {p}% 的玩家是这一型", rarityNew: "{t} 种购物人格之一",
-      a_speed: "手速", a_deal: "好价雷达", a_trend: "潮流嗅觉", a_disc: "购物车自律",
-      roastLabel: "购物数据梗", item: "你的本命装备", fictional: "虚构商品 · 美元价",
-      savePoster: "保存海报", share: "分享", retake: "再测一次", collection: "已解锁的购物人格：{n} / {t}",
-      tapToOpen: "点一下盲盒打开", opening: "正在开盒…", youGot: "恭喜获得", howToUse: "怎么用",
-      empty: "空盒子", emptyRel: "测测你和 TA 的人格卡关系", invite: "邀请 TA 来测", cardKept: "你的人格卡还在，随时可以分享。", openAnother: "再开一个（还剩 {n} 次）",
+      notStarted: "{when}开始", notStartedBody: "{start}（{tz}）开始，到时就能测试和开盒。",
+      ended: "活动已结束", endedBody: "感谢参与！你的人格卡还可以继续分享。",
+      soldOut: "奖品已全部发完", soldOutBody: "奖品已经发完了。测试还能玩，但盲盒不会再开出奖品。",
+      computing: "正在生成你的结果…", you: "你是", rarity: "目前有 {p}% 的人和你同一型", rarityNew: "{t} 种购物人格之一",
+      a_speed: "手速", a_deal: "比价能力", a_trend: "潮流敏感度", a_disc: "克制力",
+      roastLabel: "购物习惯吐槽", item: "最适合你的单品", fictional: "虚构商品 · 美元价",
+      savePoster: "保存海报", share: "分享", retake: "再测一次", collection: "已收集的购物人格：{n} / {t}",
+      tapToOpen: "点击打开盲盒", opening: "正在开盒…", youGot: "恭喜获得", howToUse: "使用方法",
+      empty: "这次没中", emptyRel: "看看你和朋友是什么组合", invite: "邀请朋友来测", cardKept: "你的人格卡还在，随时可以分享。", openAnother: "再开一个（还剩 {n} 次）",
       backTomorrow: "明天零点（{tz}）会有新的开盒机会。", allUsed: "这是你本场最后一次开盒机会。",
       done: "好的", shareCard: "分享我的人格卡",
-      winCapNote: "你在本场已经中过奖了，之后的盲盒不会再有奖品，开着玩没问题。",
-      capReached: "你在本场已经中过奖了，之后开盒只是图个开心。",
-      tierGone: "这次本来是「{prize}」，但刚好发完了。我们不会偷偷换成别的奖品。",
-      netErr: "网络开小差了", netErrBody: "暂时无法确认结果，但不会有任何损失：如果盒子已经打开，结果已保存在你的账户里。重试不会多扣次数。",
-      serverErr: "服务器打了个喷嚏", serverErrBody: "我们这边出了点问题。重试是安全的，不会多扣次数。",
+      winCapNote: "你这场已经中过奖了，之后开盲盒不会再中奖，可以随便玩玩。",
+      capReached: "你这场已经中过奖了，再开盲盒不会中奖。",
+      tierGone: "这次抽到的是「{prize}」，但它刚好发完了，按规则算未中奖，不会换成别的奖品。",
+      netErr: "网络连接失败", netErrBody: "暂时拿不到结果，别担心：如果盒子已经打开，结果会存在你的账户里。重试不会多扣次数。",
+      serverErr: "系统出错了", serverErrBody: "系统出了点问题，请重试，不会多扣次数。",
       retry: "重试", later: "稍后", noChancesTitle: "开盒机会用完了",
       pending: "你上一次开盒没有完成。", pendingBtn: "查看结果",
-      recovered: "找到了，这是你之前打开的那个盒子。",
+      recovered: "这是你上次开盒的结果。",
       preview: "预览模式：结果为模拟，不消耗真实库存。",
-      friend: "你的朋友是「{name}」。你是哪种购物人格？",
-      friendRel: "你的朋友是「{name}」。测完就能解锁你们俩的关系卡。", relWith: "你 × 「{name}」",
-      relSendBack: "发回给 TA", relAlbum: "已解锁的购物关系：{n} / {t}", relFull: "关系图鉴已集满！你的人格卡获得金色卡框。",
-      relShareText: "我们是「{rel}」！来看看我们的关系卡：", relHint: "分享你的人格卡，朋友测完后，你们俩都会解锁一张关系卡。",
+      friend: "你的朋友测出来是「{name}」，你呢？",
+      friendRel: "你的朋友测出来是「{name}」。你测完后，就能看到你们俩的组合卡。", relWith: "你 × 「{name}」",
+      relSendBack: "发给朋友", relAlbum: "已收集的购物组合：{n} / {t}", relFull: "组合全部集齐了！你的人格卡换上了金色边框。",
+      relShareText: "我们是「{rel}」组合，来看看：", relHint: "把人格卡发给朋友，等对方测完，你们俩都能拿到一张组合卡。",
       colPrize: "奖品", colOdds: "概率", colTotal: "总量", colLeft: "剩余", noPrize: "未中奖", prizePool: "本场奖品共 {total} 份，还剩 {left} 份",
-      perDaily: "每天（{tz} 零点刷新）", perEvent: "整场活动",
+      perDaily: "每天（按{tz}零点刷新）", perEvent: "整场活动",
       rule1: "每人{per} {n} 次开盒机会。", ruleWins: "每人整场最多中奖 {w} 次。", ruleUnlimited: "不限每人中奖次数。",
       rule2: "每次开盒的结果都由服务器按上面的概率决定，测试答案不影响概率。",
-      rule3: "某档奖品发完后，原本会开出它的盒子为空盒，不会改发其他奖品。",
+      rule3: "某个奖品发完后，再开到它就算空盒，不会换成别的奖品。",
       rule4: "分享完全自愿，不会获得额外的开盒机会。", rule5: "活动时间：{start} 至 {end}（{tz}）。",
-      myBoxes: "我的开盒记录", noneYet: "还没有开过盒子。", won: "获得", emptyR: "空盒",
+      myBoxes: "我的记录", noneYet: "还没开过", won: "获得", emptyR: "空盒",
       copied: "链接已复制，发给朋友吧！", posterTitle: "你的海报", posterHint: "长按图片或点“下载”保存。",
       download: "下载", footer: "本演示中的品牌、商品和奖品均为虚构。",
-      drawNo: "第 {n} 次开盒 · 由服务器于 {time} 判定", sharePrompt: "你觉得谁是你的反面人格？", sharePromptLink: "发给 TA 测测 →",
+      drawNo: "第 {n} 次 · {time} 由服务器开奖", sharePrompt: "你觉得哪个朋友和你完全相反？", sharePromptLink: "发给对方测一测 →",
       loginTitle: "登录后开盒", loginBody: "奖品会存进你的账户，结账时直接可用。", loginField: "手机号或邮箱",
       loginBtn: "确认登录", loginLater: "稍后再说", loginNote: "演示：未接入真实账号系统，点击确认即视为已登录。", loggedIn: "已登录",
       unavailable: "这个活动暂时无法访问。", reload: "重新加载",
-      generic: "这是一个「{g}」活动的预览，使用通用开盒页展示。"
+      generic: "这是「{g}」活动的预览，先用通用的开盒页面展示。",
+      deco_quiz: "人格", deco_mystery_box: "惊喜", deco_wheel: "转盘", deco_checkin: "签到", deco_calendar: "倒计时",
+      deco_box: "盲盒", deco_draw: "抽奖", deco_drop: "{y} 限定", deco_limited: "限时"
     }
   };
 
@@ -193,12 +197,84 @@
     if (tr.display && tr.display.emoji) return tr.display.emoji;
     return { coupon: "🎟️", free_shipping: "📦", points: "⭐", product: "🛍️", gift: "🎁" }[(tr.reward || {}).type] || "🎁";
   }
+
+  // ------------------------------------------------------------------ icons
+  // 页面上不再显示 emoji，统一换成一套线描图标（复古版画风：圆头描边，颜色跟 currentColor 走，所有配色都能用）。
+  // 活动配置 / 题库里给的 emoji 不改，只在渲染时按意思映射成图标；没映射到的一律用四角星，换别的模板也不会空着。
+  var ICONS = {
+    spark: "M12 3c.6 5.2 2.8 8.4 9 9-6.2.6-8.4 3.8-9 9-.6-5.2-2.8-8.4-9-9 6.2-.6 8.4-3.8 9-9z",
+    gift: "M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C10.5 4.5 6.5 4.5 7.5 7.2 8 8 12 8 12 8zM12 8c1.5-3.5 5.5-3.5 4.5-.8C16 8 12 8 12 8z",
+    ticket: "M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14.5 7v2M14.5 11v2M14.5 15v2",
+    parcel: "M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9M7.5 5.3l9 4.5",
+    star: "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z",
+    gem: "M6.5 4h11L21 9l-9 11L3 9zM3 9h18M9.5 4 12 9l2.5-5M12 9v11",
+    bag: "M5 8h14l-1 13H6zM9 8V6.5a3 3 0 0 1 6 0V8",
+    cart: "M3 4h2.2l2.3 11h10.8L20.5 8H6.2M9 19.5h.01M17 19.5h.01",
+    lock: "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5",
+    eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+    clock: "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2",
+    hourglass: "M6 3h12M6 21h12M7 3c0 4.5 5 5.5 5 9s-5 4.5-5 9M17 3c0 4.5-5 5.5-5 9s5 4.5 5 9",
+    flag: "M5 21V4M5 4h12l-2.5 4L17 12H5",
+    mail: "M3 6h18v12H3zM3 6l9 7 9-7",
+    refresh: "M19.5 9A8 8 0 0 0 5 7.5M4.5 3.5v4h4M4.5 15A8 8 0 0 0 19 16.5M19.5 20.5v-4h-4",
+    question: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5M12 17v.01",
+    idcard: "M3 5h18v14H3zM9 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.5 16c.5-1.8 2-2.8 3.5-2.8s3 1 3.5 2.8M15 9h3.5M15 12h3.5M15 15h2.5",
+    jar: "M8 3h8v3H8zM7 6h10a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1z",
+    wheel: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4",
+    calendar: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
+    door: "M6 21V3h12v18M3 21h18M14.5 12v.01",
+    alert: "M12 3.5 2.5 20h19zM12 10v4M12 17v.01",
+    signal: "M5 12.5a10 10 0 0 1 14 0M8 15.5a5.5 5.5 0 0 1 8 0M12 19v.01M3.5 3.5l17 17",
+    shirt: "M8 3 3 6l2 4 3-1v12h8V9l3 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z",
+    image: "M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9h.01",
+    medal: "M8 3l4 7 4-7M12 21a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 14v4",
+    crown: "M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z",
+    heart: "M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20z",
+    bolt: "M13 2 4 14h7l-1 8 9-12h-7z",
+    moon: "M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z",
+    chart: "M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6",
+    list: "M6 4h12v17H6zM9 2.5h6v3H9zM9 10h6M9 14h6M9 18h4",
+    truck: "M2 6h12v10H2zM14 9h4l3 3v4h-7M6.5 18.5h.01M17.5 18.5h.01",
+    card: "M3 6h18v12H3zM3 10h18M7 15h4",
+    tag: "M3 12V4h8l10 10-8 8zM7.5 8h.01",
+    chat: "M4 5h16v11H9l-5 4z",
+    camera: "M3 8h4l2-3h6l2 3h4v12H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+    link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+    target: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 12h.01",
+    smile: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 14.5c1.8 2 5.2 2 7 0M9 9.5v.01M15 9.5v.01"
+  };
+  // emoji → 图标名（按意思分组；同一组的 emoji 共用一个图标）。新题库里没列到的 emoji 会落到四角星
+  var EMOJI_ICON = (function () {
+    var groups = {
+      gift: "🎁", ticket: "🎟", parcel: "📦", star: "⭐", gem: "💎", bag: "🛍", cart: "🛒", lock: "🔐🔒", eye: "👀",
+      clock: "⏰🕛", hourglass: "⏳", flag: "🏁🚩", mail: "📭📬", refresh: "🔄🔁", question: "🤔🧐", idcard: "🪪", jar: "🫙",
+      wheel: "🎡", calendar: "🗓📅", door: "🚪", alert: "🤧", signal: "📡", shirt: "👕🧥🧦", image: "🖼", medal: "🏅🏆",
+      crown: "👑", heart: "💖💞❤🎀", bolt: "⚡", moon: "🌙😴", chart: "📊🧮", list: "📋🗂📎", truck: "🚚", card: "💳",
+      tag: "🏷", chat: "💬📣", camera: "📸", link: "🔗", target: "🎯", spark: "✨🌟🌈🎉",
+      smile: "🙂😇🤫👯🤝🥷🦉🧠🏃👌🖤"
+    }, m = {};
+    Object.keys(groups).forEach(function (k) { Array.from(groups[k]).forEach(function (e) { m[e] = k; }); });
+    return m;
+  })();
+  // icon(name)：返回内联 SVG 字符串，aria-hidden（旁边的文字照常给读屏用）；extra 是额外的 svg 属性（转盘里定位用）
+  function icon(name, extra) {
+    return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"' + (extra || "") + '><path d="' + (ICONS[name] || ICONS.spark) + '"/></svg>';
+  }
+  function iconName(emoji) { return EMOJI_ICON[String(emoji || "").replace(/[️‍]/g, "")] || "spark"; }
+  function iconFor(emoji, extra) { return icon(iconName(emoji), extra); }
+  function tierIcon(tr) { return iconFor(tierEmoji(tr)); }
   function noPrizeText() {
     var n = (S.act.no_prize || {}).i18n || {};
     return (n[S.lang] && n[S.lang].text) || (n[S.act.default_locale] && n[S.act.default_locale].text) || t("cardKept");
   }
   function isQuiz() { return S.act.gameplay === "quiz" && S.bank; }
   function tz() { return (S.act.time_window || {}).timezone || ""; }
+  // 给人看的时区名：中文用浏览器自带的本地化名称（如「北美东部时间」），英文和不支持时显示原始值；只用于文案，不参与计算
+  function tzLabel() {
+    if (S.lang !== "zh" || !tz()) return tz();
+    try { var p = new Intl.DateTimeFormat("zh-CN", { timeZone: tz(), timeZoneName: "longGeneric" }).formatToParts(new Date()); for (var i = 0; i < p.length; i++) if (p[i].type === "timeZoneName") return p[i].value; } catch (e) {}
+    return tz();
+  }
   function fmtTime(iso) {
     try {
       return new Date(iso).toLocaleString(S.lang === "zh" ? "zh-CN" : "en-US", { timeZone: tz() || undefined, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -279,38 +355,63 @@
   function topbar() {
     var ev = (S.act.meta && S.act.meta.event_en) || "Mystery box";
     var hasZh = S.act.locales.indexOf("zh") >= 0;
-    return '<div class="topbar"><span class="chip dark">' + esc(ev) + "</span><div class=\"top-actions\">" +
+    return '<div class="topbar"><button type="button" class="chip dark home-link" data-act="home">' + esc(ev) + "</button><div class=\"top-actions\">" +
       (isQuiz() && store("o4:login") ? '<span class="chip login-chip">✓ ' + esc(t("loggedIn")) + "</span>" : "") +
       (hasZh ? '<button class="iconbtn" data-act="lang" aria-label="Switch language">' + (S.lang === "zh" ? "EN" : "中") + "</button>" : "") +
       '<button class="iconbtn" data-act="rules" aria-label="' + esc(t("rules")) + '">ⓘ</button></div></div>';
   }
+  // 首页四周若隐若现的装饰小字：全部取自活动配置（活动名 / 站点 / 日期 / 时区 / 玩法），换活动自动跟着变；纯展示，不响应点击
+  function decoText() {
+    var a = S.act, tw = a.time_window || {}, meta = a.meta || {};
+    var ev = (S.lang === "zh" && meta.event) || meta.event_en || "";
+    var md = function (iso) {
+      try {
+        var p = {};
+        new Intl.DateTimeFormat("en-US", { timeZone: tz() || undefined, month: "2-digit", day: "2-digit" }).formatToParts(new Date(iso)).forEach(function (x) { p[x.type] = x.value; });
+        return p.month + "." + p.day;
+      } catch (e) { return ""; }
+    };
+    var year = (tw.start || "").slice(0, 4);
+    var side = function (k) { var l = t(k); return "(" + esc(l === k ? a.gameplay : l) + ")"; };
+    return '<div class="deco" aria-hidden="true">' +
+      '<div class="deco-top"><span>' + esc(ev) + "</span><span>" + esc(a.region || "") + "</span><span>" + esc(year) + "</span></div>" +
+      '<div class="deco-left">' + side("deco_" + a.gameplay) + "</div>" +
+      '<div class="deco-right">' + side(STAGED[a.gameplay] ? "deco_draw" : "deco_box") + "</div>" +
+      '<div class="deco-bl">' + esc(tw.start ? md(tw.start) + " — " + md(tw.end) : "") + "<br>" + esc(tz().split("/").join(" / ")) + "</div>" +
+      '<div class="deco-br">' + esc(t("deco_drop", { y: year })) + "<br>" + esc(t("deco_limited")) + "</div></div>";
+  }
   function chancesLine() {
     var n = remaining(), total = S.act.limits.per_user_draws + (S.me && S.me.bonus_granted ? Object.values(S.me.bonus_granted).reduce(function (a, b) { return a + b; }, 0) : 0);
     var daily = S.act.limits.reset_period === "daily";
-    if (n <= 0) return '<p class="chances">' + esc(daily ? t("noneDaily", { tz: tz() }) : t("noneEvent")) + "</p>";
+    if (n <= 0) return '<p class="chances">' + esc(daily ? t("noneDaily", { tz: tzLabel() }) : t("noneEvent")) + "</p>";
     var dots = "";
     for (var i = 0; i < total; i++) dots += '<span class="dot' + (i < total - n ? " used" : "") + '"></span>';
-    return '<p class="chances">' + dots + "&nbsp; " + esc(t(daily ? "chancesDaily" : "chancesEvent", { n: n, t: total })) + "</p>";
+    return '<p class="chances">' + dots + "&nbsp; " + handMark(esc(t(daily ? "chancesDaily" : "chancesEvent", { n: n, t: total }))) + "</p>";
   }
   function statusBanner() {
     var a = S.act;
-    if (a.preview) return '<div class="banner preview"><span class="emo">👀</span><div>' + esc(t("preview")) +
+    if (a.preview) return '<div class="banner preview"><span class="emo">' + icon("eye") + '</span><div>' + esc(t("preview")) +
       (a.gameplay !== "quiz" && a.gameplay !== "mystery_box" && !hasStage() ? "<br>" + esc(t("generic", { g: a.gameplay })) : "") + "</div></div>";
     if (a.status === "not_started") {
       var ms = new Date(a.time_window.start) - new Date(), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
       var when = S.lang === "zh" ? (d > 0 ? d + " 天 " : "") + h + " 小时后" : "in " + (d > 0 ? d + "d " : "") + h + "h";
-      return '<div class="banner info"><span class="emo">⏰</span><div><b>' + esc(t("notStarted", { when: when })) + "</b>" +
-        esc(t("notStartedBody", { start: fmtTime(a.time_window.start), tz: tz() })) + "</div></div>";
+      return '<div class="banner info"><span class="emo">' + icon("clock") + '</span><div><b>' + esc(t("notStarted", { when: when })) + "</b>" +
+        esc(t("notStartedBody", { start: fmtTime(a.time_window.start), tz: tzLabel() })) + "</div></div>";
     }
-    if (a.status === "ended") return '<div class="banner stop"><span class="emo">🏁</span><div><b>' + esc(t("ended")) + "</b>" + esc(t("endedBody")) + "</div></div>";
-    if (a.sold_out) return '<div class="banner warn"><span class="emo">📭</span><div><b>' + esc(t("soldOut")) + "</b>" + esc(t("soldOutBody")) + "</div></div>";
+    if (a.status === "ended") return '<div class="banner stop"><span class="emo">' + icon("flag") + '</span><div><b>' + esc(t("ended")) + "</b>" + esc(t("endedBody")) + "</div></div>";
+    if (a.sold_out) return '<div class="banner warn"><span class="emo">' + icon("mail") + '</span><div><b>' + esc(t("soldOut")) + "</b>" + esc(t("soldOutBody")) + "</div></div>";
     return "";
+  }
+  // 纯展示：把已转义文案里的数字 / 金额 / 百分比包成 <mark class="hand-mark">，CSS 画手绘圈或荧光笔。
+  // 必须传入 esc() 之后的 HTML；&amp; &#39; 这类实体原样跳过，不会被拆开
+  function handMark(html) {
+    return html.replace(/&[#\w]+;|[$€£¥]?\d+(?:[.,]\d+)*\+?%?/g, function (m) { return m.charAt(0) === "&" ? m : '<mark class="hand-mark">' + m + "</mark>"; });
   }
   function prizeList() {
     var rows = S.act.tiers.map(function (tr) {
       // 首页奖品列表只写概率；“规则与概率”里只公示全场奖品总数和剩余总数，不列各档数量
       var gone = !S.act.preview && tr.remaining <= 0;
-      return '<div class="prize' + (gone ? " gone" : "") + '"><div class="pe">' + tierEmoji(tr) + '</div><div><div class="pn">' + esc(tierName(tr)) +
+      return '<div class="prize' + (gone ? " gone" : "") + '"><div class="pe">' + tierIcon(tr) + '</div><div><div class="pn">' + handMark(esc(tierName(tr))) +
         (gone ? '<span class="tag">' + esc(t("gone")) + "</span>" : "") + '</div><div class="ps">' + esc(t("odds", { p: pct(tr.probability) })) +
         "</div></div></div>";
     }).join("");
@@ -319,7 +420,7 @@
   }
   function pendingBanner() {
     if (S.act.preview || !store(key("pending"))) return "";
-    return '<div class="banner warn"><span class="emo">🔄</span><div><b>' + esc(t("pending")) + '</b><button class="btn2" style="margin-top:8px" data-act="resume">' + esc(t("pendingBtn")) + "</button></div></div>";
+    return '<div class="banner warn"><span class="emo">' + icon("refresh") + '</span><div><b>' + esc(t("pending")) + '</b><button class="btn2" style="margin-top:8px" data-act="resume">' + esc(t("pendingBtn")) + "</button></div></div>";
   }
   function bind(root) {
     root.querySelectorAll("[data-act]").forEach(function (b) {
@@ -334,7 +435,7 @@
     var friend = "";
     if (S.ref && S.bank && S.bank.personas[S.ref]) {
       var fp = S.bank.personas[S.ref];
-      friend = '<div class="friend"><span class="emo">' + fp.emoji + "</span><div>" + esc(t(S.bank.relations && !S.persona ? "friendRel" : "friend", { name: fp.name[S.lang] || fp.name.en })) + "</div></div>";
+      friend = '<div class="friend"><span class="emo">' + iconFor(fp.emoji) + "</span><div>" + esc(t(S.bank.relations && !S.persona ? "friendRel" : "friend", { name: fp.name[S.lang] || fp.name.en })) + "</div></div>";
     }
     var cta;
     if (isQuiz()) {
@@ -344,25 +445,26 @@
     } else if (hasStage()) {
       cta = "";
     } else {
-      cta = '<button class="cta" data-act="box"' + (!open || remaining() <= 0 ? " disabled" : "") + ">🎁 " + esc(copy("cta") || t("openBox")) + "</button>";
+      cta = '<button class="cta" data-act="box"' + (!open || remaining() <= 0 ? " disabled" : "") + ">" + icon("gift") + " " + esc(copy("cta") || t("openBox")) + "</button>";
     }
-    var html = topbar() + statusBanner() + pendingBanner() + friend + (S.relation ? relationHTML() : "") +
+    var html = decoText() + topbar() + statusBanner() + pendingBanner() + friend + (S.relation ? relationHTML() : "") +
       '<div class="hero"><span class="badge">' + esc((a.meta && a.meta.event_en ? a.meta.event_en + " · " : "") + (S.lang === "zh" ? "限时" : "Exclusive")) + "</span>" +
-      "<h1>" + esc(copy("title")) + "</h1><p>" + esc(copy("subtitle")) + "</p></div>" +
-      (isQuiz() ? '<div class="steps"><div class="step"><span class="n">🤔</span>' + esc(t("how1")) + '</div><div class="step"><span class="n">🪪</span>' +
-        esc(t("how2")) + '</div><div class="step"><span class="n">🎁</span>' + esc(t("how3")) + "</div></div>" : "") +
+      "<h1>" + esc(copy("title")) + "</h1><p>" + handMark(esc(copy("subtitle"))) + "</p></div>" +
+      (isQuiz() ? '<div class="steps"><div class="step"><span class="n">' + icon("question") + '</span>' + esc(t("how1")) + '</div><div class="step"><span class="n">' + icon("idcard") + '</span>' +
+        esc(t("how2")) + '</div><div class="step"><span class="n">' + icon("gift") + '</span>' + esc(t("how3")) + "</div></div>" : "") +
       (hasStage() ? stageHTML() + prizeList() : prizeList() + cta + (open ? chancesLine() : "")) + '<p class="footer">' + esc(t("footer")) + "</p>";
     $app.innerHTML = html;
     bind($app);
     if (hasStage()) stageBind();
   }
 
+  var FEEDBACK_MS = 1250;   // 选完答案后评语停留多久再跳下一题（毫秒）
   function renderQuiz(i) {
     var qs = questions(), q = qs[i];
     var html = topbar() + '<div class="qhead"><div class="progress"><i style="width:' + (i / qs.length * 100) + '%"></i></div><span class="qcount">' +
-      (i + 1) + " / " + qs.length + '</span></div><div class="qemoji">' + q.emoji + '</div><p class="qtext">' + esc(q.text[S.lang] || q.text.en) + "</p>" +
+      (i + 1) + " / " + qs.length + '</span></div><div class="qemoji">' + iconFor(q.emoji) + '</div><p class="qtext">' + esc(q.text[S.lang] || q.text.en) + "</p>" +
       q.options.map(function (o, k) {
-        return '<button class="opt" data-k="' + k + '"><span class="oe">' + o.emoji + "</span><span>" + esc(o.text[S.lang] || o.text.en) + "</span></button>";
+        return '<button class="opt" data-k="' + k + '"><span class="oe">' + iconFor(o.emoji) + "</span><span>" + esc(o.text[S.lang] || o.text.en) + "</span></button>";
       }).join("") + '<div class="reaction" id="reaction"></div>';
     $app.innerHTML = html;
     bind($app);
@@ -377,7 +479,7 @@
         var r = q.options[k].reaction;
         document.getElementById("reaction").textContent = r[S.lang] || r.en;
         $app.querySelector(".progress > i").style.width = ((i + 1) / qs.length * 100) + "%";
-        setTimeout(function () { if (i + 1 < qs.length) renderQuiz(i + 1); else finishQuiz(); }, 850);
+        setTimeout(function () { if (i + 1 < qs.length) renderQuiz(i + 1); else finishQuiz(); }, FEEDBACK_MS);
       });
     });
   }
@@ -417,8 +519,8 @@
     return { key: k, attrs: attrs, at: Date.now() };
   }
 
-  function attrBars() {
-    var a = S.persona.attrs;
+  function attrBars(pv) {
+    var a = (pv || S.persona).attrs;
     return bankAttrs().map(function (d) { return [attrLabel(d), a[d.key]]; });
   }
 
@@ -446,19 +548,24 @@
     if (!S.bank || !S.bank.relations) return "";
     if (!S.relation) return '<p class="muted center">' + esc(t("relHint")) + "</p>";
     var r = S.bank.relations[S.relation.key], fp = S.bank.personas[S.relation.ref], L = S.lang;
-    return '<div class="duo"><div class="duo-emoji">' + r.emoji + '</div><div class="duo-body"><small>' + esc(t("relWith", { name: fp.name[L] || fp.name.en })) + "</small><h3>" + esc(r.name[L] || r.name.en) + "</h3><p>" + esc(r.line[L] || r.line.en) +
+    return '<div class="duo"><div class="duo-emoji">' + iconFor(r.emoji) + '</div><div class="duo-body"><small>' + esc(t("relWith", { name: fp.name[L] || fp.name.en })) + "</small><h3>" + esc(r.name[L] || r.name.en) + "</h3><p>" + esc(r.line[L] || r.line.en) +
       '</p><button class="btn2" data-act="shareRel">↗ ' + esc(t("relSendBack")) + "</button></div></div>";
+  }
+  // 集邮册的一格：收集到的是按钮（点开看卡），没收集的是不能点的空位
+  function albumSlot(got, act, k, name, emoji) {
+    return got ? '<button type="button" data-act="' + act + '" data-k="' + esc(k) + '" title="' + esc(name) + '" aria-label="' + esc(name) + '">' + iconFor(emoji) + "</button>"
+      : '<span class="locked" title="' + esc(name) + '" aria-disabled="true">' + iconFor(emoji) + "</span>";
   }
   function relAlbumHTML() {
     if (!S.bank || !S.bank.relations) return "";
     var album = relAlbum(), keys = Object.keys(S.bank.relations);
     return '<p class="muted center" style="margin-top:14px">' + esc(t("relAlbum", { n: album.length, t: keys.length })) + '</p><div class="collection">' +
-      keys.map(function (k) { var r = S.bank.relations[k]; return '<span class="' + (album.indexOf(k) >= 0 ? "" : "locked") + '" title="' + esc(r.name[S.lang] || r.name.en) + '">' + r.emoji + "</span>"; }).join("") +
-      "</div>" + (albumFull() ? '<p class="center" style="font-weight:800">🏅 ' + esc(t("relFull")) + "</p>" : "");
+      keys.map(function (k) { var r = S.bank.relations[k]; return albumSlot(album.indexOf(k) >= 0, "viewDuo", k, r.name[S.lang] || r.name.en, r.emoji); }).join("") +
+      "</div>" + (albumFull() ? '<p class="center" style="font-weight:800">' + icon("medal") + " " + esc(t("relFull")) + "</p>" : "");
   }
 
   function finishQuiz() {
-    $app.innerHTML = topbar() + '<div class="computing"><span class="big">🛍️</span><p>' + esc(t("computing")) + "</p></div>";
+    $app.innerHTML = topbar() + '<div class="computing"><span class="big">' + icon("bag") + '</span><p>' + esc(t("computing")) + "</p></div>";
     bind($app);
     track("quiz_done");
     setTimeout(function () {
@@ -480,13 +587,22 @@
     return t("rarity", { p: Math.max(1, Math.round((S.pstats[k] || 0) / total * 100)) });
   }
 
-  function cardHTML() {
-    var p = S.bank.personas[S.persona.key], L = S.lang;
-    var bars = attrBars().map(function (x) {
+  // 人格卡底色：从 CSS 变量 --card-N-a / --card-N-b 里按人格 id 的哈希固定取一组（同一人格永远同色，分享出去也一致）；取不到时退回题库里的颜色
+  function cardTone(key, p) {
+    var cs = getComputedStyle(document.documentElement), n = parseInt(cs.getPropertyValue("--card-tones"), 10) || 0, h = 2166136261;
+    for (var i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619) >>> 0;   // FNV-1a，分布比较均匀
+    var a = n ? cs.getPropertyValue("--card-" + (h % n + 1) + "-a").trim() : "", b = n ? cs.getPropertyValue("--card-" + (h % n + 1) + "-b").trim() : "";
+    return a && b ? [a, b] : p.color;
+  }
+  // pv = 要显示的人格 { key, attrs }，默认是自己的结果；从集邮册点开别的人格时没有能力值，就不画能力条
+  function cardHTML(pv) {
+    pv = pv || S.persona;
+    var p = S.bank.personas[pv.key], L = S.lang;
+    var bars = (pv.attrs ? attrBars(pv) : []).map(function (x) {
       return '<div class="attr"><span>' + esc(x[0]) + '</span><span class="track"><i style="width:' + x[1] + '%"></i></span><span>' + x[1] + "</span></div>";
     }).join("");
-    return '<div class="pcard' + (albumFull() ? " gold" : "") + '" style="background:linear-gradient(135deg,' + p.color[0] + "," + p.color[1] + ')"><div class="you">' + esc(t("you")) +
-      '</div><div class="pemoji">' + p.emoji + "</div><h2>" + esc(p.name[L] || p.name.en) + '</h2><span class="rar">' + esc(rarityText(S.persona.key)) +
+    return '<div class="pcard' + (albumFull() ? " gold" : "") + '" style="background:linear-gradient(135deg,' + cardTone(pv.key, p).join(",") + ')"><div class="you">' + esc(t("you")) +
+      '</div><div class="pemoji">' + iconFor(p.emoji) + "</div><h2>" + esc(p.name[L] || p.name.en) + '</h2><span class="rar">' + esc(rarityText(pv.key)) +
       '</span>' + flagsHTML(p) + '<p class="praise">“' + esc(p.praise[L] || p.praise.en) + '”</p><div class="attrs">' + bars + '</div><div class="roast"><small>' + esc(t("roastLabel")) +
       "</small>" + esc(p.roast[L] || p.roast.en) + '</div><div class="item"><div class="thumb">' + itemThumb(p.item) + '</div><div><div class="muted" style="font-size:11.5px;font-weight:800;text-transform:uppercase">' +
       esc(t("item")) + '</div><div class="iname">' + itemName(p.item) + '</div><div class="iprice">$' + usd(p.item.price_usd) +
@@ -499,7 +615,7 @@
     var items = dims.map(function (d, i) {
       var def = S.bank.dimensions[d], idx = (def.codes || []).indexOf(p.code[i]);
       var names = def[L] || def.en;
-      return idx < 0 ? "" : '<li>🚩 ' + esc(names[idx]) + "</li>";
+      return idx < 0 ? "" : '<li>' + icon("flag") + " " + esc(names[idx]) + "</li>";
     }).join("");
     return '<div class="flags"><small>' + esc(t("flagsLabel")) + '</small><ul>' + items + "</ul></div>";
   }
@@ -509,7 +625,7 @@
   // 商品可选 image 字段：站内图片路径（/static/...）；没有时显示通用图标 👕
   function itemThumb(item) {
     var img = item && typeof item.image === "string" && /^\/static\//.test(item.image) ? item.image : "";
-    return img ? '<img src="' + esc(img) + '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block">' : "👕";
+    return img ? '<img src="' + esc(img) + '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block">' : icon("shirt");
   }
   function itemName(item) {
     var name = esc(item.name[S.lang] || item.name.en), url = itemUrl(item);
@@ -521,13 +637,13 @@
     var col = store("o4:collection") || [];
     var open = S.act.status === "open" || S.act.preview;
     var n = remaining();
-    var boxBtn = '<button class="cta" data-act="box"' + (!open || n <= 0 ? " disabled" : "") + ">🎁 " + esc(t("openBox")) + "</button>";
+    var boxBtn = '<button class="cta" data-act="box"' + (!open || n <= 0 ? " disabled" : "") + ">" + icon("gift") + " " + esc(t("openBox")) + "</button>";
     var html = topbar() + statusBanner() + pendingBanner() + cardHTML() + relationHTML() + boxBtn + (open ? chancesLine() : "") +
       (winsCapped() && open && n > 0 ? '<p class="muted center">' + esc(t("winCapNote")) + "</p>" : "") +
-      '<div class="row" style="margin-top:12px"><button class="btn2" data-act="poster">🖼️ ' + esc(t("savePoster")) + '</button><button class="btn2" data-act="share">↗ ' +
+      '<div class="row" style="margin-top:12px"><button class="btn2" data-act="poster">' + icon("image") + " " + esc(t("savePoster")) + '</button><button class="btn2" data-act="share">↗ ' +
       esc(t("share")) + '</button><button class="btn2" data-act="start">↻ ' + esc(t("retake")) + "</button></div>" +
       '<p class="muted center" style="margin-top:18px">' + esc(t("collection", { n: col.length, t: Object.keys(S.bank.personas).length })) + '</p><div class="collection">' +
-      Object.keys(S.bank.personas).map(function (k) { return '<span class="' + (col.indexOf(k) >= 0 ? "" : "locked") + '" title="' + esc(S.bank.personas[k].name[S.lang] || "") + '">' + S.bank.personas[k].emoji + "</span>"; }).join("") +
+      Object.keys(S.bank.personas).map(function (k) { return albumSlot(col.indexOf(k) >= 0, "viewPersona", k, S.bank.personas[k].name[S.lang] || S.bank.personas[k].name.en || "", S.bank.personas[k].emoji); }).join("") +
       "</div>" + relAlbumHTML() + '<p class="muted center">' + esc(t("sharePrompt")) + ' <a class="linkish" data-act="share" href="' + esc(shareUrl()) +
       '" style="color:inherit;text-decoration:underline;font-weight:700">' + esc(t("sharePromptLink")) + '</a></p><p class="footer">' + esc(t("footer")) + "</p>";
     $app.innerHTML = html;
@@ -545,7 +661,7 @@
 
   // 登录：纯前端演示，不连任何账号系统、不发给服务器；抽奖仍用匿名 S.uid
   function showLogin() {
-    showModal('<button class="close" data-act="closeModal" aria-label="close">✕</button><div class="giftbox">🔐</div><h3>' + esc(t("loginTitle")) + "</h3><p>" +
+    showModal('<button class="close" data-act="closeModal" aria-label="close">✕</button><div class="giftbox">' + icon("lock") + '</div><h3>' + esc(t("loginTitle")) + "</h3><p>" +
       esc(t("loginBody")) + '</p><input class="login" id="loginId" type="text" autocomplete="off" placeholder="' + esc(t("loginField")) + '">' +
       '<button class="cta" data-act="loginConfirm">' + esc(t("loginBtn")) + '</button><button class="ghost" data-act="closeModal">' + esc(t("loginLater")) +
       '</button><p class="muted" style="font-size:12px">' + esc(t("loginNote")) + "</p>");
@@ -563,7 +679,7 @@
     var n = remaining();
     if (n <= 0) return showNoChances();
     showModal('<button class="close" data-act="closeModal" aria-label="close">✕</button><p class="muted">' + esc(t("tapToOpen")) + '</p><button class="giftbox" id="gift" aria-label="' +
-      esc(t("openBox")) + '">🎁</button>' + (winsCapped() ? '<p class="muted">' + esc(t("winCapNote")) + "</p>" : "") +
+      esc(t("openBox")) + '">' + icon("gift") + "</button>" + (winsCapped() ? '<p class="muted">' + esc(t("winCapNote")) + "</p>" : "") +
       '<button class="cta" id="openbtn">' + esc(t("openBox")) + "</button>");
     document.getElementById("gift").addEventListener("click", doDraw);
     document.getElementById("openbtn").addEventListener("click", doDraw);
@@ -631,8 +747,8 @@
 
   function nextStepHTML(n) {
     var daily = S.act.limits.reset_period === "daily";
-    if (n > 0) return '<button class="cta" data-act="again">' + (hasStage() ? "↻ " : "🎁 ") + esc(t("openAnother", { n: n })) + "</button>";
-    return '<p class="muted">' + esc(daily ? t("backTomorrow", { tz: tz() }) : t("allUsed")) + "</p>" +
+    if (n > 0) return '<button class="cta" data-act="again">' + (hasStage() ? "↻ " : icon("gift") + " ") + esc(t("openAnother", { n: n })) + "</button>";
+    return '<p class="muted">' + esc(daily ? t("backTomorrow", { tz: tzLabel() }) : t("allUsed")) + "</p>" +
       (isQuiz() ? '<button class="cta" data-act="shareFromModal">↗ ' + esc(t("shareCard")) + "</button>" : '<button class="cta" data-act="closeModal">' + esc(t("done")) + "</button>");
   }
 
@@ -640,7 +756,7 @@
     var n = d.remaining_chances, meta = '<p class="meta">' + esc(t("drawNo", { n: d.draw_no || "?", time: new Date().toLocaleTimeString() })) + (d.replayed ? " · " + esc(t("recovered")) : "") + "</p>";
     if (d.prize_id) {
       var tr = S.act.tiers.filter(function (x) { return x.prize_id === d.prize_id; })[0] || { prize_id: d.prize_id };
-      showModal('<button class="close" data-act="closeModal">✕</button><div class="giftbox open">' + tierEmoji(tr) + '</div><p class="muted" style="font-weight:800">' + esc(t("youGot")) +
+      showModal('<button class="close" data-act="closeModal">✕</button><div class="giftbox open">' + tierIcon(tr) + '</div><p class="muted" style="font-weight:800">' + esc(t("youGot")) +
         '</p><div class="prizebig">' + esc(tierName(tr)) + '</div><div class="howto"><b>' + esc(t("howToUse")) + "</b><br>" + esc(copy("how_to_use")) + "</div>" + meta + nextStepHTML(n));
       confetti();
     } else {
@@ -649,20 +765,20 @@
       // 有关系卡的题库：未中奖时把用户引向"测测你和 TA 的关系"；其他玩法沿用配置里的未中奖文案
       var rel = isQuiz() && S.persona && S.bank && S.bank.relations;
       var body = rel ? "<p><b>" + esc(t("emptyRel")) + "</b></p>" + (n > 0 ? '<button class="btn2" data-act="shareFromModal">↗ ' + esc(t("invite")) + "</button>" : "")
-        : "<p>" + esc(noPrizeText()) + "</p>" + (isQuiz() && S.persona ? '<p class="muted">' + S.bank.personas[S.persona.key].emoji + " " + esc(t("cardKept")) + "</p>" : "");
-      showModal('<button class="close" data-act="closeModal">✕</button><div class="giftbox open">' + (hasStage() ? ({ wheel: "🎡", checkin: "🗓️", calendar: "🚪" })[S.act.gameplay] : "🫙") + '</div><h3>' + esc(t("empty")) + "</h3>" + body + why + meta + nextStepHTML(n));
+        : "<p>" + esc(noPrizeText()) + "</p>" + (isQuiz() && S.persona ? '<p class="muted">' + iconFor(S.bank.personas[S.persona.key].emoji) + " " + esc(t("cardKept")) + "</p>" : "");
+      showModal('<button class="close" data-act="closeModal">✕</button><div class="giftbox open">' + icon(hasStage() ? ({ wheel: "wheel", checkin: "calendar", calendar: "door" })[S.act.gameplay] : "jar") + '</div><h3>' + esc(t("empty")) + "</h3>" + body + why + meta + nextStepHTML(n));
     }
   }
 
   function showNoChances() {
     var daily = S.act.limits.reset_period === "daily";
-    showModal('<button class="close" data-act="closeModal">✕</button><div class="giftbox">🗓️</div><h3>' + esc(t("noChancesTitle")) + "</h3><p>" +
-      esc(daily ? t("noneDaily", { tz: tz() }) : t("noneEvent")) + "</p>" + (isQuiz() ? '<button class="cta" data-act="shareFromModal">↗ ' + esc(t("shareCard")) + "</button>" : "") +
+    showModal('<button class="close" data-act="closeModal">✕</button><div class="giftbox">' + icon("calendar") + '</div><h3>' + esc(t("noChancesTitle")) + "</h3><p>" +
+      esc(daily ? t("noneDaily", { tz: tzLabel() }) : t("noneEvent")) + "</p>" + (isQuiz() ? '<button class="cta" data-act="shareFromModal">↗ ' + esc(t("shareCard")) + "</button>" : "") +
       '<button class="ghost" data-act="closeModal">' + esc(t("done")) + "</button>");
   }
 
   function showError(server) {
-    showModal('<div class="giftbox">' + (server ? "🤧" : "📡") + "</div><h3>" + esc(t(server ? "serverErr" : "netErr")) + "</h3><p>" + esc(t(server ? "serverErrBody" : "netErrBody")) +
+    showModal('<div class="giftbox">' + icon(server ? "alert" : "signal") + "</div><h3>" + esc(t(server ? "serverErr" : "netErr")) + "</h3><p>" + esc(t(server ? "serverErrBody" : "netErrBody")) +
       '</p><button class="cta" data-act="retry">↻ ' + esc(t("retry")) + '</button><button class="ghost" data-act="closeLater">' + esc(t("later")) + "</button>");
   }
 
@@ -674,15 +790,15 @@
     var a = S.act, lim = a.limits, psum = 0;
     var rows = a.tiers.map(function (tr) {
       psum += tr.probability;
-      return "<tr><td>" + tierEmoji(tr) + " " + esc(tierName(tr)) + '</td><td class="num">' + pct(tr.probability) + "</td></tr>";
+      return "<tr><td>" + tierIcon(tr) + " " + esc(tierName(tr)) + '</td><td class="num">' + pct(tr.probability) + "</td></tr>";
     }).join("") + "<tr><td>" + esc(t("noPrize")) + '</td><td class="num">' + pct(Math.max(0, 1 - psum)) + "</td></tr>";
     // 只公示全场奖品总数和剩余总数（剩余 = Σ(总量 − 已发放)，每次开盒后随活动数据刷新），不列各档数量
     var poolTotal = 0, poolLeft = 0;
     a.tiers.forEach(function (tr) { poolTotal += tr.stock_total || 0; poolLeft += a.preview || tr.remaining == null ? (tr.stock_total || 0) : tr.remaining; });
     var pool = '<p class="muted" style="margin-top:8px">' + esc(t("prizePool", { total: poolTotal.toLocaleString(), left: poolLeft.toLocaleString() })) + "</p>";
-    var per = lim.reset_period === "daily" ? t("perDaily", { tz: tz() }) : t("perEvent");
+    var per = lim.reset_period === "daily" ? t("perDaily", { tz: tzLabel() }) : t("perEvent");
     var rules = [t("rule1", { n: lim.per_user_draws, per: per }), lim.per_user_wins === null ? t("ruleUnlimited") : t("ruleWins", { w: lim.per_user_wins }),
-      t("rule2"), t("rule3"), t("rule4"), t("rule5", { start: fmtTime(a.time_window.start), end: fmtTime(a.time_window.end), tz: tz() })];
+      t("rule2"), t("rule3"), t("rule4"), t("rule5", { start: fmtTime(a.time_window.start), end: fmtTime(a.time_window.end), tz: tzLabel() })];
     var hist = (S.me && S.me.history || []).slice().reverse();
     var tiersById = {};
     a.tiers.forEach(function (x) { tiersById[x.prize_id] = x; });
@@ -711,7 +827,7 @@
     var p = S.bank.personas[S.persona.key], L = S.lang, W = 1080, H = 1350;
     var c = document.createElement("canvas"); c.width = W; c.height = H;
     var x = c.getContext("2d"), g = x.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, p.color[0]); g.addColorStop(1, p.color[1]);
+    var tone = cardTone(S.persona.key, p); g.addColorStop(0, tone[0]); g.addColorStop(1, tone[1]);
     x.fillStyle = g; x.fillRect(0, 0, W, H);
     x.fillStyle = "rgba(255,255,255,.14)"; x.beginPath(); x.arc(W - 80, H - 120, 330, 0, Math.PI * 2); x.fill();
     var font = "system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif";
@@ -771,14 +887,14 @@
     stagePrizes: "What's inside", wheelPrizes: "Prizes on the wheel"
   });
   Object.assign(T.zh, {
-    spin: "转", spinning: "转动中…", wheelNote: "扇区大小 = 真实中奖概率。结果由服务器判定，转盘只负责把结果转给你看。",
+    spin: "转", spinning: "转动中…", wheelNote: "每块的大小就是真实的中奖概率。结果由服务器决定，转盘只是把结果转给你看。",
     thanks: "谢谢参与", freeShipShort: "免邮", ptsShort: "{n} 积分", spinsLeft: "还剩 {n} / {t} 次", noSpins: "次数已用完。",
     ckStreak: "已连续签到", ckCum: "已累计签到", ckGoal: "目标 {n} 天", ckToday: "今天", ckTomorrow: "明天", ckGift: "抽奖",
     ckBtn: "今日签到", ckDone: "今天已签到 · 明天再来", ckClaim: "领取签到抽奖", ckClaimed: "奖励已领取，谢谢你每天都来。",
-    ckRuleC: "连续签到：中断一天就从第 1 天重新计。", ckRuleT: "累计签到：活动期间任意 {n} 天都算。",
-    ckYay: "签到成功 · 第 {n} 天", ckUnlocked: "满 {n} 天，签到抽奖已解锁。", ckNotOpen: "现在不在签到时间内。",
+    ckRuleC: "连续签到：断一天就从第 1 天重新算。", ckRuleT: "累计签到：活动期间任意 {n} 天都算。",
+    ckYay: "签到成功 · 第 {n} 天", ckUnlocked: "已经签满 {n} 天，可以抽奖了。", ckNotOpen: "现在还不能签到。",
     calOpened: "已打开 {n} / {t} 格", calToday: "今天", calMissed: "已错过", calOpen: "打开今天这一格", calDoneToday: "今天这一格已打开 · 明天零点（{tz}）开下一格",
-    calArchive: "往期测试", calArchiveSub: "所有测试，以及你测出的人格卡", archiveTitle: "往期测试",
+    calArchive: "往期测试", calArchiveSub: "所有测试和你的测试结果", archiveTitle: "往期测试",
     archiveYour: "你的结果：{name}", archiveNone: "还没测过", archiveGo: "去看看", archiveEmpty: "还没有测试。",
     stagePrizes: "奖品", wheelPrizes: "转盘上的奖品"
   });
@@ -796,7 +912,7 @@
   function mmdd(iso) { return iso.slice(5, 7) + "/" + iso.slice(8, 10); }
   function shortPrize(tr) {
     var r = tr.reward || {};
-    if (r.type === "coupon") return ({ USD: "$", EUR: "€", GBP: "£", AUD: "A$" }[r.currency] || "") + r.value;
+    if (r.type === "coupon") return ({ USD: "$", EUR: "€", GBP: "£", AUD: "A$", CAD: "C$", MXN: "MX$", CHF: "CHF ", JPY: "¥" }[r.currency] || (r.currency ? r.currency + " " : "")) + r.value;
     if (r.type === "free_shipping") return t("freeShipShort");
     if (r.type === "points") return t("ptsShort", { n: r.value });
     return tierName(tr);
@@ -821,24 +937,27 @@
       var p0 = pt(R, sg.a0), p1 = pt(R, sg.a1), large = sg.a1 - sg.a0 > 180 ? 1 : 0;
       var gone = sg.tr && !S.act.preview && sg.tr.remaining <= 0;
       var top = sg.tr && sg.tr === S.act.tiers[0];
-      var fill = gone ? "#E4E1DA" : !sg.tr ? "#F4EEDF" : top ? "#111" : (i % 2 ? "#FFFFFF" : "#FFE9A8");
+      // 颜色只用 play.css 里的 --wheel-* 变量（跟着活动的主题色走），这里只决定哪一格用哪一种
+      var fill = gone ? "var(--wheel-gone)" : !sg.tr ? "var(--wheel-blank)" : top ? "var(--wheel-top)" : (i % 2 ? "var(--wheel-tint-a)" : "var(--wheel-tint-b)");
       paths += '<path class="seg" data-i="' + i + '" d="M150 150 L' + p0[0].toFixed(2) + " " + p0[1].toFixed(2) + " A" + R + " " + R + " 0 " + large + " 1 " +
-        p1[0].toFixed(2) + " " + p1[1].toFixed(2) + ' Z" fill="' + fill + '" stroke="#111" stroke-width="1.2"/>';
+        p1[0].toFixed(2) + " " + p1[1].toFixed(2) + ' Z" style="fill:' + fill + ';stroke:var(--wheel-line)" stroke-width="1"/>';
       var mid = (sg.a0 + sg.a1) / 2, span = sg.a1 - sg.a0, lp = pt(R * 0.64, mid);
       var txt = !sg.tr ? t("thanks") : (gone ? t("gone") : shortPrize(sg.tr));
-      var color = top && !gone ? "#F2C94C" : gone ? "#9a958a" : "#111";
+      var color = top && !gone ? "var(--wheel-top-text)" : gone ? "var(--wheel-gone-text)" : "var(--wheel-text)";
       var fs = span < 22 ? 11 : 14;
-      labels += '<g transform="translate(' + lp[0].toFixed(1) + " " + lp[1].toFixed(1) + ") rotate(" + mid.toFixed(1) + ')">' +
-        (sg.tr && span >= 16 ? '<text y="-9" text-anchor="middle" font-size="' + (fs + 4) + '">' + esc(tierEmoji(sg.tr)) + "</text>" : "") +
-        '<text y="' + (sg.tr && span >= 16 ? 10 : 4) + '" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="' + color + '">' + esc(txt) + "</text></g>";
+      var tilt = mid > 90 && mid < 270 ? mid + 180 : mid;   // 下半圈的字翻正，不倒着读
+      labels += '<g transform="translate(' + lp[0].toFixed(1) + " " + lp[1].toFixed(1) + ") rotate(" + tilt.toFixed(1) + ')">' +
+        (sg.tr && span >= 16 ? iconFor(tierEmoji(sg.tr), ' x="-8" y="-24" width="16" height="16" style="color:' + color + '"') : "") +
+        '<text y="' + (sg.tr && span >= 16 ? 10 : 4) + '" text-anchor="middle" font-size="' + fs + '" font-weight="700" style="fill:' + color + '">' + esc(txt) + "</text></g>";
     });
-    for (var b = 0; b < 24; b++) { var q = pt(R + 9, b * 15); bulbs += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.6" fill="' + (b % 2 ? "#F2C94C" : "#fff") + '"/>'; }
+    for (var b = 0; b < 24; b++) { var q = pt(R + 9, b * 15); bulbs += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="1.8" style="fill:' + (b % 2 ? "var(--wheel-tick-b)" : "var(--wheel-tick-a)") + '"/>'; }
     var rot = S.wheelRot || 0, n = remaining(), total = S.act.limits.per_user_draws;
     var can = isOpen() && n > 0;
     return '<div class="stage wheel-stage"><div class="wheel-wrap">' +
-      '<svg viewBox="0 0 300 300" class="wheel-svg" aria-hidden="true"><circle cx="150" cy="150" r="146" fill="#111"/>' + bulbs +
+      '<svg viewBox="0 0 300 300" class="wheel-svg" aria-hidden="true"><circle cx="150" cy="150" r="146" style="fill:var(--wheel-band);stroke:var(--wheel-rim)" stroke-width="2.5"/>' + bulbs +
       '<g id="wheel-rot" style="transform-origin:150px 150px;transform:rotate(' + rot + 'deg)">' + paths + labels + "</g>" +
-      '<circle cx="150" cy="150" r="31" fill="#111" stroke="#F2C94C" stroke-width="2"/></svg>' +
+      '<circle cx="150" cy="150" r="' + R + '" fill="none" style="stroke:var(--wheel-rim)" stroke-width="1"/>' +
+      '<circle cx="150" cy="150" r="31" style="fill:var(--wheel-hub-bg);stroke:var(--wheel-rim)" stroke-width="1.5"/></svg>' +
       '<div class="wheel-pointer"></div>' +
       '<button class="wheel-hub" id="wheel-hub"' + (can ? "" : " disabled") + ">" + esc(t("spin")) + "</button></div>" +
       '<button class="cta" id="wheel-go"' + (can ? "" : " disabled") + ">" + esc(copy("cta") || t("spin")) + "</button>" +
@@ -890,12 +1009,12 @@
       var done = i < n, isToday = date === today, isTmr = date === addDays(today, 1), gift = i === need - 1;
       var label = isToday ? t("ckToday") : isTmr ? t("ckTomorrow") : mmdd(date);
       cells += '<div class="ck-cell' + (done ? " done" : "") + (isToday && !done ? " today" : "") + (gift ? " gift" : "") + '" data-i="' + i + '">' +
-        '<span class="ck-d">' + esc(label) + '</span><span class="ck-i">' + (done ? "✓" : gift ? "🎁" : (i + 1)) + '</span>' +
+        '<span class="ck-d">' + esc(label) + '</span><span class="ck-i">' + (done ? "✓" : gift ? icon("gift") : (i + 1)) + '</span>' +
         (gift ? '<span class="ck-g">' + esc(t("ckGift")) + "</span>" : "") + "</div>";
     }
     var left = remaining(), btn;
     if (!isOpen()) btn = '<button class="cta" disabled>' + esc(t("ckNotOpen")) + "</button>";
-    else if (c.unlocked && left > 0) btn = '<button class="cta gold" id="ck-claim">🎁 ' + esc(t("ckClaim")) + "</button>";
+    else if (c.unlocked && left > 0) btn = '<button class="cta gold" id="ck-claim">' + icon("gift") + " " + esc(t("ckClaim")) + "</button>";
     else if (c.unlocked) btn = '<p class="chances">' + esc(t("ckClaimed")) + "</p>";
     else if (c.checked_today) btn = '<button class="cta" disabled>' + esc(t("ckDone")) + "</button>";
     else btn = '<button class="cta" id="ck-go">' + esc(copy("cta") || t("ckBtn")) + "</button>";
@@ -955,10 +1074,10 @@
     days.forEach(function (d) {
       var h = opened[d], cls = "cal-cell", inner;
       var lab = labels[d] ? (labels[d][S.lang] || labels[d].en || "") : "";
-      if (h) { nOpen++; cls += " opened"; var tr = h.prize_id && tiersById[h.prize_id]; inner = '<span class="cal-e">' + (tr ? tierEmoji(tr) : "·") + '</span><span class="cal-s">' + esc(tr ? shortPrize(tr) : t("emptyR")) + "</span>"; }
+      if (h) { nOpen++; cls += " opened"; var tr = h.prize_id && tiersById[h.prize_id]; inner = '<span class="cal-e">' + (tr ? tierIcon(tr) : "·") + '</span><span class="cal-s">' + esc(tr ? shortPrize(tr) : t("emptyR")) + "</span>"; }
       else if (d === today) { cls += " today" + (isOpen() && remaining() > 0 ? " can" : ""); inner = '<span class="cal-s">' + esc(t("calToday")) + "</span>"; }
       else if (d < today) { cls += " missed"; inner = '<span class="cal-s">' + esc(t("calMissed")) + "</span>"; }
-      else { cls += " locked"; inner = '<span class="cal-e">🔒</span>'; }
+      else { cls += " locked"; inner = '<span class="cal-e">' + icon("lock") + '</span>'; }
       cells += '<div class="' + cls + '" data-d="' + d + '"><span class="cal-n">' + parseInt(d.slice(8), 10) + "</span>" + inner + (lab ? '<span class="cal-l">' + esc(lab) + "</span>" : "") + "</div>";
     });
     var todayOpen = !!opened[today], can = isOpen() && remaining() > 0 && !todayOpen;
@@ -966,7 +1085,7 @@
     var month = new Date(days[0] + "T12:00:00Z").toLocaleString(S.lang === "zh" ? "zh-CN" : "en-US", { month: "long", timeZone: "UTC" }).toUpperCase();
     return '<div class="stage cal-stage card"><div class="cal-head"><div class="cal-month">' + esc(month) + "</div><small>" + esc(t("calOpened", { n: nOpen, t: days.length })) + "</small></div>" +
       '<div class="cal-grid">' + wk.map(function (w) { return '<div class="cal-w">' + w + "</div>"; }).join("") + cells + "</div>" +
-      (can ? '<button class="cta gold" id="cal-go">' + esc(copy("cta") || t("calOpen")) + "</button>" : '<p class="chances">' + esc(todayOpen ? t("calDoneToday", { tz: tz() }) : (isOpen() ? t("noneDaily", { tz: tz() }) : "")) + "</p>") +
+      (can ? '<button class="cta gold" id="cal-go">' + esc(copy("cta") || t("calOpen")) + "</button>" : '<p class="chances">' + esc(todayOpen ? t("calDoneToday", { tz: tzLabel() }) : (isOpen() ? t("noneDaily", { tz: tzLabel() }) : "")) + "</p>") +
       '<button class="archive" data-act="archive"><span><b>' + esc(t("calArchive")) + "</b><small>" + esc(t("calArchiveSub")) + "</small></span><i>→</i></button></div>";
   }
   function calendarBind() {
@@ -1004,7 +1123,7 @@
         var c = q.copy[S.lang] || q.copy[q.default_locale] || {}, mine = store("o4:" + q.activity_id + ":persona"), bank = banks[q.quiz_bank];
         var p = mine && bank && bank.personas[mine.key];
         var when = q.time_window ? mmdd(siteDate(new Date(q.time_window.start))) + " – " + mmdd(siteDate(new Date(q.time_window.end))) : "";
-        return '<a class="arc-row" href="/play?activity_id=' + encodeURIComponent(q.activity_id) + '"><span class="arc-e">' + (p ? p.emoji : "?") + '</span><span class="arc-b"><b>' + esc(c.title || q.activity_id) +
+        return '<a class="arc-row" href="/play?activity_id=' + encodeURIComponent(q.activity_id) + '"><span class="arc-e">' + (p ? iconFor(p.emoji) : icon("question")) + '</span><span class="arc-b"><b>' + esc(c.title || q.activity_id) +
           "</b><small>" + esc((q.event_en ? q.event_en + " · " : "") + when) + "</small><em>" + esc(p ? t("archiveYour", { name: p.name[S.lang] || p.name.en }) : t("archiveNone")) + "</em></span><i>" + esc(t("archiveGo")) + " →</i></a>";
       }).join("");
       $sheet.querySelector(".sheet-body").innerHTML = '<button class="close" style="position:sticky;float:right" data-act="closeSheet">✕</button><h3>' + esc(t("archiveTitle")) + "</h3>" +
@@ -1021,6 +1140,7 @@
       if ($app.querySelector(".qtext")) renderQuiz(Math.min(S.answers.length, questions().length - 1)); else renderAfter();
     },
     rules: openRules,
+    home: function () { closeModal(); renderHome(); window.scrollTo(0, 0); },   // 点顶栏活动名回首页：只换页面，不清答案、次数和本地记录
     start: function () { if (S.act.status === "ended" || S.act.status === "not_started") return; S.answers = []; track("quiz_start"); renderQuiz(0); },
     card: renderCard,
     box: openBoxModal,
@@ -1029,6 +1149,16 @@
     resume: function () { if (hasStage()) stageDraw(); else { openBoxModal(); setTimeout(doDraw, 50); } },
     archive: openArchive,
     closeModal: function () { closeModal(); renderAfter(); },
+    // 集邮册点开一张卡：只读展示，不抽奖、不写任何记录
+    viewPersona: function (b) {
+      var k = b.getAttribute("data-k");
+      showModal('<button class="close" data-act="closeModal" aria-label="close">✕</button>' + cardHTML(S.persona && S.persona.key === k ? S.persona : { key: k }));
+    },
+    viewDuo: function (b) {
+      var r = S.bank.relations[b.getAttribute("data-k")], L = S.lang;
+      showModal('<button class="close" data-act="closeModal" aria-label="close">✕</button><div class="duo"><div class="duo-emoji">' + iconFor(r.emoji) + '</div><div class="duo-body"><h3>' +
+        esc(r.name[L] || r.name.en) + "</h3><p>" + esc(r.line[L] || r.line.en) + "</p></div></div>");
+    },
     closeLater: function () { closeModal(); renderAfter(); },
     closeSheet: function () { $sheet.hidden = true; },
     poster: openPoster,
@@ -1065,5 +1195,24 @@
   }
   function updateDemo() { if (S.demo) renderDemo(); }
 
+  // ------------------------------------------------------------------ palette switcher (?demo=1，对比配色用)
+  // 名字要和 play.css 里的 [data-palette="..."] 一一对应；第一个是默认
+  var PALETTES = [["lavender", "紫粉"], ["yellow", "黄色"], ["peach", "桃粉"], ["mint-sakura", "薄荷+樱花"], ["red-blue", "红蓝"]];
+  function initPalette() {
+    var root = document.documentElement, cur = store("o4:palette") || PALETTES[0][0];
+    root.setAttribute("data-palette", cur);
+    if (!S.demo) return;
+    var bar = document.body.appendChild(el('<div class="palette"></div>').firstChild);
+    bar.innerHTML = PALETTES.map(function (p) { return '<button data-palette="' + p[0] + '" title="' + p[1] + '" aria-label="' + p[1] + '"></button>'; }).join("");
+    var mark = function () { [].forEach.call(bar.children, function (b) { b.classList.toggle("on", b.getAttribute("data-palette") === root.getAttribute("data-palette")); }); };
+    bar.onclick = function (e) {
+      var p = e.target.getAttribute("data-palette");
+      if (!p) return;
+      root.setAttribute("data-palette", p); store("o4:palette", p === PALETTES[0][0] ? null : p); mark();
+    };
+    mark();
+  }
+
+  initPalette();
   boot();
 })();
