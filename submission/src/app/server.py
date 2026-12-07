@@ -133,6 +133,17 @@ class App(object):
         for cfg in extra_demo_configs():   # 每种玩法一场示例活动，缺了就补
             if not self.store.activity(cfg["activity_id"]):
                 self.store.publish(cfg, "示例活动（手写种子配置）")
+        # 示例活动的文案改过时：运营从没改过（只有种子那一个版本）的，就同步成最新文案。只动文案，不动奖品和库存
+        changed = False
+        for seed_cfg in [demo_config()] + extra_demo_configs():
+            a = self.store.activity(seed_cfg["activity_id"])
+            if a and len(a["versions"]) == 1 and a["versions"][0].get("note") == "示例活动（手写种子配置）":
+                live = a["versions"][0]["config"]
+                if live.get("copy") != seed_cfg["copy"]:
+                    live["copy"] = seed_cfg["copy"]
+                    changed = True
+        if changed:
+            self.store.save()
         for aid, a in self.store.activities.items():
             cfg = self.store.live_config(aid)
             if cfg and self.engine.get(aid) is None:
