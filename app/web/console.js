@@ -421,6 +421,40 @@
     }).catch(fail).then(function () { busy(gen, false); });
   }
 
+
+  // ------------------------------------------------------------------ 草稿页上直接继续修改
+  // 说一句话就在当前这版上再改：草稿还没发布时改草稿本身（/revise），已经发布时改线上活动（/modify，会生成新版本）。
+  // 改完跳到新的一版，"改动"标签页里能看到这一句改了什么，可以一直往下改。
+  function reviseBox(d) {
+    var cfg = (d.result || {}).config;
+    if (!cfg || d.kind === "rollback") return "";
+    var live = d.state === "published";
+    return '<div class="card revise"><h2>继续修改</h2><p class="muted small" style="margin:0 0 10px">' +
+      (live ? "这一版已经上线。再说一句话会基于线上配置生成新版本，确认后才生效，随时可以回滚。" : "直接说要改哪里，会在这份草稿上改出下一版，左边预览同步更新。") +
+      '</p><div class="revise-row"><input type="text" id="revtxt" placeholder="例如：头奖库存追加 30 份 / 每人参与次数改为 3 次 / 活动延长到 12 月 10 日">' +
+      '<button class="btn primary" id="revbtn">' + (live ? "生成新版本" : "改这一版") + "</button></div>" +
+      '<div class="chips">' + MOD_EXAMPLES.map(function (e) { return '<span class="chip" data-rev="' + esc(e) + '">' + esc(e) + "</span>"; }).join("") + "</div></div>";
+  }
+  function bindRevise(d, cfg) {
+    var btn = document.getElementById("revbtn"), inp = document.getElementById("revtxt");
+    if (!btn) return;
+    document.querySelectorAll("[data-rev]").forEach(function (c) { c.onclick = function () { inp.value = c.dataset.rev; inp.focus(); }; });
+    function go() {
+      var text = inp.value.trim();
+      if (!text) return toast("先写一句要改什么", true);
+      busy(btn, true, "修改中");
+      var req = d.state === "published" ? api("/api/console/modify", { activity_id: cfg.activity_id, text: text })
+        : api("/api/console/drafts/" + d.id + "/revise", { text: text });
+      req.then(function (nd) {
+        var r = nd.result || {};
+        if (!r.config) { busy(btn, false); return toast((r.questions || r.issues || []).map(function (q) { return q.message || q; }).join("；") || "没听懂要改哪里", true); }
+        S.tab = "diff"; location.hash = "draft/" + nd.id;
+      }).catch(function (e) { busy(btn, false); fail(e); });
+    }
+    btn.onclick = go;
+    inp.onkeydown = function (e) { if (e.key === "Enter" && !e.isComposing) go(); };
+  }
+
   // ------------------------------------------------------------------ draft
   function viewDraft(d) {
     var r = d.result || {}, cfg = r.config, st = STATE[d.state] || [d.state, ""];
@@ -440,15 +474,16 @@
     var changes = r.changes || [], scored = changes.filter(function (c) { return /^(gameplay|region|locales|default_locale|time_window|limits|tiers|gameplay_rules)/.test(c.path) && c.path.indexOf(".i18n.") < 0; });
     var assumptions = cfg.assumptions || [];
     var tabs = [["summary", "规则摘要", ""], ["assume", "系统补全", assumptions.length ? '<span class="n warn">' + assumptions.length + "</span>" : ""]];
-    if (d.kind !== "create" && d.kind !== "import") tabs.push(["diff", "改动", '<span class="n">' + scored.length + "</span>"]);
+    if ((d.kind !== "create" && d.kind !== "import") || r.revised_from) tabs.push(["diff", "改动", '<span class="n">' + scored.length + "</span>"]);
     tabs.push(["check", "校验", check.errors.length ? '<span class="n err">' + check.errors.length + "</span>" : (check.warnings.length ? '<span class="n warn">' + check.warnings.length + "</span>" : '<span class="n">✓</span>')]);
     tabs.push(["cost", "成本估算", ""], ["copy", "文案", ""], ["json", "配置 JSON", ""]);
     if (!tabs.some(function (t) { return t[0] === S.tab; })) S.tab = "summary";
     $main.innerHTML = head + '<div class="draft"><div class="phone"><iframe src="/play?draft=' + esc(d.id) + '" title="预览"></iframe><div class="cap">用户端预览 · 抽奖为模拟，不消耗库存</div></div>' +
       '<div><div class="card"><div class="tabs">' + tabs.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (t[0] === S.tab ? "on" : "") + '">' + t[1] + t[2] + "</button>"; }).join("") + "</div>" +
-      '<div id="tabbody"></div></div><div class="card" id="act"></div></div></div>';
+      '<div id="tabbody"></div></div>' + reviseBox(d) + '<div class="card" id="act"></div></div></div>';
     $main.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { S.tab = b.dataset.tab; viewDraft(d); }; });
     document.getElementById("tabbody").innerHTML = tabBody(S.tab, d, cfg, check, changes, scored, assumptions);
+    bindRevise(d, cfg);
     var dl = document.getElementById("dl");
     if (dl) dl.onclick = function () { download(cfg.activity_id + ".json", cfg); };
     var dlm = document.getElementById("dlm");

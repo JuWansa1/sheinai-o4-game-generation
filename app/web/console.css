@@ -620,3 +620,8 @@ main:has(#txt) .chip.hl::before { color: var(--sc-primary); }
 .im-card .ft { border-top: 1px solid var(--sc-line); }
 .im-card .hd { justify-content: flex-start; } .im-card .hd small { margin-left: auto; }
 .act-id { display: inline-block; margin-left: 12px; vertical-align: middle; font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--sc-sub); background: var(--sc-bg); border: 1px solid var(--sc-line); border-radius: 6px; padding: 5px 8px; letter-spacing: 0; }
+.revise .revise-row { display: flex; gap: 10px; }
+.revise .revise-row input { flex: 1; height: 44px; padding: 0 14px; font-size: 15px; }
+.revise .chips { margin-top: 10px; }
+.revise .chip { border-radius: 100px; padding: 5px 12px; font-size: 13px; background: #fff; border: 1px solid var(--sc-line); color: var(--sc-sub); }
+.revise .chip:hover { border-color: var(--sc-primary); color: var(--sc-primary); }

@@ -531,6 +531,24 @@ class Handler(BaseHTTPRequestHandler):
                                   "warnings": [w["message"] for w in check["warnings"]]}}
             d = app.store.add_draft("rollback", "回滚到 v%d" % v, res, aid, a["live_version"])
             return self.send_json(200, self.draft_view(d))
+        m = re.match(r"^/api/console/drafts/(\w+)/revise$", p)
+        if m:
+            # 草稿页上"继续修改"：在这份（还没发布的）草稿配置上再改一句，生成下一版草稿；已发布的走 /api/console/modify
+            d0 = app.store.draft(m.group(1))
+            text = (body.get("text") or "").strip()
+            base = ((d0 or {}).get("result") or {}).get("config")
+            if not d0 or not base or not text:
+                return self.send_json(400, {"error": "bad_request", "message": "需要一份有配置的草稿和一句修改"})
+            res = pl.modify(base, text, live=False)
+            res["revised_from"] = d0["id"]
+            for k in ("assumptions", "notes"):
+                if k in d0["result"] and k not in res:
+                    res[k] = d0["result"][k]
+            d = app.store.add_draft(d0["kind"] if d0["kind"] in ("create", "modify", "reuse") else "modify", text, res,
+                                    d0.get("base_activity"), d0.get("base_version"))
+            d["history"].insert(0, {"at": d["created_at"], "event": "基于草稿 %s 继续修改" % d0["id"]})
+            app.store.save()
+            return self.send_json(200, self.draft_view(d))
         m = re.match(r"^/api/console/drafts/(\w+)/(submit|approve|reject|feature)$", p)
         if m:
             return self.draft_action(m.group(1), m.group(2), body)
