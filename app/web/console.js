@@ -467,13 +467,13 @@
     }
     if (d.state === "pending_approval") {
       var c = (d.approval || {}).card || {};
-      el.innerHTML = "<h2>等待审批</h2>" + '<div class="feishu"><div class="hd">飞书 · ' + esc(c.title || "活动变更待审批") + "<small>" + esc(c.channel || "") + '</small></div><div class="bd"><dl class="kv">' +
+      el.innerHTML = "<h2>等待审批</h2>" + '<div class="feishu"><div class="hd"><span class="im-dot">IM</span>审批 · ' + esc(c.title || "活动变更待审批") + "<small>" + esc(c.channel || "") + '</small></div><div class="bd"><dl class="kv">' +
         "<dt>活动</dt><dd>" + esc(c.activity_id) + "</dd><dt>类型</dt><dd>" + esc(KIND[c.kind] || c.kind) + "</dd><dt>需求原文</dt><dd>" + esc(c.text) + "</dd>" +
         "<dt>需要审批的原因</dt><dd>" + (c.reasons || []).map(esc).join("<br>") + "</dd>" +
         "<dt>关键改动</dt><dd>" + ((c.changes || []).length ? c.changes.slice(0, 6).map(function (x) { return '<span class="path">' + esc(x.path) + "</span>：" + short(x.before) + " → <b>" + short(x.after) + "</b>"; }).join("<br>") + (c.changes.length > 6 ? "<br>…共 " + c.changes.length + " 处" : "") : "新建整场活动") + "</dd>" +
         "<dt>最坏成本</dt><dd>" + esc(money((c.cost || {}).worst_case_money)) + "</dd></dl></div>" +
         '<div class="ft"><input type="text" id="approver" value="审核人 · 运营主管" style="width:180px"><button class="btn ok" id="approve">+1 通过</button><button class="btn danger" id="reject">驳回</button></div></div>' +
-        '<p class="muted small">演示环境：审批卡未真实推送飞书，由你代审核人点击。</p>' + hist;
+        '<p class="muted small">演示环境：审批卡未真实推送到内部 IM，由你代审核人点击。</p>' + hist;
       document.getElementById("approve").onclick = function () {
         var b = this; busy(b, true, "发布中");
         api("/api/console/drafts/" + d.id + "/approve", { approver: document.getElementById("approver").value }).then(function (nd) { toast("已发布 v" + nd.published_version); viewDraft(nd); }).catch(function (e) { busy(b, false); fail(e); });

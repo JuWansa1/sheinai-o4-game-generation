@@ -560,7 +560,7 @@ class Handler(BaseHTTPRequestHandler):
             if risk.get("approval"):
                 card = {"title": "活动变更待审批", "activity_id": cfg["activity_id"], "kind": d["kind"], "text": d["text"],
                         "reasons": risk.get("reasons"), "changes": ck.scored_changes(res.get("changes") or [])[:20],
-                        "cost": ck.cost_estimate(cfg), "submitted_at": now_iso(), "channel": "飞书（演示，未真实对接）"}
+                        "cost": ck.cost_estimate(cfg), "submitted_at": now_iso(), "channel": "内部 IM（演示，未真实对接）"}
                 app.store.update_draft(did, state="pending_approval", approval={"card": card, "decision": None},
                                        event="运营二次确认，提交审批")
                 return self.send_json(200, self.draft_view(app.store.draft(did)))
