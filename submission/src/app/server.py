@@ -541,6 +541,16 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(400, {"error": "bad_request", "message": "需要一份有配置的草稿和一句修改"})
             res = pl.modify(base, text, live=False)
             res["revised_from"] = d0["id"]
+            # 已发布活动的修改：审批和"改动"页永远看这一版 vs 线上的累计改动，不能只看最后一句，否则涉钱改动会被后面一句文案修改"带过"审批
+            aid0 = d0.get("base_activity")
+            live_cfg = app.store.live_config(aid0) if (aid0 and d0["kind"] == "modify") else None
+            if live_cfg and res.get("config"):
+                rt = app.engine.get(aid0)
+                in_prog = bool(rt and rt.window_status() == "open" and rt.stats()["total_draws"] > 0)
+                res["changes"] = ck.diff(live_cfg, res["config"])
+                res["risk"] = ck.classify_risk(res["changes"], live=in_prog)
+                res["in_progress"] = in_prog
+                res["vs_live"] = True
             for k in ("assumptions", "notes"):
                 if k in d0["result"] and k not in res:
                     res[k] = d0["result"][k]
@@ -598,6 +608,8 @@ class Handler(BaseHTTPRequestHandler):
             risk = res.get("risk") or {"approval": True, "reasons": ["新建活动涉及奖品与预算"]}
             if d["kind"] == "create":
                 risk = {"approval": True, "confirm": True, "reasons": ["新建活动：奖品、概率、库存属于涉钱字段"]}
+            elif d["kind"] == "reuse":   # 复用到别的站点 = 一场新活动，奖品和预算都是新的，和新建一样必须审批
+                risk = {"approval": True, "confirm": True, "reasons": ["跨站点复用：在新站点新建活动，奖品与预算需要审批"]}
             if risk.get("approval"):
                 card = {"title": "活动变更待审批", "activity_id": cfg["activity_id"], "kind": d["kind"], "text": d["text"],
                         "reasons": risk.get("reasons"), "changes": ck.scored_changes(res.get("changes") or [])[:20],

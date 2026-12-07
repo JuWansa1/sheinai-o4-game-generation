@@ -625,3 +625,4 @@ main:has(#txt) .chip.hl::before { color: var(--sc-primary); }
 .revise .chips { margin-top: 10px; }
 .revise .chip { border-radius: 100px; padding: 5px 12px; font-size: 13px; background: #fff; border: 1px solid var(--sc-line); color: var(--sc-sub); }
 .revise .chip:hover { border-color: var(--sc-primary); color: var(--sc-primary); }
+.path-note { margin: -4px 0 16px; padding: 10px 14px; border-radius: 10px; background: var(--soft-1); color: var(--sc-primary); font-size: 13.5px; } .path-note.need { background: #FFF6E5; color: #8A5300; }

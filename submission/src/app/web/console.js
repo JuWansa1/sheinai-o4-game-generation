@@ -551,7 +551,11 @@
     var el = document.getElementById("act"), r = d.result || {};
     var hist = '<ul class="timeline">' + (d.history || []).map(function (h) { return "<li>" + esc(h.at.slice(5, 16).replace("T", " ")) + "　" + esc(h.event) + "</li>"; }).join("") + "</ul>";
     if (d.state === "draft") {
-      el.innerHTML = "<h2>确认生效</h2>" + (check.ok ? '<p class="muted">先在左侧预览里玩一遍，核对“系统补全”和“成本估算”。确认后提交，涉钱字段会发审批。</p>'
+      el.innerHTML = "<h2>确认生效</h2>" + (check.ok ? '<p class="muted">先在左侧预览里玩一遍，核对“系统补全”和“成本估算”。</p>' + (function () {
+        var ap = approvalPath(d), vs = (d.result || {}).vs_live ? "（按这一版和线上的全部差异判断）" : "";
+        return ap.need ? '<div class="path-note need">这一版确认后需要审批再生效' + vs + "：" + ap.reasons.map(esc).join("；") + "</div>"
+          : '<div class="path-note">这一版不涉及涉钱字段，二次确认后直接生效' + vs + "。</div>";
+      })()
         : '<div class="alert err">校验未通过，请先用一句话修改或重新描述需求。</div>') +
         '<div class="actions" style="border:0;margin:0;padding:0 0 12px"><button class="btn primary" id="submit"' + (check.ok ? "" : " disabled") + ">确认生效…</button>" +
         (d.kind === "create" ? '<a class="btn" href="#new">放弃，重新描述</a>' : '<a class="btn" href="#act/' + esc(d.base_activity) + '">放弃这次改动</a>') + "</div>" + hist;
@@ -587,10 +591,17 @@
     el.innerHTML = '<h2>已驳回</h2><p class="muted">配置没有生效。可以按审批意见重新描述。</p>' + hist;
   }
 
+  // 这一版走哪条路：新建 / 跨站点复用 → 一定审批；修改 / 回滚 → 涉钱字段或活动进行中才审批，否则二次确认后直接生效
+  function approvalPath(d) {
+    var risk = (d.result || {}).risk || {};
+    if (d.kind === "create") return { need: true, reasons: ["新建活动：奖品、概率、库存属于涉钱字段"] };
+    if (d.kind === "reuse") return { need: true, reasons: ["跨站点复用：在新站点新建活动，奖品与预算需要审批"] };
+    return { need: !!risk.approval, reasons: risk.reasons || [] };
+  }
+
   function confirmModal(d, cfg, scored) {
     var r = d.result || {}, risk = r.risk || {};
-    var reasons = d.kind === "create" ? ["新建活动：奖品、概率、库存属于涉钱字段"] : (risk.reasons || []);
-    var needApproval = d.kind === "create" || risk.approval;
+    var ap = approvalPath(d), reasons = ap.reasons, needApproval = ap.need;
     $modal.innerHTML = '<div class="box"><h2>二次确认</h2><dl class="kv"><dt>活动</dt><dd>' + esc(actName(cfg)) + '<div class="muted small">' + esc(cfg.activity_id) + "</div></dd>" +
       "<dt>站点 / 玩法</dt><dd>" + esc(cfg.region) + " · " + esc(GP[cfg.gameplay] || cfg.gameplay) + "</dd>" +
       "<dt>时间</dt><dd>" + esc(cfg.time_window.start) + " ~ " + esc(cfg.time_window.end) + "</dd>" +
