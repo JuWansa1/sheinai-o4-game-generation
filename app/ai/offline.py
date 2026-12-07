@@ -223,33 +223,52 @@ LIBRARY = {
 }
 
 
-# Quiz directions map to a content bank in app/content/ (gameplay_rules.quiz_bank).
+# Quiz directions map to a content bank in app/content/ (gameplay_rules.quiz_bank). "ai" = written for this activity.
 QUIZ_BANKS = {"persona": "bf_persona_v1", "redflags": "bf_redflags_v1"}
 REDFLAG_RE = re.compile(r"red\s*flags?|雷区|红旗", re.I)
+# Gameplays with their own page (the rest use the generic draw page).
+FULL_PAGE = {"quiz", "wheel", "checkin", "calendar", "mystery_box"}
+# "Similar mechanic" alternative offered as direction C.
+SIMILAR = {"scratch": "mystery_box", "mystery_box": "scratch", "wheel": "scratch", "checkin": "calendar",
+           "calendar": "checkin", "group_buy": "assist", "assist": "group_buy"}
 
 
-def make_direction(slot, key, requested=None, fit=None):
-    """Build one direction card from the fixed LIBRARY. Titles and gameplay never come from free text."""
+def make_direction(slot, key, requested=None, fit=None, text="", event=None):
+    """Build one direction card. Titles and gameplay never come from free text; the AI quiz's title comes from the occasion."""
+    if key == "custom":
+        from .quizgen import theme_for
+        th = theme_for(text, event)
+        return {"key": slot, "lib": "custom", "gameplay": "quiz", "title": th["title"], "hook": th["hook"],
+                "share_reason": "题目、人格和关系卡都按这场活动现写，结果卡是天然的社交货币，分享不绑奖励",
+                "fit": fit or ("需求点名的玩法" if requested == "quiz" and slot == "A" else "AI 按本场主题定制"),
+                "implemented": True, "page": "完整页面 · AI 定制题库", "bank": "ai"}
     gp, title, hook, share, page = LIBRARY[key]
+    page = "完整页面" if gp in FULL_PAGE else "通用开奖页"
     return {"key": slot, "lib": key, "gameplay": gp, "title": title, "hook": hook, "share_reason": share,
             "fit": fit or ("需求点名的玩法" if (requested and gp == requested and slot == "A") else page),
             "implemented": True, "page": page, "bank": QUIZ_BANKS.get(key)}
 
 
 def pick_directions(text, picks=None, fits=None):
-    """Three distinct LIBRARY keys. Uses `picks` (from AI) where valid, fills the rest with defaults.
-    If the request names a gameplay, A is always that gameplay."""
-    g = extract(text).get("gameplay")
-    chosen = []
+    """Three different kinds of choice instead of a fixed padding order:
+    A = what the request named, B = a quiz written by AI for this occasion, C = a similar-mechanic alternative.
+    `picks` (from the AI) may replace C when valid."""
+    sl = extract(text)
+    g, ev = sl.get("gameplay"), sl.get("event")
     if REDFLAG_RE.search(text or ""):
-        chosen.append("redflags")
+        chosen = ["redflags", "custom", "wheel"]
+    elif g == "quiz":
+        chosen = ["custom", "redflags", "wheel"]
     elif g:
-        chosen.append("persona" if g == "quiz" else g)
-    for k in list(picks or []) + ["persona", "redflags", "wheel"]:
-        if k in LIBRARY and k not in chosen:
-            chosen.append(k)
+        chosen = [g, "custom", SIMILAR.get(g, "wheel")]
+    else:
+        chosen = ["custom", "wheel", "calendar"]
+    for k in picks or []:
+        if k in LIBRARY and k not in chosen and k not in ("persona",):
+            chosen[2] = k
+            break
     fits = fits or {}
-    return [make_direction(slot, k, g, fits.get(k)) for slot, k in zip("ABC", chosen[:3])]
+    return [make_direction(slot, k, g, fits.get(k), text, ev) for slot, k in zip("ABC", chosen)]
 
 
 def directions(text):

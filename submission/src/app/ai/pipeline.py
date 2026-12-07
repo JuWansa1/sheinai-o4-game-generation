@@ -66,6 +66,7 @@ EXTRACT_SYSTEM = """你是大促活动配置系统里的“槽位抽取器”，
 
 DIRECTIONS_SYSTEM = """你是大促互动玩法策划。根据运营的一句话需求，从下面固定的方向库里挑 3 个最合适的方向，按推荐顺序排列。
 只能用库里的 id，不能自创新玩法、不能改名、不能合并。方向库：
+- custom：按本场活动主题由 AI 现写的测试导购（quiz：题目、人格、关系卡都按主题生成）
 - persona：黑五购物人格测试（quiz：6 道情景题→人格角色卡→开盒抽奖）
 - redflags：3 Red Flags 购物雷区测试（quiz：社交平台上流行的 red flag 滤镜同款，6 道题→3 个轻松好笑、有被说中感的购物 red flag→开盒抽奖）
 - wheel：幸运转盘
@@ -247,6 +248,7 @@ class Pipeline(object):
     def __init__(self, llm=None, max_copy_retries=2):
         self.llm = llm or LLM()
         self.max_copy_retries = max_copy_retries
+        self.bank_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "banks")
 
     @property
     def use_ai(self):
@@ -518,7 +520,8 @@ class Pipeline(object):
                 assume("gameplay_rules." + k, str(v), why)
         if gameplay == "quiz":
             bank = slots.get("quiz_bank") or (offline.QUIZ_BANKS["redflags"] if offline.REDFLAG_RE.search(text or "") else None)
-            rules.setdefault("quiz_bank", bank if bank in offline.QUIZ_BANKS.values() else "bf_persona_v1")
+            ok = bank in offline.QUIZ_BANKS.values() or (isinstance(bank, str) and bank.startswith("gen_"))
+            rules.setdefault("quiz_bank", bank if ok else "bf_persona_v1")
         # tiers
         tiers = self._build_tiers(slots, s, pud, assume)
         style = slots.get("style")
@@ -643,7 +646,10 @@ class Pipeline(object):
             "gameplay_rules": {k: v for k, v in (cfg.get("gameplay_rules") or {}).items() if k != "quiz_bank"},
             "quiz_theme": ("3 Red Flags: modeled on the popular social-media red flag filter, reveals 3 light, relatable shopping habits that feel too accurate. Playful, never insulting; "
                            "share_text must contain the literal placeholder {persona}")
-            if (cfg.get("gameplay_rules") or {}).get("quiz_bank") == offline.QUIZ_BANKS["redflags"] else None,
+            if (cfg.get("gameplay_rules") or {}).get("quiz_bank") == offline.QUIZ_BANKS["redflags"]
+            else ("Quiz written for this activity: %s. The page title is set to the quiz title; keep subtitle and share_text on the same theme; "
+                  "share_text must contain the literal placeholder {persona}" % ((cfg.get("meta") or {}).get("quiz_theme") or ""))
+            if (cfg.get("meta") or {}).get("quiz_theme") else None,
             "tiers": [{"prize_id": t["prize_id"], "reward": t["reward"], "label_en": ck.reward_label_en(t["reward"]),
                        "stock": t["stock_total"], "odds": ck.pct(t["probability"])} for t in cfg["tiers"]],
             "style_hint": meta.get("style_hint"),
@@ -655,6 +661,14 @@ class Pipeline(object):
             self._drop_text(cfg, e["path"])
         extra = [l for l in cfg["locales"] if l.split("-")[0] not in ("en", "zh", "es")]
         return ["文案使用系统模板（规则模式，未调用 AI）" + ("；%s 暂用英文模板，上线前需翻译" % "、".join(extra) if extra else "")]
+
+    def make_bank(self, text, slots, calls):
+        from . import quizgen
+        bid = quizgen.bank_id_for(text)
+        bank = self._try(lambda: quizgen.generate(self.llm.json_call, text, slots.get("event"), calls),
+                         lambda: quizgen.fallback(text, slots.get("event"), bid))
+        quizgen.save(bank, self.bank_dir)
+        return bank
 
     def write_copy(self, cfg, calls):
         if not self.use_ai:
@@ -750,8 +764,23 @@ class Pipeline(object):
             return {"status": status, "config": None, "issues": issues, "questions": questions, "calls": calls,
                     "slots": slots, "mode": "ai" if calls else "rules",
                     "validation": {"passed": False, "errors": [i["message"] for i in issues]}}
+        bank = None
+        if slots.get("quiz_bank") == "ai":   # 玩法方向选了"AI 定制测试"：按本场主题现写题库
+            bank = self.make_bank(text, slots, calls)
+            slots = dict(slots, quiz_bank=bank["id"], gameplay="quiz")
         cfg = self.build_config(text, slots, regions[0], currency=currency, locale=locale)
+        if bank:
+            cfg.setdefault("meta", {})["quiz_bank_title"] = bank["title"]
+            cfg["meta"]["quiz_theme"] = bank.get("theme")
+            cfg["meta"]["quiz_bank_generated"] = bool(bank.get("generated"))
         notes = self.write_copy(cfg, calls)
+        if bank:   # 页面标题统一用题库标题，保证题目和标题是同一个主题
+            for loc, c in (cfg.get("copy") or {}).items():
+                if loc in bank["title"] and isinstance(c, dict):
+                    c["title"] = bank["title"][loc]
+            if not bank.get("generated"):
+                msg = "规则模式：题目沿用通用购物人格题库，只按本场主题改了标题；配置 AI key 后会按主题现写题目"
+                notes = (notes or []) + [msg] if isinstance(notes, list) else ((notes + "；" if notes else "") + msg)
         self._finish(cfg, calls)
         v = ck.validate(cfg, budget=budget)
         return {"status": "generated", "config": cfg, "issues": [], "questions": [], "calls": calls, "slots": slots,

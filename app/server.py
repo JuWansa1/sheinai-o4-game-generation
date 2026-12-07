@@ -118,6 +118,7 @@ class App(object):
         self.engine = Engine(os.path.join(data_dir, "engine.db"))
         self.store = Store(os.path.join(data_dir, "console.json"))
         self.pipeline = Pipeline(LLM())
+        self.pipeline.bank_dir = os.path.join(data_dir, "banks")   # AI 按活动现写的题库，和活动数据放在一起
         self.sessions = {}
         self.reset_token = os.environ.get("O4_RESET_TOKEN") or None
         self.featured = None
@@ -268,7 +269,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(200, {k.split(":", 1)[1]: v for k, v in ev.items() if k.startswith("persona:")})
         if p.startswith("/api/content/"):
             name = re.sub(r"[^a-z0-9_]", "", p.rsplit("/", 1)[-1])
-            return self.send_file(os.path.join(CONTENT, name + ".json"))
+            gen = os.path.join(self.app.pipeline.bank_dir, name + ".json")
+            return self.send_file(gen if name.startswith("gen_") and os.path.exists(gen) else os.path.join(CONTENT, name + ".json"))
         if p == "/api/console/health":
             pl = self.app.pipeline
             return self.send_json(200, {"ai_available": pl.use_ai, "mode": pl.mode, "model": pl.llm.model if pl.use_ai else None,
