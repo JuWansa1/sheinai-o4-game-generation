@@ -22,6 +22,15 @@
   var CUR_ZH = { USD: "美元", CAD: "加元", MXN: "墨西哥比索", EUR: "欧元", GBP: "英镑", CHF: "瑞士法郎" };
   var S = { health: null, parse: null, pick: null, text: "", tab: "summary", currency: "", fix: null, split: null };
 
+  // 给人看的活动名：优先中文标题，其次默认语言标题；活动 ID 只作为小字备注（ID 是给系统用的）
+  var SITE_ZH = { US: "美国站", CA: "加拿大站", MX: "墨西哥站", GB: "英国站", FR: "法国站", DE: "德国站", ES: "西班牙站", IT: "意大利站", NL: "荷兰站", AU: "澳大利亚站", JP: "日本站", BR: "巴西站", SA: "沙特站", AE: "阿联酋站", MENA: "中东站", PL: "波兰站", SE: "瑞典站", IE: "爱尔兰站", IN: "印度站", ID: "印尼站" };
+  function actName(cfg) {
+    if (!cfg) return "";
+    var c = cfg.copy || {}, t = (c.zh || {}).title || (c[cfg.default_locale] || {}).title || "";
+    return (SITE_ZH[cfg.region] || cfg.region || "") + (t ? " · " + t : "");
+  }
+  function idTag(id) { return '<span class="act-id" title="活动 ID">' + esc(id) + "</span>"; }
+
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function badge(pair) { return '<span class="badge ' + (pair[1] || "") + '">' + esc(pair[0]) + "</span>"; }
   function money(obj) { var k = Object.keys(obj || {}); return k.length ? k.map(function (c) { return c + " " + Number(obj[c]).toLocaleString(); }).join(" + ") : "—"; }
@@ -367,7 +376,7 @@
   function viewDraft(d) {
     var r = d.result || {}, cfg = r.config, st = STATE[d.state] || [d.state, ""];
     var mode = (d.kind === "create" || d.kind === "modify" || d.kind === "reuse") ? ((r.calls || []).length ? badge(["AI 生成", "blue"]) : badge(["规则生成 · 未调用 AI", ""])) : "";
-    var head = '<div class="row" style="margin-bottom:6px"><h1 class="grow">' + esc(KIND[d.kind] || d.kind) + (cfg ? " · " + esc(cfg.activity_id) : "") + "</h1>" + badge(st) + " " + mode + "</div>" +
+    var head = '<div class="row" style="margin-bottom:6px"><h1 class="grow">' + esc(KIND[d.kind] || d.kind) + (cfg ? " · " + esc(actName(cfg)) + idTag(cfg.activity_id) : "") + "</h1>" + badge(st) + " " + mode + "</div>" +
       '<p class="lead">“' + esc(d.text) + "”" + (d.base_activity ? '　<a href="#act/' + esc(d.base_activity) + '">← 返回原活动 v' + d.base_version + "</a>" : "") + "</p>";
     var sib = (S.splitDrafts || []).some(function (x) { return x.id === d.id; }) ? S.splitDrafts : null;
     if (sib) head += '<div class="alert info split-bar"><b>这句需求按站点拆成了 ' + sib.length + ' 份草稿，分别确认生效：</b> ' + sib.map(function (x) {
@@ -468,7 +477,7 @@
     if (d.state === "pending_approval") {
       var c = (d.approval || {}).card || {};
       el.innerHTML = "<h2>等待审批</h2>" + '<div class="feishu"><div class="hd"><span class="im-dot">IM</span>审批 · ' + esc(c.title || "活动变更待审批") + "<small>" + esc(c.channel || "") + '</small></div><div class="bd"><dl class="kv">' +
-        "<dt>活动</dt><dd>" + esc(c.activity_id) + "</dd><dt>类型</dt><dd>" + esc(KIND[c.kind] || c.kind) + "</dd><dt>需求原文</dt><dd>" + esc(c.text) + "</dd>" +
+        "<dt>活动</dt><dd>" + esc(cfg ? actName(cfg) : c.activity_id) + (cfg ? '<div class="muted small">' + esc(c.activity_id) + "</div>" : "") + "</dd><dt>类型</dt><dd>" + esc(KIND[c.kind] || c.kind) + "</dd><dt>需求原文</dt><dd>" + esc(c.text) + "</dd>" +
         "<dt>需要审批的原因</dt><dd>" + (c.reasons || []).map(esc).join("<br>") + "</dd>" +
         "<dt>关键改动</dt><dd>" + ((c.changes || []).length ? c.changes.slice(0, 6).map(function (x) { return '<span class="path">' + esc(x.path) + "</span>：" + short(x.before) + " → <b>" + short(x.after) + "</b>"; }).join("<br>") + (c.changes.length > 6 ? "<br>…共 " + c.changes.length + " 处" : "") : "新建整场活动") + "</dd>" +
         "<dt>最坏成本</dt><dd>" + esc(money((c.cost || {}).worst_case_money)) + "</dd></dl></div>" +
@@ -498,7 +507,7 @@
     var r = d.result || {}, risk = r.risk || {};
     var reasons = d.kind === "create" ? ["新建活动：奖品、概率、库存属于涉钱字段"] : (risk.reasons || []);
     var needApproval = d.kind === "create" || risk.approval;
-    $modal.innerHTML = '<div class="box"><h2>二次确认</h2><dl class="kv"><dt>活动</dt><dd>' + esc(cfg.activity_id) + "</dd>" +
+    $modal.innerHTML = '<div class="box"><h2>二次确认</h2><dl class="kv"><dt>活动</dt><dd>' + esc(actName(cfg)) + '<div class="muted small">' + esc(cfg.activity_id) + "</div></dd>" +
       "<dt>站点 / 玩法</dt><dd>" + esc(cfg.region) + " · " + esc(GP[cfg.gameplay] || cfg.gameplay) + "</dd>" +
       "<dt>时间</dt><dd>" + esc(cfg.time_window.start) + " ~ " + esc(cfg.time_window.end) + "</dd>" +
       "<dt>奖品</dt><dd>" + cfg.tiers.map(function (t) { return esc(reward(t.reward)) + " × " + t.stock_total + "（" + pct(t.probability) + "）"; }).join("<br>") + "</dd>" +
@@ -544,7 +553,7 @@
     $main.innerHTML = '<div class="empty">加载中…</div>';
     api("/api/console/activities/" + aid).then(function (a) {
       var cfg = a.config, dash = a.dashboard || {}, st = dash.stats || { tiers: [], total_draws: 0, unique_users: 0 }, ev = dash.events || {};
-      var title = ((cfg.copy || {})[cfg.default_locale] || {}).title || aid;
+      var title = actName(cfg) || aid;
       var tierRows = st.tiers.map(function (t, i) {
         var c = cfg.tiers[i] || {}, p = t.stock_total ? Math.min(100, t.issued / t.stock_total * 100) : 0;
         return "<tr><td>" + (i + 1) + "</td><td>" + esc(reward(c.reward)) + "</td><td>" + pct(c.probability) + "</td><td>" + t.stock_total + "</td><td><b>" + Math.max(0, t.stock_total - t.issued) + "</b></td>" +

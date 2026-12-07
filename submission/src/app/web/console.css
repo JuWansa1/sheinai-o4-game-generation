@@ -619,3 +619,4 @@ main:has(#txt) .chip.hl::before { color: var(--sc-primary); }
 .feishu .bd, .feishu .ft { background: #fff; }
 .feishu .ft { border-top: 1px solid var(--sc-line); }
 .feishu .hd { justify-content: flex-start; } .feishu .hd small { margin-left: auto; }
+.act-id { display: inline-block; margin-left: 12px; vertical-align: middle; font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--sc-sub); background: var(--sc-bg); border: 1px solid var(--sc-line); border-radius: 6px; padding: 5px 8px; letter-spacing: 0; }
