@@ -484,3 +484,69 @@ td code, .path { font-family: var(--font-mono); font-size: var(--fs-meta); color
   .dirs, .grid4 { grid-template-columns: 1fr 1fr; }
 }
 
+
+/* ================================================================ 工具感覆盖层
+   保留队友的背景、两套色系和顶栏颜色；把装饰收回去，按钮和功能一眼能认出：
+   字标改回平实文字，卡片去掉胶带/索引标签/纸影，输入框去掉信纸横线，按钮统一圆角实心，提示单回到普通提示框。 */
+:root { --ui-radius: 10px; --ui-border: color-mix(in srgb, var(--ink) 16%, transparent); --ui-shadow: 0 1px 2px rgba(var(--shadow-tint), .06), 0 8px 24px rgba(var(--shadow-tint), .08); }
+.top { padding: 14px 32px; background: var(--top-bg); }
+.top::after { display: none; }
+.brand { -webkit-text-stroke: 0; filter: none; color: #fff; font-family: var(--font-body); font-weight: 700; font-size: 16px; letter-spacing: .01em; gap: 10px; }
+.brand .logo { font-family: var(--font-body); font-size: 15px; font-weight: 800; background: #fff; color: color-mix(in srgb, var(--ink-1) 85%, #000); padding: 4px 8px; border-radius: 6px; letter-spacing: 0; }
+.brand small { font-family: var(--font-body); font-style: normal; font-size: 13px; font-weight: 500; opacity: .75; letter-spacing: 0; }
+.top nav a { font-family: var(--font-body); letter-spacing: .02em; font-size: 15px; padding: 6px 12px; border-radius: 8px; border-bottom: 0; }
+.top nav a.on { background: color-mix(in srgb, #fff 18%, transparent); }
+
+.card { border-radius: var(--ui-radius); border: 1px solid var(--ui-border); box-shadow: var(--ui-shadow); background: color-mix(in srgb, var(--paper) 96%, #fff); }
+.card > h2:first-child::before { display: none; }
+h2 { font-size: 18px; }
+textarea { background: var(--paper-2); line-height: 1.6; }
+input[type=text], input[type=number], input[type=date], select { border-radius: 8px; }
+input[type=date] { border: 1px solid var(--rule); padding: 8px 10px; font: inherit; background: var(--paper-2); color: var(--ink); }
+
+.btn { border-radius: 8px; box-shadow: none; padding: 9px 18px; font-weight: 600; letter-spacing: .02em; }
+.btn:active:not([disabled]) { transform: translateY(1px); }
+.btn.primary { box-shadow: none; }
+.btn.ghost { background: transparent; border-color: color-mix(in srgb, var(--ink-1) 45%, transparent); color: var(--ink-1); }
+.btn.ghost:hover { background: var(--soft-1); }
+main:has(#txt) #parse { border-radius: 8px; letter-spacing: .04em; }
+main:has(#txt) .chip { border-radius: 8px; }
+main:has(#txt) .chip:hover { transform: none; }
+.dir { border-radius: var(--ui-radius); box-shadow: none; }
+.dir.on { box-shadow: 0 0 0 2px var(--ink-1); }
+.dir:hover { transform: none; border-color: var(--ink-1); }
+.kv dt { font-variant: normal; font-family: var(--font-body); }
+
+/* 提示单：回到普通提示框（去掉印章、虚线和答题横线） */
+.alert { border-radius: var(--ui-radius); }
+.alert:is(.err, .warn):has(> b + ul)::before { display: none; }
+.alert:is(.err, .warn):has(> b + ul) > b:first-child { border: 0; padding: 0; font-family: var(--font-body); font-size: 15px; letter-spacing: 0; box-shadow: none; }
+
+/* ---------------------------------------------------------------- 补全信息：在出问题的地方直接改 */
+.fix { border-left: 4px solid var(--warn); }
+.fix.blocked { border-left-color: var(--err); }
+.fix-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.fix-head p { margin: 0; color: var(--sub); font-size: 13.5px; }
+.fix-sec { padding: 16px 0; border-top: 1px solid var(--ui-border); }
+.fix-sec:first-of-type { border-top: 0; }
+.fix-sec > label, .fix-sec > .lbl { display: block; font-weight: 700; margin-bottom: 4px; }
+.fix-why { color: var(--warn); font-size: 13px; margin: 0 0 10px; }
+.fix-why.err { color: var(--err); }
+.fix-why::before { content: "⚠ "; }
+.fix-inline { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.split-opt { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--paper-2); cursor: pointer; }
+.split-opt:has(input:checked) { border-color: var(--ink-1); background: var(--soft-1); }
+.split-opt small { color: var(--muted); }
+.tier-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tier-tbl th { text-align: start; font-weight: 600; color: var(--muted); font-size: 12.5px; padding: 0 6px 6px; }
+.tier-tbl td { padding: 4px 6px; vertical-align: middle; }
+.tier-tbl input, .tier-tbl select { width: 100%; min-width: 0; padding: 7px 8px; font-size: 14px; }
+.tier-tbl select { min-width: 0 !important; }
+.tier-tbl .x { border: 0; background: none; color: var(--muted); font-size: 18px; padding: 4px 8px; }
+.tier-tbl .x:hover { color: var(--err); }
+.tier-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 13.5px; }
+.tier-foot .sum.bad { color: var(--err); font-weight: 700; }
+.fix-actions { display: flex; justify-content: flex-end; gap: 10px; align-items: center; padding-top: 16px; border-top: 1px solid var(--ui-border); }
+.fix-actions .hint { margin-right: auto; color: var(--muted); font-size: 13px; }
+.split-note { margin-top: 6px; color: var(--sub); font-size: 13.5px; }
+.split-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; } .split-bar b { margin-right: 6px; }

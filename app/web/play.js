@@ -912,7 +912,7 @@
   function mmdd(iso) { return iso.slice(5, 7) + "/" + iso.slice(8, 10); }
   function shortPrize(tr) {
     var r = tr.reward || {};
-    if (r.type === "coupon") return ({ USD: "$", EUR: "€", GBP: "£", AUD: "A$" }[r.currency] || "") + r.value;
+    if (r.type === "coupon") return ({ USD: "$", EUR: "€", GBP: "£", AUD: "A$", CAD: "C$", MXN: "MX$", CHF: "CHF ", JPY: "¥" }[r.currency] || (r.currency ? r.currency + " " : "")) + r.value;
     if (r.type === "free_shipping") return t("freeShipShort");
     if (r.type === "points") return t("ptsShort", { n: r.value });
     return tierName(tr);
@@ -945,7 +945,8 @@
       var txt = !sg.tr ? t("thanks") : (gone ? t("gone") : shortPrize(sg.tr));
       var color = top && !gone ? "var(--wheel-top-text)" : gone ? "var(--wheel-gone-text)" : "var(--wheel-text)";
       var fs = span < 22 ? 11 : 14;
-      labels += '<g transform="translate(' + lp[0].toFixed(1) + " " + lp[1].toFixed(1) + ") rotate(" + mid.toFixed(1) + ')">' +
+      var tilt = mid > 90 && mid < 270 ? mid + 180 : mid;   // 下半圈的字翻正，不倒着读
+      labels += '<g transform="translate(' + lp[0].toFixed(1) + " " + lp[1].toFixed(1) + ") rotate(" + tilt.toFixed(1) + ')">' +
         (sg.tr && span >= 16 ? iconFor(tierEmoji(sg.tr), ' x="-8" y="-24" width="16" height="16" style="color:' + color + '"') : "") +
         '<text y="' + (sg.tr && span >= 16 ? 10 : 4) + '" text-anchor="middle" font-size="' + fs + '" font-weight="700" style="fill:' + color + '">' + esc(txt) + "</text></g>";
     });

@@ -20,7 +20,7 @@
   var REUSE_EXAMPLES = ["复制一份给英国站用于新年倒计时，12 月 26 日到 12 月 31 日，伦敦时间", "复制到澳大利亚站，币种换成澳元，时间保持不变"];
   var CURRENCIES = ["USD", "CAD", "MXN", "EUR", "GBP", "CHF"];
   var CUR_ZH = { USD: "美元", CAD: "加元", MXN: "墨西哥比索", EUR: "欧元", GBP: "英镑", CHF: "瑞士法郎" };
-  var S = { health: null, parse: null, pick: null, text: "", tab: "summary", currency: "" };
+  var S = { health: null, parse: null, pick: null, text: "", tab: "summary", currency: "", fix: null, split: null };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function badge(pair) { return '<span class="badge ' + (pair[1] || "") + '">' + esc(pair[0]) + "</span>"; }
@@ -112,7 +112,7 @@
     if (!S.text) return toast("先写一句话需求", true);
     busy(btn, true, "解析中");
     api("/api/console/directions", { text: S.text }).then(function (d) {
-      S.parse = d; S.pick = null; S.currency = (d.currency || {}).value || "";
+      S.parse = d; S.pick = null; S.currency = (d.currency || {}).value || ""; S.fix = null; S.split = null;
       var first = (d.directions || []).filter(function (x) { return x.implemented; })[0];
       if (first) S.pick = first.key;
       renderParsed();
@@ -153,12 +153,8 @@
     var d = S.parse, el = document.getElementById("parsed");
     if (!d || !el) return;
     var pc = d.precheck || {}, html = "";
-    if (pc.status) {
-      html += '<div class="alert ' + (pc.status === "blocked" ? "err" : "warn") + '"><b>' + (pc.status === "blocked" ? "这句需求无法直接生成配置" : "还需要你补充几处信息") + "</b><ul>" +
-        (pc.issues || []).map(function (i) { return "<li>" + esc(i.message) + "</li>"; }).join("") + "</ul>" +
-        ((pc.questions || []).length ? "<div style='margin-top:8px'><b>请回答：</b><ul>" + pc.questions.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ul>改好上面的需求后再点一次“解析需求”。</div>" : "") + "</div>";
-    }
-    html += '<div class="card"><h2>我听懂的</h2>' + slotRows(d.slots || {}) + currencyRow(d.currency || {}) + "</div>";
+    if (pc.status) html += fixPanel(d);
+    html += '<div class="card"><h2>我听懂的</h2>' + slotRows(d.slots || {}) + (splitSites().length > 1 ? splitRow() : currencyRow(d.currency || {})) + "</div>";
     if (!pc.status) {
       html += '<div class="card"><h2>选一个玩法方向</h2><div class="dirs">' + (d.directions || []).map(function (x) {
         return '<div class="dir' + (x.key === S.pick ? " on" : "") + (x.implemented ? "" : " off") + '" data-dir="' + x.key + '"><span class="k">' + x.key + "</span><b>" + esc(x.title) + "</b>" +
@@ -166,6 +162,7 @@
       }).join("") + '</div><div class="actions"><span class="grow muted small">生成后可以先在手机预览里玩一遍，确认无误再提交。</span><button class="btn primary" id="gen">生成配置草稿</button></div></div>';
     }
     el.innerHTML = html;
+    if (pc.status) bindFix(d);
     el.querySelectorAll("[data-dir]").forEach(function (c) {
       c.onclick = function () {
         var x = (d.directions || []).filter(function (y) { return y.key === c.dataset.dir; })[0];
@@ -182,8 +179,11 @@
       if (m) m.className = S.currency ? "muted small" : "req small";
       if (gen) gen.disabled = !S.currency || !S.pick;
     };
-    if (gen) gen.disabled = !S.currency || !S.pick;
+    var multi = splitSites().length > 1;
+    if (gen) gen.disabled = (!S.currency && !multi) || !S.pick;
+    if (gen && multi) gen.textContent = "生成 " + splitSites().length + " 份配置草稿";
     if (gen) gen.onclick = function () {
+      if (multi) return genSplit(d, gen);
       if (!S.currency) { if (cur) cur.focus(); return toast("请先在“我听懂的”里选择币种", true); }
       if (!S.pick) return toast("没有可生成的玩法方向，请调整需求后重新解析", true);
       var x = (d.directions || []).filter(function (y) { return y.key === S.pick; })[0];
@@ -194,12 +194,184 @@
     };
   }
 
+
+  // ------------------------------------------------------------------ 补全信息：在出问题的地方直接改，改完一键重新检查
+  // 不再只列一堆"请回答"让运营回头重写整句话：站点拆分、奖品档位、活动时间、中奖上限都给出可编辑的字段，
+  // 已经听懂的值预先填好；点「应用并重新检查」后由服务端重新校验（/api/console/recheck）。
+  var RTYPES = [["coupon", "满减券"], ["free_shipping", "免邮券"], ["points", "积分"]];
+  function siteOf(r) { return ((S.parse || {}).sites || []).filter(function (x) { return x.region === r; })[0]; }
+  function splitSites() { return S.split || []; }
+  function splitRow() {
+    return '<dl class="kv" style="margin-top:6px"><dt>站点与币种</dt><dd>拆成 ' + splitSites().length + " 场，各自用当地币种和时区：" +
+      splitSites().map(function (r) { var x = siteOf(r) || {}; return esc((x.name_zh || r) + " " + (x.currency || "")); }).join("、") + "</dd></dl>";
+  }
+  function defaultDates(s) {
+    var y = new Date().getFullYear(), ev = s.event || "";
+    if (/黑五|black/i.test(ev)) return [y + "-11-27", y + "-11-30"];
+    if (/双\s*12|双十二/.test(ev)) return [y + "-12-10", y + "-12-12"];
+    if (/双\s*11|双十一/.test(ev)) return [y + "-11-09", y + "-11-11"];
+    var a = new Date(), b = new Date(Date.now() + 7 * 864e5);
+    return [a.toISOString().slice(0, 10), b.toISOString().slice(0, 10)];
+  }
+  function fixState(d) {
+    if (S.fix) return S.fix;
+    var s = d.slots || {}, dd = defaultDates(s);
+    var tiers = (s.tiers || []).map(function (t, i) {
+      return { label: t.label || ["头奖", "二等奖", "三等奖", "四等奖", "五等奖"][i] || "第 " + (i + 1) + " 档", reward_type: t.reward_type || (i === (s.tiers.length - 1) ? "free_shipping" : "coupon"),
+        value: t.value != null ? t.value : [20, 10, 5][i] || 5, min_spend: t.min_spend != null ? t.min_spend : [79, 49, 29][i] || null,
+        stock_total: t.stock_total != null ? t.stock_total : [50, 300, 1500][i] || 500, probability: t.probability != null ? Math.round(t.probability * 1000) / 10 : [2, 10, 30][i] || 10 };
+    });
+    if (!tiers.length) tiers = [
+      { label: "头奖", reward_type: "coupon", value: 20, min_spend: 79, stock_total: 50, probability: 2 },
+      { label: "二等奖", reward_type: "coupon", value: 5, min_spend: 29, stock_total: 300, probability: 10 },
+      { label: "三等奖", reward_type: "free_shipping", value: 1, min_spend: null, stock_total: 1500, probability: 30 }];
+    S.fix = { split: (s.sites || []).map(function (x) { return x.region; }), site: "", tiers: tiers,
+      start: (s.start || {}).date || dd[0], end: (s.end || {}).date || dd[1], wins: s.per_user_wins };
+    return S.fix;
+  }
+  function issuesAt(pc, pre) { return (pc.issues || []).filter(function (i) { return i.path === pre || i.path.indexOf(pre + ".") === 0 || i.path.indexOf(pre + "[") === 0; }); }
+  function why(list) { return list.map(function (i) { return '<p class="fix-why' + (i.type === "invalid" ? " err" : "") + '">' + esc(i.message) + "</p>"; }).join(""); }
+  function tierRows(f) {
+    return f.tiers.map(function (t, i) {
+      return '<tr data-row="' + i + '"><td><input data-k="label" value="' + esc(t.label) + '"></td><td><select data-k="reward_type">' +
+        RTYPES.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === t.reward_type ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></td>" +
+        '<td><input data-k="value" type="number" min="0" value="' + (t.reward_type === "free_shipping" ? "" : esc(t.value)) + '"' + (t.reward_type === "free_shipping" ? ' disabled placeholder="—"' : "") + "></td>" +
+        '<td><input data-k="min_spend" type="number" min="0" value="' + (t.reward_type === "coupon" && t.min_spend != null ? esc(t.min_spend) : "") + '"' + (t.reward_type === "coupon" ? ' placeholder="无门槛"' : ' disabled placeholder="—"') + "></td>" +
+        '<td><input data-k="stock_total" type="number" min="1" value="' + esc(t.stock_total) + '"></td>' +
+        '<td><input data-k="probability" type="number" min="0" max="100" step="0.1" value="' + esc(t.probability) + '"></td>' +
+        '<td><button class="x" data-del="' + i + '" title="删除这一档">×</button></td></tr>';
+    }).join("");
+  }
+  function fixPanel(d) {
+    var pc = d.precheck || {}, s = d.slots || {}, f = fixState(d), secs = "";
+    var reg = issuesAt(pc, "region"), tiers = issuesAt(pc, "tiers"), tw = issuesAt(pc, "time_window"), wins = issuesAt(pc, "limits.per_user_wins");
+    var needDates = tw.length || (!(s.start || {}).date && !(s.end || {}).date);
+    if (reg.length && (s.sites || []).length > 1) {
+      secs += '<div class="fix-sec"><span class="lbl">站点：拆成几场</span>' + why(reg) + '<div class="fix-inline">' + (s.sites || []).map(function (x) {
+        var st = siteOf(x.region) || {};
+        return '<label class="split-opt"><input type="checkbox" data-split="' + x.region + '"' + (f.split.indexOf(x.region) >= 0 ? " checked" : "") + "> <b>" + esc(st.name_zh || x.said) + "</b><small>" + esc((st.currency || "") + " · " + (st.timezone || "")) + "</small></label>";
+      }).join("") + '</div><p class="split-note">每个勾选的站点生成一份独立草稿，奖品面值按当地币种、时间按当地时区，下面的奖品和时间设置两边共用，生成后可以分别再改。</p></div>';
+    } else if (reg.length) {
+      secs += '<div class="fix-sec"><span class="lbl">站点</span>' + why(reg) + '<select id="fx-site"><option value="">请选择站点</option>' + ((d.sites || []).map(function (x) {
+        return '<option value="' + x.region + '"' + (f.site === x.region ? " selected" : "") + ">" + esc(x.name_zh + " · " + x.currency) + "</option>"; }).join("")) + "</select></div>";
+    }
+    if (tiers.length) {
+      secs += '<div class="fix-sec"><span class="lbl">奖品档位</span>' + why(tiers) +
+        '<table class="tier-tbl"><tr><th style="width:16%">档位</th><th style="width:16%">类型</th><th>面值</th><th>门槛（满）</th><th>库存</th><th>概率 %</th><th></th></tr>' + tierRows(f) + "</table>" +
+        '<div class="tier-foot"><button class="btn sm ghost" id="fx-add">＋ 加一档</button><span class="sum" id="fx-sum"></span></div></div>';
+    }
+    if (needDates) {
+      secs += '<div class="fix-sec"><span class="lbl">活动时间</span>' + why(tw) + (tw.length ? "" : '<p class="fix-why">需求没有说活动时间，已按活动节点预填，请确认</p>') +
+        '<div class="fix-inline"><input type="date" id="fx-start" value="' + esc(f.start) + '"> 至 <input type="date" id="fx-end" value="' + esc(f.end) + '"><span class="muted small">按站点当地时区，开始当天 00:00 到结束当天 23:59</span></div></div>';
+    }
+    if (wins.length) {
+      secs += '<div class="fix-sec"><span class="lbl">每人最多中奖次数</span>' + why(wins) + '<div class="fix-inline"><input type="number" id="fx-wins" min="1" style="width:120px" value="' + esc(f.wins != null ? Math.min(f.wins, s.per_user_draws || f.wins) : 1) + '"><span class="muted small">不能超过参与次数（' + esc(s.per_user_draws) + " 次）</span></div></div>";
+    }
+    var other = (pc.issues || []).filter(function (i) { return [reg, tiers, tw, wins].every(function (l) { return l.indexOf(i) < 0; }); });
+    if (other.length) secs += '<div class="fix-sec">' + why(other) + "</div>";
+    return '<div class="card fix' + (pc.status === "blocked" ? " blocked" : "") + '"><div class="fix-head"><h2>' + (pc.status === "blocked" ? "这句需求有冲突，改一下就能继续" : "还差几处信息，直接在这里补") +
+      "</h2></div><p class=\"muted small\" style=\"margin:0 0 4px\">已经听懂的部分预先填好了。改完点「应用并重新检查」，不用回头重写需求。</p>" + secs +
+      '<div class="fix-actions"><span class="hint">也可以改上面的原话后重新解析</span><button class="btn primary" id="fx-apply">应用并重新检查</button></div></div>';
+  }
+  function readTiers() {
+    var f = S.fix;
+    document.querySelectorAll(".tier-tbl tr[data-row]").forEach(function (tr) {
+      var t = f.tiers[+tr.dataset.row];
+      tr.querySelectorAll("[data-k]").forEach(function (inp) {
+        var k = inp.dataset.k, v = inp.value;
+        t[k] = k === "label" || k === "reward_type" ? v : v === "" ? null : Number(v);
+      });
+    });
+  }
+  function paintSum() {
+    var el = document.getElementById("fx-sum"); if (!el) return;
+    var sum = S.fix.tiers.reduce(function (a, t) { return a + (Number(t.probability) || 0); }, 0);
+    sum = Math.round(sum * 10) / 10;
+    el.className = "sum" + (sum > 100 ? " bad" : "");
+    el.textContent = "合计中奖概率 " + sum + "%" + (sum > 100 ? "，超过 100%，请调低" : "，未中奖 " + Math.round((100 - sum) * 10) / 10 + "%");
+  }
+  function bindFix(d) {
+    var f = S.fix;
+    document.querySelectorAll("[data-split]").forEach(function (c) {
+      c.onchange = function () { f.split = Array.prototype.filter.call(document.querySelectorAll("[data-split]"), function (x) { return x.checked; }).map(function (x) { return x.dataset.split; }); };
+    });
+    var tb = document.querySelector(".tier-tbl");
+    if (tb) {
+      tb.addEventListener("input", function () { readTiers(); paintSum(); });
+      tb.addEventListener("change", function (e) { if (e.target.dataset.k === "reward_type") { readTiers(); renderParsed(); } });
+      tb.querySelectorAll("[data-del]").forEach(function (b) { b.onclick = function () { readTiers(); if (f.tiers.length > 1) f.tiers.splice(+b.dataset.del, 1); renderParsed(); }; });
+      document.getElementById("fx-add").onclick = function () { readTiers(); if (f.tiers.length >= 6) return toast("最多 6 档", true); f.tiers.push({ label: "第 " + (f.tiers.length + 1) + " 档", reward_type: "points", value: 100, min_spend: null, stock_total: 1000, probability: 10 }); renderParsed(); };
+      paintSum();
+    }
+    document.getElementById("fx-apply").onclick = function () { applyFix(d, this); };
+  }
+  function applyFix(d, btn) {
+    var f = S.fix, s = d.slots || {}, patch = {}, pc = d.precheck || {};
+    if (document.querySelector(".tier-tbl")) {
+      readTiers();
+      for (var i = 0; i < f.tiers.length; i++) {
+        var t = f.tiers[i];
+        if (!t.stock_total || t.stock_total < 1) return toast("「" + t.label + "」的库存要大于 0", true);
+        if (t.probability == null || t.probability <= 0) return toast("「" + t.label + "」的概率要大于 0", true);
+        if (t.reward_type !== "free_shipping" && !(t.value > 0)) return toast("「" + t.label + "」的面值要大于 0", true);
+      }
+      var sum = f.tiers.reduce(function (a, t) { return a + t.probability; }, 0);
+      if (sum > 100 + 1e-9) return toast("各档概率合计 " + sum + "%，超过 100%", true);
+      patch.tiers = f.tiers.map(function (t) {
+        return { label: t.label, reward_type: t.reward_type, value: t.reward_type === "free_shipping" ? 1 : t.value, currency: null,
+          min_spend: t.reward_type === "coupon" ? t.min_spend : null, stock_total: t.stock_total, probability: Math.round(t.probability * 10) / 1000 };
+      });
+    }
+    if (document.querySelector("[data-split]")) {
+      if (!f.split.length) return toast("至少勾选一个站点", true);
+      S.split = f.split.slice();
+      patch.sites = [{ region: f.split[0], said: (siteOf(f.split[0]) || {}).name_zh || f.split[0] }];
+    }
+    var sel = document.getElementById("fx-site");
+    if (sel) { if (!sel.value) return toast("请选择站点", true); f.site = sel.value; patch.sites = [{ region: sel.value, said: (siteOf(sel.value) || {}).name_zh }]; }
+    var st = document.getElementById("fx-start"), en = document.getElementById("fx-end");
+    if (st) {
+      if (!st.value || !en.value) return toast("请填写开始和结束日期", true);
+      if (st.value > en.value) return toast("开始日期晚于结束日期", true);
+      f.start = st.value; f.end = en.value;
+      patch.start = { date: st.value, time: null }; patch.end = { date: en.value, time: null };
+    }
+    var w = document.getElementById("fx-wins");
+    if (w) { f.wins = Number(w.value); patch.per_user_wins = f.wins; patch.wins_unlimited = false; }
+    busy(btn, true, "检查中");
+    api("/api/console/recheck", { session: d.session, patch: patch }).then(function (nd) {
+      S.parse = nd; S.fix = null;
+      if (splitSites().length > 1) S.currency = "";
+      else S.currency = S.currency || (nd.currency || {}).value || "";
+      if (!S.pick) { var first = (nd.directions || []).filter(function (x) { return x.implemented; })[0]; if (first) S.pick = first.key; }
+      renderParsed();
+      toast((nd.precheck || {}).status ? "还有问题，见上方" : "检查通过，可以生成配置了");
+    }).catch(fail).then(function () { busy(btn, false); });
+  }
+  function genSplit(d, gen) {
+    var x = (d.directions || []).filter(function (y) { return y.key === S.pick; })[0], b = document.getElementById("budget").value, ids = [], regs = splitSites().slice();
+    busy(gen, true, "生成中");
+    regs.reduce(function (p, r) {
+      return p.then(function () {
+        var st = siteOf(r) || {};
+        return api("/api/console/create", { session: d.session, gameplay: x ? x.gameplay : null, bank: x ? x.bank || null : null, budget: b ? Number(b) : null,
+          currency: st.currency, patch: { sites: [{ region: r, said: st.name_zh || r }] } }).then(function (dr) { ids.push({ id: dr.id, name: (st.name_zh || r) + " · " + st.currency }); });
+      });
+    }, Promise.resolve()).then(function () {
+      toast("已按站点生成 " + ids.length + " 份草稿，页面顶部可以切换");
+      S.splitDrafts = ids; S.parse = null; S.text = ""; S.split = null; location.hash = "draft/" + ids[0].id;
+    }).catch(fail).then(function () { busy(gen, false); });
+  }
+
   // ------------------------------------------------------------------ draft
   function viewDraft(d) {
     var r = d.result || {}, cfg = r.config, st = STATE[d.state] || [d.state, ""];
     var mode = (d.kind === "create" || d.kind === "modify" || d.kind === "reuse") ? ((r.calls || []).length ? badge(["AI 生成", "blue"]) : badge(["规则生成 · 未调用 AI", ""])) : "";
     var head = '<div class="row" style="margin-bottom:6px"><h1 class="grow">' + esc(KIND[d.kind] || d.kind) + (cfg ? " · " + esc(cfg.activity_id) : "") + "</h1>" + badge(st) + " " + mode + "</div>" +
       '<p class="lead">“' + esc(d.text) + "”" + (d.base_activity ? '　<a href="#act/' + esc(d.base_activity) + '">← 返回原活动 v' + d.base_version + "</a>" : "") + "</p>";
+    var sib = (S.splitDrafts || []).some(function (x) { return x.id === d.id; }) ? S.splitDrafts : null;
+    if (sib) head += '<div class="alert info split-bar"><b>这句需求按站点拆成了 ' + sib.length + ' 份草稿，分别确认生效：</b> ' + sib.map(function (x) {
+      return '<a class="btn sm ' + (x.id === d.id ? "primary" : "ghost") + '" href="#draft/' + x.id + '">' + esc(x.name) + "</a>"; }).join(" ") + "</div>";
     if (!cfg) {
       $main.innerHTML = head + '<div class="alert ' + (r.status === "blocked" ? "err" : "warn") + '"><b>' + (r.status === "blocked" ? "无法生成配置" : "需要补充信息") + "</b><ul>" +
         (r.issues || []).map(function (i) { return "<li>" + esc(i.message) + "</li>"; }).join("") + (r.questions || []).filter(function (q) { return !(r.issues || []).some(function (i) { return i.message === q; }); }).map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") +
