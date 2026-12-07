@@ -591,12 +591,12 @@
     el.innerHTML = '<h2>已驳回</h2><p class="muted">配置没有生效。可以按审批意见重新描述。</p>' + hist;
   }
 
-  // 这一版走哪条路：新建 / 跨站点复用 → 一定审批；修改 / 回滚 → 涉钱字段或活动进行中才审批，否则二次确认后直接生效
+  // 这一版走哪条路：新建、跨站点复用、修改线上活动、回滚，全部二次确认 + 审批后才生效；原因列表告诉审核人重点看什么
   function approvalPath(d) {
     var risk = (d.result || {}).risk || {};
     if (d.kind === "create") return { need: true, reasons: ["新建活动：奖品、概率、库存属于涉钱字段"] };
     if (d.kind === "reuse") return { need: true, reasons: ["跨站点复用：在新站点新建活动，奖品与预算需要审批"] };
-    return { need: !!risk.approval, reasons: risk.reasons || [] };
+    return { need: true, reasons: (risk.reasons && risk.reasons.length) ? risk.reasons : ["修改线上活动：所有改动都需要审批后生效"] };
   }
 
   function confirmModal(d, cfg, scored) {

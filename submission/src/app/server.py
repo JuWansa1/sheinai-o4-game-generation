@@ -610,6 +610,9 @@ class Handler(BaseHTTPRequestHandler):
                 risk = {"approval": True, "confirm": True, "reasons": ["新建活动：奖品、概率、库存属于涉钱字段"]}
             elif d["kind"] == "reuse":   # 复用到别的站点 = 一场新活动，奖品和预算都是新的，和新建一样必须审批
                 risk = {"approval": True, "confirm": True, "reasons": ["跨站点复用：在新站点新建活动，奖品与预算需要审批"]}
+            else:   # 线上活动的任何改动（含时间、文案、回滚）都要审批；涉钱 / 进行中的原因照样列出来给审核人看
+                why = list(risk.get("reasons") or [])
+                risk = {"approval": True, "confirm": True, "reasons": why or ["修改线上活动：所有改动都需要审批后生效"]}
             if risk.get("approval"):
                 card = {"title": "活动变更待审批", "activity_id": cfg["activity_id"], "kind": d["kind"], "text": d["text"],
                         "reasons": risk.get("reasons"), "changes": ck.scored_changes(res.get("changes") or [])[:20],
