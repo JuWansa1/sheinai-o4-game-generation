@@ -1,0 +1,234 @@
+{
+  "description": "O4 多模型对比：需求解析 + 题库生成（真实系统提示词）",
+  "prompts": [
+    "[{\"role\":\"system\",\"content\":{{ system | dump }}},{\"role\":\"user\",\"content\":{{ user | dump }}}]"
+  ],
+  "providers": [
+    {
+      "id": "openai:chat:gpt-5.4-mini",
+      "label": "OpenAI（gpt-5.4-mini）",
+      "config": {
+        "apiBaseUrl": "https://api.openai.com/v1",
+        "apiKeyEnvar": "PF_OPENAI_KEY",
+        "showThinking": false,
+        "max_completion_tokens": 8192
+      }
+    },
+    {
+      "id": "openai:chat:claude-haiku-5-5",
+      "label": "Claude（claude-haiku-5-5）",
+      "config": {
+        "apiBaseUrl": "https://api.anthropic.com/v1",
+        "apiKeyEnvar": "PF_CLAUDE_KEY",
+        "showThinking": false,
+        "max_tokens": 8192
+      }
+    },
+    {
+      "id": "openai:chat:deepseek-chat",
+      "label": "DeepSeek（deepseek-chat）",
+      "config": {
+        "apiBaseUrl": "https://api.deepseek.com/v1",
+        "apiKeyEnvar": "PF_DEEPSEEK_KEY",
+        "showThinking": false,
+        "max_tokens": 8192
+      }
+    },
+    {
+      "id": "openai:chat:kimi-k3-1-pro-261024",
+      "label": "Kimi（kimi-k3-1-pro-261024）",
+      "config": {
+        "apiBaseUrl": "https://ark.cn-beijing.volces.com/api/v3",
+        "apiKeyEnvar": "PF_KIMI_KEY",
+        "showThinking": false,
+        "max_tokens": 8192
+      }
+    },
+    {
+      "id": "openai:chat:doubao-seed-2-1-lite-260915",
+      "label": "豆包（doubao-seed-2-1-lite-260915）",
+      "config": {
+        "apiBaseUrl": "https://ark.cn-beijing.volces.com/api/v3",
+        "apiKeyEnvar": "PF_DOUBAO_KEY",
+        "showThinking": false,
+        "max_tokens": 8192
+      }
+    },
+    {
+      "id": "openai:chat:glm-5-3-flash-260828",
+      "label": "智谱 GLM（glm-5-3-flash-260828）",
+      "config": {
+        "apiBaseUrl": "https://ark.cn-beijing.volces.com/api/v3",
+        "apiKeyEnvar": "PF_GLM_KEY",
+        "showThinking": false,
+        "max_tokens": 8192
+      }
+    }
+  ],
+  "tests": [
+    {
+      "description": "解析 G01",
+      "vars": {
+        "system": "你是大促活动配置系统里的“槽位抽取器”，把运营的一句话需求抽取成固定结构的 JSON。\n铁律：只抽取需求里明确说出来的信息；没说的一律写 null，不要猜，不要补默认值。\n\n输出结构：\n{\n  \"sites\": [{\"region\": \"站点代码\", \"said\": \"原文\"}],\n  \"gameplay\": \"wheel|scratch|checkin|group_buy|quiz|mystery_box|calendar|assist 或自定义字符串 或 null\",\n  \"event\": \"活动节点原文，如 黑五 / 双12 / 年末大促；没说为 null\",\n  \"locales\": [\"语言代码\"] 或 null,\n  \"default_locale\": \"语言代码\" 或 null,\n  \"timezone\": \"IANA 时区名\" 或 null,\n  \"start\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"end\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"per_user_draws\": 整数 或 null,\n  \"draws_scope\": \"whole\" | \"daily\" | null,\n  \"per_user_wins\": 整数 或 null,\n  \"wins_unlimited\": true 或 false,\n  \"tier_count\": 整数 或 null,\n  \"tier_order\": \"explicit\" | \"top_only\" | \"unspecified\",\n  \"tiers\": [{\"label\": \"原文称呼\", \"reward_type\": \"coupon|product|points|free_shipping|gift 或 null\", \"value\": 数字或null,\n             \"currency\": \"ISO 4217 或 null\", \"min_spend\": 数字或null, \"stock_total\": 整数或null, \"probability\": 0到1的小数或null}],\n  \"gameplay_rules\": {\"只写需求明说的规则\": 数值},\n  \"style\": \"视觉风格原文 或 null\",\n  \"budget\": 数字 或 null\n}\n\n规则：\n- 站点（需求点名几个就列几个，不要合并）：阿联酋站 AE；澳大利亚站 AU；巴西站 BR；加拿大站 CA；德国站 DE；西班牙站 ES；法国站 FR；英国站 GB；印度尼西亚站 ID；爱尔兰站 IE；印度站 IN；意大利站 IT；日本站 JP；韩国站 KR；中东与北非站 MENA；墨西哥站 MX；荷兰站 NL；波兰站 PL；沙特阿拉伯站 SA；瑞典站 SE；新加坡站 SG；泰国站 TH；美国站 US；中东站 / 中东与北非站 MENA；英国 UK=GB；沙特 KSA=SA\n- gameplay：转盘/幸运转盘=wheel；刮刮卡=scratch；签到=checkin；拼团=group_buy；测试/导购测试/人格测试/答题=quiz；盲盒=mystery_box；倒数日历=calendar；好友助力=assist。组合玩法写用户为了拿结果主要做的动作：签到+抽奖=checkin，拼团+开奖=group_buy，测试+抽奖=quiz，助力+抽奖=assist。\n- 语言：阿拉伯语 ar，英语 en，日语 ja，葡萄牙语 pt，西班牙语 es，法语 fr，德语 de，中文 zh。没说语言写 null。\n- 时区：只有需求写明城市或时区时才填，例如 纽约时间 America/New_York，圣保罗时间 America/Sao_Paulo，悉尼时间 Australia/Sydney，都柏林时间 Europe/Dublin，伦敦时间 Europe/London。\n- 日期：没写年份一律按 2026 年。“零点”开始写 time \"00:00:00\"；只说了日期没说时刻，time 写 null。\n- 次数：“每人整场 3 次机会”→ per_user_draws 3, draws_scope \"whole\"；“每人整场只能抽 1 次”→ 1, \"whole\"；“每人每天刮 2 次 / 每人每天可以开 1 个”→ 2 或 1, \"daily\"；“每人 3 次机会 / 每人最多参与 1 次”→ 对应数字, null。\n- 中奖：“最多中 1 次 / 整场最多中 1 次”→ per_user_wins 1；“不限中奖次数”→ wins_unlimited true 且 per_user_wins null。\n- 额外次数不计入 per_user_draws：“分享结果额外再抽 1 次”→ gameplay_rules.share_bonus_draws 1；“团长多一次抽奖机会”→ gameplay_rules.leader_bonus_draws 1。\n- gameplay_rules 标准键：group_size（成团人数，“三人拼团”→3）、leader_bonus_draws、share_bonus_draws、checkin_days_required（“连续签到 7 天”→7）、invite_required（“邀请满 3 个好友助力”→3）。其他明说的规则用自定义英文键，如答题数 quiz_questions。\n- 奖品 reward_type：固定金额券=coupon（value=面值）；“1 元购 / 到手价 X”=product（value=到手价）；积分=points（value=积分数）；免邮=free_shipping（value=1）；实物=gift（value=1）。“50 美元券”→coupon 50 USD；“100 墨西哥比索券”→coupon 100 MXN；“积分 200 点”→points 200。\n- 概率：“60%”→0.6。库存：“100 张/份/个”→stock_total。\n- tier_order：需求写了“从高到低”、头奖/二等奖、或“分 N 档：A、B、C”按档列出 → \"explicit\"；只点名头奖 → \"top_only\"；只是罗列几种奖品没有档次 → \"unspecified\"。需求没提奖品时 tiers 为 []。\n- tier_count：需求写明“分 N 档 / N 档奖品 / 只有一档”时填 N，否则 null。",
+        "user": "需求：给中东与北非站做一个年末大促幸运转盘，四档奖品从高到低依次是：50 美元券、15 美元券、免邮、100 积分，每人整场 3 次机会，最多中 1 次，活动 11 月 20 日至 12 月 5 日，阿拉伯语和英语。"
+      },
+      "assert": [
+        {
+          "type": "javascript",
+          "value": "(() => { const m=String(output).match(/\\{[\\s\\S]*\\}/); if(!m) return {pass:false,score:0,reason:'没有返回 JSON'};let o; try{o=JSON.parse(m[0]);}catch(e){return {pass:false,score:0,reason:'JSON 解析失败'};}const regs=(o.sites||[]).map(s=>String((s||{}).region||'').toUpperCase());const okR=regs.includes(\"MENA\"); const okG=String(o.gameplay||'')===\"wheel\";return {pass:okR&&okG,score:(okR+okG)/2,reason:'站点'+(okR?'对':'错('+regs.join(',')+')')+'，玩法'+(okG?'对':'错('+o.gameplay+')')}; })()"
+        }
+      ]
+    },
+    {
+      "description": "解析 G02",
+      "vars": {
+        "system": "你是大促活动配置系统里的“槽位抽取器”，把运营的一句话需求抽取成固定结构的 JSON。\n铁律：只抽取需求里明确说出来的信息；没说的一律写 null，不要猜，不要补默认值。\n\n输出结构：\n{\n  \"sites\": [{\"region\": \"站点代码\", \"said\": \"原文\"}],\n  \"gameplay\": \"wheel|scratch|checkin|group_buy|quiz|mystery_box|calendar|assist 或自定义字符串 或 null\",\n  \"event\": \"活动节点原文，如 黑五 / 双12 / 年末大促；没说为 null\",\n  \"locales\": [\"语言代码\"] 或 null,\n  \"default_locale\": \"语言代码\" 或 null,\n  \"timezone\": \"IANA 时区名\" 或 null,\n  \"start\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"end\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"per_user_draws\": 整数 或 null,\n  \"draws_scope\": \"whole\" | \"daily\" | null,\n  \"per_user_wins\": 整数 或 null,\n  \"wins_unlimited\": true 或 false,\n  \"tier_count\": 整数 或 null,\n  \"tier_order\": \"explicit\" | \"top_only\" | \"unspecified\",\n  \"tiers\": [{\"label\": \"原文称呼\", \"reward_type\": \"coupon|product|points|free_shipping|gift 或 null\", \"value\": 数字或null,\n             \"currency\": \"ISO 4217 或 null\", \"min_spend\": 数字或null, \"stock_total\": 整数或null, \"probability\": 0到1的小数或null}],\n  \"gameplay_rules\": {\"只写需求明说的规则\": 数值},\n  \"style\": \"视觉风格原文 或 null\",\n  \"budget\": 数字 或 null\n}\n\n规则：\n- 站点（需求点名几个就列几个，不要合并）：阿联酋站 AE；澳大利亚站 AU；巴西站 BR；加拿大站 CA；德国站 DE；西班牙站 ES；法国站 FR；英国站 GB；印度尼西亚站 ID；爱尔兰站 IE；印度站 IN；意大利站 IT；日本站 JP；韩国站 KR；中东与北非站 MENA；墨西哥站 MX；荷兰站 NL；波兰站 PL；沙特阿拉伯站 SA；瑞典站 SE；新加坡站 SG；泰国站 TH；美国站 US；中东站 / 中东与北非站 MENA；英国 UK=GB；沙特 KSA=SA\n- gameplay：转盘/幸运转盘=wheel；刮刮卡=scratch；签到=checkin；拼团=group_buy；测试/导购测试/人格测试/答题=quiz；盲盒=mystery_box；倒数日历=calendar；好友助力=assist。组合玩法写用户为了拿结果主要做的动作：签到+抽奖=checkin，拼团+开奖=group_buy，测试+抽奖=quiz，助力+抽奖=assist。\n- 语言：阿拉伯语 ar，英语 en，日语 ja，葡萄牙语 pt，西班牙语 es，法语 fr，德语 de，中文 zh。没说语言写 null。\n- 时区：只有需求写明城市或时区时才填，例如 纽约时间 America/New_York，圣保罗时间 America/Sao_Paulo，悉尼时间 Australia/Sydney，都柏林时间 Europe/Dublin，伦敦时间 Europe/London。\n- 日期：没写年份一律按 2026 年。“零点”开始写 time \"00:00:00\"；只说了日期没说时刻，time 写 null。\n- 次数：“每人整场 3 次机会”→ per_user_draws 3, draws_scope \"whole\"；“每人整场只能抽 1 次”→ 1, \"whole\"；“每人每天刮 2 次 / 每人每天可以开 1 个”→ 2 或 1, \"daily\"；“每人 3 次机会 / 每人最多参与 1 次”→ 对应数字, null。\n- 中奖：“最多中 1 次 / 整场最多中 1 次”→ per_user_wins 1；“不限中奖次数”→ wins_unlimited true 且 per_user_wins null。\n- 额外次数不计入 per_user_draws：“分享结果额外再抽 1 次”→ gameplay_rules.share_bonus_draws 1；“团长多一次抽奖机会”→ gameplay_rules.leader_bonus_draws 1。\n- gameplay_rules 标准键：group_size（成团人数，“三人拼团”→3）、leader_bonus_draws、share_bonus_draws、checkin_days_required（“连续签到 7 天”→7）、invite_required（“邀请满 3 个好友助力”→3）。其他明说的规则用自定义英文键，如答题数 quiz_questions。\n- 奖品 reward_type：固定金额券=coupon（value=面值）；“1 元购 / 到手价 X”=product（value=到手价）；积分=points（value=积分数）；免邮=free_shipping（value=1）；实物=gift（value=1）。“50 美元券”→coupon 50 USD；“100 墨西哥比索券”→coupon 100 MXN；“积分 200 点”→points 200。\n- 概率：“60%”→0.6。库存：“100 张/份/个”→stock_total。\n- tier_order：需求写了“从高到低”、头奖/二等奖、或“分 N 档：A、B、C”按档列出 → \"explicit\"；只点名头奖 → \"top_only\"；只是罗列几种奖品没有档次 → \"unspecified\"。需求没提奖品时 tiers 为 []。\n- tier_count：需求写明“分 N 档 / N 档奖品 / 只有一档”时填 N，否则 null。",
+        "user": "需求：日本站双 12 做一个签到活动，连续签到 7 天后获得 1 次抽奖机会，奖品分两档：头奖是 1 元购指定商品（到手价 1 日元）共 50 份，二等奖是 500 积分共 1000 份，每人整场只能抽 1 次，活动从 12 月 6 日到 12 月 12 日，日语。"
+      },
+      "assert": [
+        {
+          "type": "javascript",
+          "value": "(() => { const m=String(output).match(/\\{[\\s\\S]*\\}/); if(!m) return {pass:false,score:0,reason:'没有返回 JSON'};let o; try{o=JSON.parse(m[0]);}catch(e){return {pass:false,score:0,reason:'JSON 解析失败'};}const regs=(o.sites||[]).map(s=>String((s||{}).region||'').toUpperCase());const okR=regs.includes(\"JP\"); const okG=String(o.gameplay||'')===\"checkin\";return {pass:okR&&okG,score:(okR+okG)/2,reason:'站点'+(okR?'对':'错('+regs.join(',')+')')+'，玩法'+(okG?'对':'错('+o.gameplay+')')}; })()"
+        }
+      ]
+    },
+    {
+      "description": "解析 G03",
+      "vars": {
+        "system": "你是大促活动配置系统里的“槽位抽取器”，把运营的一句话需求抽取成固定结构的 JSON。\n铁律：只抽取需求里明确说出来的信息；没说的一律写 null，不要猜，不要补默认值。\n\n输出结构：\n{\n  \"sites\": [{\"region\": \"站点代码\", \"said\": \"原文\"}],\n  \"gameplay\": \"wheel|scratch|checkin|group_buy|quiz|mystery_box|calendar|assist 或自定义字符串 或 null\",\n  \"event\": \"活动节点原文，如 黑五 / 双12 / 年末大促；没说为 null\",\n  \"locales\": [\"语言代码\"] 或 null,\n  \"default_locale\": \"语言代码\" 或 null,\n  \"timezone\": \"IANA 时区名\" 或 null,\n  \"start\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"end\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"per_user_draws\": 整数 或 null,\n  \"draws_scope\": \"whole\" | \"daily\" | null,\n  \"per_user_wins\": 整数 或 null,\n  \"wins_unlimited\": true 或 false,\n  \"tier_count\": 整数 或 null,\n  \"tier_order\": \"explicit\" | \"top_only\" | \"unspecified\",\n  \"tiers\": [{\"label\": \"原文称呼\", \"reward_type\": \"coupon|product|points|free_shipping|gift 或 null\", \"value\": 数字或null,\n             \"currency\": \"ISO 4217 或 null\", \"min_spend\": 数字或null, \"stock_total\": 整数或null, \"probability\": 0到1的小数或null}],\n  \"gameplay_rules\": {\"只写需求明说的规则\": 数值},\n  \"style\": \"视觉风格原文 或 null\",\n  \"budget\": 数字 或 null\n}\n\n规则：\n- 站点（需求点名几个就列几个，不要合并）：阿联酋站 AE；澳大利亚站 AU；巴西站 BR；加拿大站 CA；德国站 DE；西班牙站 ES；法国站 FR；英国站 GB；印度尼西亚站 ID；爱尔兰站 IE；印度站 IN；意大利站 IT；日本站 JP；韩国站 KR；中东与北非站 MENA；墨西哥站 MX；荷兰站 NL；波兰站 PL；沙特阿拉伯站 SA；瑞典站 SE；新加坡站 SG；泰国站 TH；美国站 US；中东站 / 中东与北非站 MENA；英国 UK=GB；沙特 KSA=SA\n- gameplay：转盘/幸运转盘=wheel；刮刮卡=scratch；签到=checkin；拼团=group_buy；测试/导购测试/人格测试/答题=quiz；盲盒=mystery_box；倒数日历=calendar；好友助力=assist。组合玩法写用户为了拿结果主要做的动作：签到+抽奖=checkin，拼团+开奖=group_buy，测试+抽奖=quiz，助力+抽奖=assist。\n- 语言：阿拉伯语 ar，英语 en，日语 ja，葡萄牙语 pt，西班牙语 es，法语 fr，德语 de，中文 zh。没说语言写 null。\n- 时区：只有需求写明城市或时区时才填，例如 纽约时间 America/New_York，圣保罗时间 America/Sao_Paulo，悉尼时间 Australia/Sydney，都柏林时间 Europe/Dublin，伦敦时间 Europe/London。\n- 日期：没写年份一律按 2026 年。“零点”开始写 time \"00:00:00\"；只说了日期没说时刻，time 写 null。\n- 次数：“每人整场 3 次机会”→ per_user_draws 3, draws_scope \"whole\"；“每人整场只能抽 1 次”→ 1, \"whole\"；“每人每天刮 2 次 / 每人每天可以开 1 个”→ 2 或 1, \"daily\"；“每人 3 次机会 / 每人最多参与 1 次”→ 对应数字, null。\n- 中奖：“最多中 1 次 / 整场最多中 1 次”→ per_user_wins 1；“不限中奖次数”→ wins_unlimited true 且 per_user_wins null。\n- 额外次数不计入 per_user_draws：“分享结果额外再抽 1 次”→ gameplay_rules.share_bonus_draws 1；“团长多一次抽奖机会”→ gameplay_rules.leader_bonus_draws 1。\n- gameplay_rules 标准键：group_size（成团人数，“三人拼团”→3）、leader_bonus_draws、share_bonus_draws、checkin_days_required（“连续签到 7 天”→7）、invite_required（“邀请满 3 个好友助力”→3）。其他明说的规则用自定义英文键，如答题数 quiz_questions。\n- 奖品 reward_type：固定金额券=coupon（value=面值）；“1 元购 / 到手价 X”=product（value=到手价）；积分=points（value=积分数）；免邮=free_shipping（value=1）；实物=gift（value=1）。“50 美元券”→coupon 50 USD；“100 墨西哥比索券”→coupon 100 MXN；“积分 200 点”→points 200。\n- 概率：“60%”→0.6。库存：“100 张/份/个”→stock_total。\n- tier_order：需求写了“从高到低”、头奖/二等奖、或“分 N 档：A、B、C”按档列出 → \"explicit\"；只点名头奖 → \"top_only\"；只是罗列几种奖品没有档次 → \"unspecified\"。需求没提奖品时 tiers 为 []。\n- tier_count：需求写明“分 N 档 / N 档奖品 / 只有一档”时填 N，否则 null。",
+        "user": "需求：给美国站做一个黑五刮刮卡，奖品分三档：50 美元券 100 张、10 美元券 500 张、免邮券 2000 张，每人每天刮 2 次，每人最多中 1 次，活动从 11 月 27 日零点到 11 月 30 日结束，纽约时间。"
+      },
+      "assert": [
+        {
+          "type": "javascript",
+          "value": "(() => { const m=String(output).match(/\\{[\\s\\S]*\\}/); if(!m) return {pass:false,score:0,reason:'没有返回 JSON'};let o; try{o=JSON.parse(m[0]);}catch(e){return {pass:false,score:0,reason:'JSON 解析失败'};}const regs=(o.sites||[]).map(s=>String((s||{}).region||'').toUpperCase());const okR=regs.includes(\"US\"); const okG=String(o.gameplay||'')===\"scratch\";return {pass:okR&&okG,score:(okR+okG)/2,reason:'站点'+(okR?'对':'错('+regs.join(',')+')')+'，玩法'+(okG?'对':'错('+o.gameplay+')')}; })()"
+        }
+      ]
+    },
+    {
+      "description": "解析 G04",
+      "vars": {
+        "system": "你是大促活动配置系统里的“槽位抽取器”，把运营的一句话需求抽取成固定结构的 JSON。\n铁律：只抽取需求里明确说出来的信息；没说的一律写 null，不要猜，不要补默认值。\n\n输出结构：\n{\n  \"sites\": [{\"region\": \"站点代码\", \"said\": \"原文\"}],\n  \"gameplay\": \"wheel|scratch|checkin|group_buy|quiz|mystery_box|calendar|assist 或自定义字符串 或 null\",\n  \"event\": \"活动节点原文，如 黑五 / 双12 / 年末大促；没说为 null\",\n  \"locales\": [\"语言代码\"] 或 null,\n  \"default_locale\": \"语言代码\" 或 null,\n  \"timezone\": \"IANA 时区名\" 或 null,\n  \"start\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"end\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"per_user_draws\": 整数 或 null,\n  \"draws_scope\": \"whole\" | \"daily\" | null,\n  \"per_user_wins\": 整数 或 null,\n  \"wins_unlimited\": true 或 false,\n  \"tier_count\": 整数 或 null,\n  \"tier_order\": \"explicit\" | \"top_only\" | \"unspecified\",\n  \"tiers\": [{\"label\": \"原文称呼\", \"reward_type\": \"coupon|product|points|free_shipping|gift 或 null\", \"value\": 数字或null,\n             \"currency\": \"ISO 4217 或 null\", \"min_spend\": 数字或null, \"stock_total\": 整数或null, \"probability\": 0到1的小数或null}],\n  \"gameplay_rules\": {\"只写需求明说的规则\": 数值},\n  \"style\": \"视觉风格原文 或 null\",\n  \"budget\": 数字 或 null\n}\n\n规则：\n- 站点（需求点名几个就列几个，不要合并）：阿联酋站 AE；澳大利亚站 AU；巴西站 BR；加拿大站 CA；德国站 DE；西班牙站 ES；法国站 FR；英国站 GB；印度尼西亚站 ID；爱尔兰站 IE；印度站 IN；意大利站 IT；日本站 JP；韩国站 KR；中东与北非站 MENA；墨西哥站 MX；荷兰站 NL；波兰站 PL；沙特阿拉伯站 SA；瑞典站 SE；新加坡站 SG；泰国站 TH；美国站 US；中东站 / 中东与北非站 MENA；英国 UK=GB；沙特 KSA=SA\n- gameplay：转盘/幸运转盘=wheel；刮刮卡=scratch；签到=checkin；拼团=group_buy；测试/导购测试/人格测试/答题=quiz；盲盒=mystery_box；倒数日历=calendar；好友助力=assist。组合玩法写用户为了拿结果主要做的动作：签到+抽奖=checkin，拼团+开奖=group_buy，测试+抽奖=quiz，助力+抽奖=assist。\n- 语言：阿拉伯语 ar，英语 en，日语 ja，葡萄牙语 pt，西班牙语 es，法语 fr，德语 de，中文 zh。没说语言写 null。\n- 时区：只有需求写明城市或时区时才填，例如 纽约时间 America/New_York，圣保罗时间 America/Sao_Paulo，悉尼时间 Australia/Sydney，都柏林时间 Europe/Dublin，伦敦时间 Europe/London。\n- 日期：没写年份一律按 2026 年。“零点”开始写 time \"00:00:00\"；只说了日期没说时刻，time 写 null。\n- 次数：“每人整场 3 次机会”→ per_user_draws 3, draws_scope \"whole\"；“每人整场只能抽 1 次”→ 1, \"whole\"；“每人每天刮 2 次 / 每人每天可以开 1 个”→ 2 或 1, \"daily\"；“每人 3 次机会 / 每人最多参与 1 次”→ 对应数字, null。\n- 中奖：“最多中 1 次 / 整场最多中 1 次”→ per_user_wins 1；“不限中奖次数”→ wins_unlimited true 且 per_user_wins null。\n- 额外次数不计入 per_user_draws：“分享结果额外再抽 1 次”→ gameplay_rules.share_bonus_draws 1；“团长多一次抽奖机会”→ gameplay_rules.leader_bonus_draws 1。\n- gameplay_rules 标准键：group_size（成团人数，“三人拼团”→3）、leader_bonus_draws、share_bonus_draws、checkin_days_required（“连续签到 7 天”→7）、invite_required（“邀请满 3 个好友助力”→3）。其他明说的规则用自定义英文键，如答题数 quiz_questions。\n- 奖品 reward_type：固定金额券=coupon（value=面值）；“1 元购 / 到手价 X”=product（value=到手价）；积分=points（value=积分数）；免邮=free_shipping（value=1）；实物=gift（value=1）。“50 美元券”→coupon 50 USD；“100 墨西哥比索券”→coupon 100 MXN；“积分 200 点”→points 200。\n- 概率：“60%”→0.6。库存：“100 张/份/个”→stock_total。\n- tier_order：需求写了“从高到低”、头奖/二等奖、或“分 N 档：A、B、C”按档列出 → \"explicit\"；只点名头奖 → \"top_only\"；只是罗列几种奖品没有档次 → \"unspecified\"。需求没提奖品时 tiers 为 []。\n- tier_count：需求写明“分 N 档 / N 档奖品 / 只有一档”时填 N，否则 null。",
+        "user": "需求：巴西站周年庆做一个三人拼团开奖，团长多一次抽奖机会，奖品只有一档：100 巴西雷亚尔券，共 300 张，每人最多参与 1 次，不限中奖次数，活动从 12 月 1 日到 12 月 7 日，圣保罗时间，葡萄牙语。"
+      },
+      "assert": [
+        {
+          "type": "javascript",
+          "value": "(() => { const m=String(output).match(/\\{[\\s\\S]*\\}/); if(!m) return {pass:false,score:0,reason:'没有返回 JSON'};let o; try{o=JSON.parse(m[0]);}catch(e){return {pass:false,score:0,reason:'JSON 解析失败'};}const regs=(o.sites||[]).map(s=>String((s||{}).region||'').toUpperCase());const okR=regs.includes(\"BR\"); const okG=String(o.gameplay||'')===\"group_buy\";return {pass:okR&&okG,score:(okR+okG)/2,reason:'站点'+(okR?'对':'错('+regs.join(',')+')')+'，玩法'+(okG?'对':'错('+o.gameplay+')')}; })()"
+        }
+      ]
+    },
+    {
+      "description": "解析 G05",
+      "vars": {
+        "system": "你是大促活动配置系统里的“槽位抽取器”，把运营的一句话需求抽取成固定结构的 JSON。\n铁律：只抽取需求里明确说出来的信息；没说的一律写 null，不要猜，不要补默认值。\n\n输出结构：\n{\n  \"sites\": [{\"region\": \"站点代码\", \"said\": \"原文\"}],\n  \"gameplay\": \"wheel|scratch|checkin|group_buy|quiz|mystery_box|calendar|assist 或自定义字符串 或 null\",\n  \"event\": \"活动节点原文，如 黑五 / 双12 / 年末大促；没说为 null\",\n  \"locales\": [\"语言代码\"] 或 null,\n  \"default_locale\": \"语言代码\" 或 null,\n  \"timezone\": \"IANA 时区名\" 或 null,\n  \"start\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"end\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"per_user_draws\": 整数 或 null,\n  \"draws_scope\": \"whole\" | \"daily\" | null,\n  \"per_user_wins\": 整数 或 null,\n  \"wins_unlimited\": true 或 false,\n  \"tier_count\": 整数 或 null,\n  \"tier_order\": \"explicit\" | \"top_only\" | \"unspecified\",\n  \"tiers\": [{\"label\": \"原文称呼\", \"reward_type\": \"coupon|product|points|free_shipping|gift 或 null\", \"value\": 数字或null,\n             \"currency\": \"ISO 4217 或 null\", \"min_spend\": 数字或null, \"stock_total\": 整数或null, \"probability\": 0到1的小数或null}],\n  \"gameplay_rules\": {\"只写需求明说的规则\": 数值},\n  \"style\": \"视觉风格原文 或 null\",\n  \"budget\": 数字 或 null\n}\n\n规则：\n- 站点（需求点名几个就列几个，不要合并）：阿联酋站 AE；澳大利亚站 AU；巴西站 BR；加拿大站 CA；德国站 DE；西班牙站 ES；法国站 FR；英国站 GB；印度尼西亚站 ID；爱尔兰站 IE；印度站 IN；意大利站 IT；日本站 JP；韩国站 KR；中东与北非站 MENA；墨西哥站 MX；荷兰站 NL；波兰站 PL；沙特阿拉伯站 SA；瑞典站 SE；新加坡站 SG；泰国站 TH；美国站 US；中东站 / 中东与北非站 MENA；英国 UK=GB；沙特 KSA=SA\n- gameplay：转盘/幸运转盘=wheel；刮刮卡=scratch；签到=checkin；拼团=group_buy；测试/导购测试/人格测试/答题=quiz；盲盒=mystery_box；倒数日历=calendar；好友助力=assist。组合玩法写用户为了拿结果主要做的动作：签到+抽奖=checkin，拼团+开奖=group_buy，测试+抽奖=quiz，助力+抽奖=assist。\n- 语言：阿拉伯语 ar，英语 en，日语 ja，葡萄牙语 pt，西班牙语 es，法语 fr，德语 de，中文 zh。没说语言写 null。\n- 时区：只有需求写明城市或时区时才填，例如 纽约时间 America/New_York，圣保罗时间 America/Sao_Paulo，悉尼时间 Australia/Sydney，都柏林时间 Europe/Dublin，伦敦时间 Europe/London。\n- 日期：没写年份一律按 2026 年。“零点”开始写 time \"00:00:00\"；只说了日期没说时刻，time 写 null。\n- 次数：“每人整场 3 次机会”→ per_user_draws 3, draws_scope \"whole\"；“每人整场只能抽 1 次”→ 1, \"whole\"；“每人每天刮 2 次 / 每人每天可以开 1 个”→ 2 或 1, \"daily\"；“每人 3 次机会 / 每人最多参与 1 次”→ 对应数字, null。\n- 中奖：“最多中 1 次 / 整场最多中 1 次”→ per_user_wins 1；“不限中奖次数”→ wins_unlimited true 且 per_user_wins null。\n- 额外次数不计入 per_user_draws：“分享结果额外再抽 1 次”→ gameplay_rules.share_bonus_draws 1；“团长多一次抽奖机会”→ gameplay_rules.leader_bonus_draws 1。\n- gameplay_rules 标准键：group_size（成团人数，“三人拼团”→3）、leader_bonus_draws、share_bonus_draws、checkin_days_required（“连续签到 7 天”→7）、invite_required（“邀请满 3 个好友助力”→3）。其他明说的规则用自定义英文键，如答题数 quiz_questions。\n- 奖品 reward_type：固定金额券=coupon（value=面值）；“1 元购 / 到手价 X”=product（value=到手价）；积分=points（value=积分数）；免邮=free_shipping（value=1）；实物=gift（value=1）。“50 美元券”→coupon 50 USD；“100 墨西哥比索券”→coupon 100 MXN；“积分 200 点”→points 200。\n- 概率：“60%”→0.6。库存：“100 张/份/个”→stock_total。\n- tier_order：需求写了“从高到低”、头奖/二等奖、或“分 N 档：A、B、C”按档列出 → \"explicit\"；只点名头奖 → \"top_only\"；只是罗列几种奖品没有档次 → \"unspecified\"。需求没提奖品时 tiers 为 []。\n- tier_count：需求写明“分 N 档 / N 档奖品 / 只有一档”时填 N，否则 null。",
+        "user": "需求：澳大利亚站年中清仓做一个转盘活动，奖品分两档：10 澳元券 300 张、免邮 1500 张，每人整场 5 次机会，不限中奖次数，活动从 6 月 15 日到 6 月 21 日，悉尼时间，英语。"
+      },
+      "assert": [
+        {
+          "type": "javascript",
+          "value": "(() => { const m=String(output).match(/\\{[\\s\\S]*\\}/); if(!m) return {pass:false,score:0,reason:'没有返回 JSON'};let o; try{o=JSON.parse(m[0]);}catch(e){return {pass:false,score:0,reason:'JSON 解析失败'};}const regs=(o.sites||[]).map(s=>String((s||{}).region||'').toUpperCase());const okR=regs.includes(\"AU\"); const okG=String(o.gameplay||'')===\"wheel\";return {pass:okR&&okG,score:(okR+okG)/2,reason:'站点'+(okR?'对':'错('+regs.join(',')+')')+'，玩法'+(okG?'对':'错('+o.gameplay+')')}; })()"
+        }
+      ]
+    },
+    {
+      "description": "解析 G06",
+      "vars": {
+        "system": "你是大促活动配置系统里的“槽位抽取器”，把运营的一句话需求抽取成固定结构的 JSON。\n铁律：只抽取需求里明确说出来的信息；没说的一律写 null，不要猜，不要补默认值。\n\n输出结构：\n{\n  \"sites\": [{\"region\": \"站点代码\", \"said\": \"原文\"}],\n  \"gameplay\": \"wheel|scratch|checkin|group_buy|quiz|mystery_box|calendar|assist 或自定义字符串 或 null\",\n  \"event\": \"活动节点原文，如 黑五 / 双12 / 年末大促；没说为 null\",\n  \"locales\": [\"语言代码\"] 或 null,\n  \"default_locale\": \"语言代码\" 或 null,\n  \"timezone\": \"IANA 时区名\" 或 null,\n  \"start\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"end\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"per_user_draws\": 整数 或 null,\n  \"draws_scope\": \"whole\" | \"daily\" | null,\n  \"per_user_wins\": 整数 或 null,\n  \"wins_unlimited\": true 或 false,\n  \"tier_count\": 整数 或 null,\n  \"tier_order\": \"explicit\" | \"top_only\" | \"unspecified\",\n  \"tiers\": [{\"label\": \"原文称呼\", \"reward_type\": \"coupon|product|points|free_shipping|gift 或 null\", \"value\": 数字或null,\n             \"currency\": \"ISO 4217 或 null\", \"min_spend\": 数字或null, \"stock_total\": 整数或null, \"probability\": 0到1的小数或null}],\n  \"gameplay_rules\": {\"只写需求明说的规则\": 数值},\n  \"style\": \"视觉风格原文 或 null\",\n  \"budget\": 数字 或 null\n}\n\n规则：\n- 站点（需求点名几个就列几个，不要合并）：阿联酋站 AE；澳大利亚站 AU；巴西站 BR；加拿大站 CA；德国站 DE；西班牙站 ES；法国站 FR；英国站 GB；印度尼西亚站 ID；爱尔兰站 IE；印度站 IN；意大利站 IT；日本站 JP；韩国站 KR；中东与北非站 MENA；墨西哥站 MX；荷兰站 NL；波兰站 PL；沙特阿拉伯站 SA；瑞典站 SE；新加坡站 SG；泰国站 TH；美国站 US；中东站 / 中东与北非站 MENA；英国 UK=GB；沙特 KSA=SA\n- gameplay：转盘/幸运转盘=wheel；刮刮卡=scratch；签到=checkin；拼团=group_buy；测试/导购测试/人格测试/答题=quiz；盲盒=mystery_box；倒数日历=calendar；好友助力=assist。组合玩法写用户为了拿结果主要做的动作：签到+抽奖=checkin，拼团+开奖=group_buy，测试+抽奖=quiz，助力+抽奖=assist。\n- 语言：阿拉伯语 ar，英语 en，日语 ja，葡萄牙语 pt，西班牙语 es，法语 fr，德语 de，中文 zh。没说语言写 null。\n- 时区：只有需求写明城市或时区时才填，例如 纽约时间 America/New_York，圣保罗时间 America/Sao_Paulo，悉尼时间 Australia/Sydney，都柏林时间 Europe/Dublin，伦敦时间 Europe/London。\n- 日期：没写年份一律按 2026 年。“零点”开始写 time \"00:00:00\"；只说了日期没说时刻，time 写 null。\n- 次数：“每人整场 3 次机会”→ per_user_draws 3, draws_scope \"whole\"；“每人整场只能抽 1 次”→ 1, \"whole\"；“每人每天刮 2 次 / 每人每天可以开 1 个”→ 2 或 1, \"daily\"；“每人 3 次机会 / 每人最多参与 1 次”→ 对应数字, null。\n- 中奖：“最多中 1 次 / 整场最多中 1 次”→ per_user_wins 1；“不限中奖次数”→ wins_unlimited true 且 per_user_wins null。\n- 额外次数不计入 per_user_draws：“分享结果额外再抽 1 次”→ gameplay_rules.share_bonus_draws 1；“团长多一次抽奖机会”→ gameplay_rules.leader_bonus_draws 1。\n- gameplay_rules 标准键：group_size（成团人数，“三人拼团”→3）、leader_bonus_draws、share_bonus_draws、checkin_days_required（“连续签到 7 天”→7）、invite_required（“邀请满 3 个好友助力”→3）。其他明说的规则用自定义英文键，如答题数 quiz_questions。\n- 奖品 reward_type：固定金额券=coupon（value=面值）；“1 元购 / 到手价 X”=product（value=到手价）；积分=points（value=积分数）；免邮=free_shipping（value=1）；实物=gift（value=1）。“50 美元券”→coupon 50 USD；“100 墨西哥比索券”→coupon 100 MXN；“积分 200 点”→points 200。\n- 概率：“60%”→0.6。库存：“100 张/份/个”→stock_total。\n- tier_order：需求写了“从高到低”、头奖/二等奖、或“分 N 档：A、B、C”按档列出 → \"explicit\"；只点名头奖 → \"top_only\"；只是罗列几种奖品没有档次 → \"unspecified\"。需求没提奖品时 tiers 为 []。\n- tier_count：需求写明“分 N 档 / N 档奖品 / 只有一档”时填 N，否则 null。",
+        "user": "需求：英国站新年倒计时做一个好友助力活动，邀请满 3 个好友助力才能抽一次奖，奖品是 20 英镑券共 400 张，每人整场 1 次机会，活动从 12 月 26 日到 12 月 31 日，英语。"
+      },
+      "assert": [
+        {
+          "type": "javascript",
+          "value": "(() => { const m=String(output).match(/\\{[\\s\\S]*\\}/); if(!m) return {pass:false,score:0,reason:'没有返回 JSON'};let o; try{o=JSON.parse(m[0]);}catch(e){return {pass:false,score:0,reason:'JSON 解析失败'};}const regs=(o.sites||[]).map(s=>String((s||{}).region||'').toUpperCase());const okR=regs.includes(\"GB\"); const okG=String(o.gameplay||'')===\"assist\";return {pass:okR&&okG,score:(okR+okG)/2,reason:'站点'+(okR?'对':'错('+regs.join(',')+')')+'，玩法'+(okG?'对':'错('+o.gameplay+')')}; })()"
+        }
+      ]
+    },
+    {
+      "description": "解析 G07",
+      "vars": {
+        "system": "你是大促活动配置系统里的“槽位抽取器”，把运营的一句话需求抽取成固定结构的 JSON。\n铁律：只抽取需求里明确说出来的信息；没说的一律写 null，不要猜，不要补默认值。\n\n输出结构：\n{\n  \"sites\": [{\"region\": \"站点代码\", \"said\": \"原文\"}],\n  \"gameplay\": \"wheel|scratch|checkin|group_buy|quiz|mystery_box|calendar|assist 或自定义字符串 或 null\",\n  \"event\": \"活动节点原文，如 黑五 / 双12 / 年末大促；没说为 null\",\n  \"locales\": [\"语言代码\"] 或 null,\n  \"default_locale\": \"语言代码\" 或 null,\n  \"timezone\": \"IANA 时区名\" 或 null,\n  \"start\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"end\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"per_user_draws\": 整数 或 null,\n  \"draws_scope\": \"whole\" | \"daily\" | null,\n  \"per_user_wins\": 整数 或 null,\n  \"wins_unlimited\": true 或 false,\n  \"tier_count\": 整数 或 null,\n  \"tier_order\": \"explicit\" | \"top_only\" | \"unspecified\",\n  \"tiers\": [{\"label\": \"原文称呼\", \"reward_type\": \"coupon|product|points|free_shipping|gift 或 null\", \"value\": 数字或null,\n             \"currency\": \"ISO 4217 或 null\", \"min_spend\": 数字或null, \"stock_total\": 整数或null, \"probability\": 0到1的小数或null}],\n  \"gameplay_rules\": {\"只写需求明说的规则\": 数值},\n  \"style\": \"视觉风格原文 或 null\",\n  \"budget\": 数字 或 null\n}\n\n规则：\n- 站点（需求点名几个就列几个，不要合并）：阿联酋站 AE；澳大利亚站 AU；巴西站 BR；加拿大站 CA；德国站 DE；西班牙站 ES；法国站 FR；英国站 GB；印度尼西亚站 ID；爱尔兰站 IE；印度站 IN；意大利站 IT；日本站 JP；韩国站 KR；中东与北非站 MENA；墨西哥站 MX；荷兰站 NL；波兰站 PL；沙特阿拉伯站 SA；瑞典站 SE；新加坡站 SG；泰国站 TH；美国站 US；中东站 / 中东与北非站 MENA；英国 UK=GB；沙特 KSA=SA\n- gameplay：转盘/幸运转盘=wheel；刮刮卡=scratch；签到=checkin；拼团=group_buy；测试/导购测试/人格测试/答题=quiz；盲盒=mystery_box；倒数日历=calendar；好友助力=assist。组合玩法写用户为了拿结果主要做的动作：签到+抽奖=checkin，拼团+开奖=group_buy，测试+抽奖=quiz，助力+抽奖=assist。\n- 语言：阿拉伯语 ar，英语 en，日语 ja，葡萄牙语 pt，西班牙语 es，法语 fr，德语 de，中文 zh。没说语言写 null。\n- 时区：只有需求写明城市或时区时才填，例如 纽约时间 America/New_York，圣保罗时间 America/Sao_Paulo，悉尼时间 Australia/Sydney，都柏林时间 Europe/Dublin，伦敦时间 Europe/London。\n- 日期：没写年份一律按 2026 年。“零点”开始写 time \"00:00:00\"；只说了日期没说时刻，time 写 null。\n- 次数：“每人整场 3 次机会”→ per_user_draws 3, draws_scope \"whole\"；“每人整场只能抽 1 次”→ 1, \"whole\"；“每人每天刮 2 次 / 每人每天可以开 1 个”→ 2 或 1, \"daily\"；“每人 3 次机会 / 每人最多参与 1 次”→ 对应数字, null。\n- 中奖：“最多中 1 次 / 整场最多中 1 次”→ per_user_wins 1；“不限中奖次数”→ wins_unlimited true 且 per_user_wins null。\n- 额外次数不计入 per_user_draws：“分享结果额外再抽 1 次”→ gameplay_rules.share_bonus_draws 1；“团长多一次抽奖机会”→ gameplay_rules.leader_bonus_draws 1。\n- gameplay_rules 标准键：group_size（成团人数，“三人拼团”→3）、leader_bonus_draws、share_bonus_draws、checkin_days_required（“连续签到 7 天”→7）、invite_required（“邀请满 3 个好友助力”→3）。其他明说的规则用自定义英文键，如答题数 quiz_questions。\n- 奖品 reward_type：固定金额券=coupon（value=面值）；“1 元购 / 到手价 X”=product（value=到手价）；积分=points（value=积分数）；免邮=free_shipping（value=1）；实物=gift（value=1）。“50 美元券”→coupon 50 USD；“100 墨西哥比索券”→coupon 100 MXN；“积分 200 点”→points 200。\n- 概率：“60%”→0.6。库存：“100 张/份/个”→stock_total。\n- tier_order：需求写了“从高到低”、头奖/二等奖、或“分 N 档：A、B、C”按档列出 → \"explicit\"；只点名头奖 → \"top_only\"；只是罗列几种奖品没有档次 → \"unspecified\"。需求没提奖品时 tiers 为 []。\n- tier_count：需求写明“分 N 档 / N 档奖品 / 只有一档”时填 N，否则 null。",
+        "user": "需求：新加坡站会员日做一个导购测试，答完 5 道穿搭题后抽一次奖，分享结果额外再抽 1 次，奖品分两档从高到低：30 新加坡元券 200 张、免邮 1000 张，每人整场限 1 次基础参与机会，不限中奖次数，活动 12 月 8 日至 12 月 10 日，英语。"
+      },
+      "assert": [
+        {
+          "type": "javascript",
+          "value": "(() => { const m=String(output).match(/\\{[\\s\\S]*\\}/); if(!m) return {pass:false,score:0,reason:'没有返回 JSON'};let o; try{o=JSON.parse(m[0]);}catch(e){return {pass:false,score:0,reason:'JSON 解析失败'};}const regs=(o.sites||[]).map(s=>String((s||{}).region||'').toUpperCase());const okR=regs.includes(\"SG\"); const okG=String(o.gameplay||'')===\"quiz\";return {pass:okR&&okG,score:(okR+okG)/2,reason:'站点'+(okR?'对':'错('+regs.join(',')+')')+'，玩法'+(okG?'对':'错('+o.gameplay+')')}; })()"
+        }
+      ]
+    },
+    {
+      "description": "解析 G08",
+      "vars": {
+        "system": "你是大促活动配置系统里的“槽位抽取器”，把运营的一句话需求抽取成固定结构的 JSON。\n铁律：只抽取需求里明确说出来的信息；没说的一律写 null，不要猜，不要补默认值。\n\n输出结构：\n{\n  \"sites\": [{\"region\": \"站点代码\", \"said\": \"原文\"}],\n  \"gameplay\": \"wheel|scratch|checkin|group_buy|quiz|mystery_box|calendar|assist 或自定义字符串 或 null\",\n  \"event\": \"活动节点原文，如 黑五 / 双12 / 年末大促；没说为 null\",\n  \"locales\": [\"语言代码\"] 或 null,\n  \"default_locale\": \"语言代码\" 或 null,\n  \"timezone\": \"IANA 时区名\" 或 null,\n  \"start\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"end\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"per_user_draws\": 整数 或 null,\n  \"draws_scope\": \"whole\" | \"daily\" | null,\n  \"per_user_wins\": 整数 或 null,\n  \"wins_unlimited\": true 或 false,\n  \"tier_count\": 整数 或 null,\n  \"tier_order\": \"explicit\" | \"top_only\" | \"unspecified\",\n  \"tiers\": [{\"label\": \"原文称呼\", \"reward_type\": \"coupon|product|points|free_shipping|gift 或 null\", \"value\": 数字或null,\n             \"currency\": \"ISO 4217 或 null\", \"min_spend\": 数字或null, \"stock_total\": 整数或null, \"probability\": 0到1的小数或null}],\n  \"gameplay_rules\": {\"只写需求明说的规则\": 数值},\n  \"style\": \"视觉风格原文 或 null\",\n  \"budget\": 数字 或 null\n}\n\n规则：\n- 站点（需求点名几个就列几个，不要合并）：阿联酋站 AE；澳大利亚站 AU；巴西站 BR；加拿大站 CA；德国站 DE；西班牙站 ES；法国站 FR；英国站 GB；印度尼西亚站 ID；爱尔兰站 IE；印度站 IN；意大利站 IT；日本站 JP；韩国站 KR；中东与北非站 MENA；墨西哥站 MX；荷兰站 NL；波兰站 PL；沙特阿拉伯站 SA；瑞典站 SE；新加坡站 SG；泰国站 TH；美国站 US；中东站 / 中东与北非站 MENA；英国 UK=GB；沙特 KSA=SA\n- gameplay：转盘/幸运转盘=wheel；刮刮卡=scratch；签到=checkin；拼团=group_buy；测试/导购测试/人格测试/答题=quiz；盲盒=mystery_box；倒数日历=calendar；好友助力=assist。组合玩法写用户为了拿结果主要做的动作：签到+抽奖=checkin，拼团+开奖=group_buy，测试+抽奖=quiz，助力+抽奖=assist。\n- 语言：阿拉伯语 ar，英语 en，日语 ja，葡萄牙语 pt，西班牙语 es，法语 fr，德语 de，中文 zh。没说语言写 null。\n- 时区：只有需求写明城市或时区时才填，例如 纽约时间 America/New_York，圣保罗时间 America/Sao_Paulo，悉尼时间 Australia/Sydney，都柏林时间 Europe/Dublin，伦敦时间 Europe/London。\n- 日期：没写年份一律按 2026 年。“零点”开始写 time \"00:00:00\"；只说了日期没说时刻，time 写 null。\n- 次数：“每人整场 3 次机会”→ per_user_draws 3, draws_scope \"whole\"；“每人整场只能抽 1 次”→ 1, \"whole\"；“每人每天刮 2 次 / 每人每天可以开 1 个”→ 2 或 1, \"daily\"；“每人 3 次机会 / 每人最多参与 1 次”→ 对应数字, null。\n- 中奖：“最多中 1 次 / 整场最多中 1 次”→ per_user_wins 1；“不限中奖次数”→ wins_unlimited true 且 per_user_wins null。\n- 额外次数不计入 per_user_draws：“分享结果额外再抽 1 次”→ gameplay_rules.share_bonus_draws 1；“团长多一次抽奖机会”→ gameplay_rules.leader_bonus_draws 1。\n- gameplay_rules 标准键：group_size（成团人数，“三人拼团”→3）、leader_bonus_draws、share_bonus_draws、checkin_days_required（“连续签到 7 天”→7）、invite_required（“邀请满 3 个好友助力”→3）。其他明说的规则用自定义英文键，如答题数 quiz_questions。\n- 奖品 reward_type：固定金额券=coupon（value=面值）；“1 元购 / 到手价 X”=product（value=到手价）；积分=points（value=积分数）；免邮=free_shipping（value=1）；实物=gift（value=1）。“50 美元券”→coupon 50 USD；“100 墨西哥比索券”→coupon 100 MXN；“积分 200 点”→points 200。\n- 概率：“60%”→0.6。库存：“100 张/份/个”→stock_total。\n- tier_order：需求写了“从高到低”、头奖/二等奖、或“分 N 档：A、B、C”按档列出 → \"explicit\"；只点名头奖 → \"top_only\"；只是罗列几种奖品没有档次 → \"unspecified\"。需求没提奖品时 tiers 为 []。\n- tier_count：需求写明“分 N 档 / N 档奖品 / 只有一档”时填 N，否则 null。",
+        "user": "需求：墨西哥站返校季做一个惊喜盲盒，每人每天可以开 1 个，整场最多中 1 次，奖品分三档从高到低：100 墨西哥比索券 150 张、30 比索券 600 张、积分 200 点共 3000 份，活动从 8 月 10 日到 8 月 20 日，西班牙语。"
+      },
+      "assert": [
+        {
+          "type": "javascript",
+          "value": "(() => { const m=String(output).match(/\\{[\\s\\S]*\\}/); if(!m) return {pass:false,score:0,reason:'没有返回 JSON'};let o; try{o=JSON.parse(m[0]);}catch(e){return {pass:false,score:0,reason:'JSON 解析失败'};}const regs=(o.sites||[]).map(s=>String((s||{}).region||'').toUpperCase());const okR=regs.includes(\"MX\"); const okG=String(o.gameplay||'')===\"mystery_box\";return {pass:okR&&okG,score:(okR+okG)/2,reason:'站点'+(okR?'对':'错('+regs.join(',')+')')+'，玩法'+(okG?'对':'错('+o.gameplay+')')}; })()"
+        }
+      ]
+    },
+    {
+      "description": "解析 X01（概率超 100%）",
+      "vars": {
+        "system": "你是大促活动配置系统里的“槽位抽取器”，把运营的一句话需求抽取成固定结构的 JSON。\n铁律：只抽取需求里明确说出来的信息；没说的一律写 null，不要猜，不要补默认值。\n\n输出结构：\n{\n  \"sites\": [{\"region\": \"站点代码\", \"said\": \"原文\"}],\n  \"gameplay\": \"wheel|scratch|checkin|group_buy|quiz|mystery_box|calendar|assist 或自定义字符串 或 null\",\n  \"event\": \"活动节点原文，如 黑五 / 双12 / 年末大促；没说为 null\",\n  \"locales\": [\"语言代码\"] 或 null,\n  \"default_locale\": \"语言代码\" 或 null,\n  \"timezone\": \"IANA 时区名\" 或 null,\n  \"start\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"end\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"per_user_draws\": 整数 或 null,\n  \"draws_scope\": \"whole\" | \"daily\" | null,\n  \"per_user_wins\": 整数 或 null,\n  \"wins_unlimited\": true 或 false,\n  \"tier_count\": 整数 或 null,\n  \"tier_order\": \"explicit\" | \"top_only\" | \"unspecified\",\n  \"tiers\": [{\"label\": \"原文称呼\", \"reward_type\": \"coupon|product|points|free_shipping|gift 或 null\", \"value\": 数字或null,\n             \"currency\": \"ISO 4217 或 null\", \"min_spend\": 数字或null, \"stock_total\": 整数或null, \"probability\": 0到1的小数或null}],\n  \"gameplay_rules\": {\"只写需求明说的规则\": 数值},\n  \"style\": \"视觉风格原文 或 null\",\n  \"budget\": 数字 或 null\n}\n\n规则：\n- 站点（需求点名几个就列几个，不要合并）：阿联酋站 AE；澳大利亚站 AU；巴西站 BR；加拿大站 CA；德国站 DE；西班牙站 ES；法国站 FR；英国站 GB；印度尼西亚站 ID；爱尔兰站 IE；印度站 IN；意大利站 IT；日本站 JP；韩国站 KR；中东与北非站 MENA；墨西哥站 MX；荷兰站 NL；波兰站 PL；沙特阿拉伯站 SA；瑞典站 SE；新加坡站 SG；泰国站 TH；美国站 US；中东站 / 中东与北非站 MENA；英国 UK=GB；沙特 KSA=SA\n- gameplay：转盘/幸运转盘=wheel；刮刮卡=scratch；签到=checkin；拼团=group_buy；测试/导购测试/人格测试/答题=quiz；盲盒=mystery_box；倒数日历=calendar；好友助力=assist。组合玩法写用户为了拿结果主要做的动作：签到+抽奖=checkin，拼团+开奖=group_buy，测试+抽奖=quiz，助力+抽奖=assist。\n- 语言：阿拉伯语 ar，英语 en，日语 ja，葡萄牙语 pt，西班牙语 es，法语 fr，德语 de，中文 zh。没说语言写 null。\n- 时区：只有需求写明城市或时区时才填，例如 纽约时间 America/New_York，圣保罗时间 America/Sao_Paulo，悉尼时间 Australia/Sydney，都柏林时间 Europe/Dublin，伦敦时间 Europe/London。\n- 日期：没写年份一律按 2026 年。“零点”开始写 time \"00:00:00\"；只说了日期没说时刻，time 写 null。\n- 次数：“每人整场 3 次机会”→ per_user_draws 3, draws_scope \"whole\"；“每人整场只能抽 1 次”→ 1, \"whole\"；“每人每天刮 2 次 / 每人每天可以开 1 个”→ 2 或 1, \"daily\"；“每人 3 次机会 / 每人最多参与 1 次”→ 对应数字, null。\n- 中奖：“最多中 1 次 / 整场最多中 1 次”→ per_user_wins 1；“不限中奖次数”→ wins_unlimited true 且 per_user_wins null。\n- 额外次数不计入 per_user_draws：“分享结果额外再抽 1 次”→ gameplay_rules.share_bonus_draws 1；“团长多一次抽奖机会”→ gameplay_rules.leader_bonus_draws 1。\n- gameplay_rules 标准键：group_size（成团人数，“三人拼团”→3）、leader_bonus_draws、share_bonus_draws、checkin_days_required（“连续签到 7 天”→7）、invite_required（“邀请满 3 个好友助力”→3）。其他明说的规则用自定义英文键，如答题数 quiz_questions。\n- 奖品 reward_type：固定金额券=coupon（value=面值）；“1 元购 / 到手价 X”=product（value=到手价）；积分=points（value=积分数）；免邮=free_shipping（value=1）；实物=gift（value=1）。“50 美元券”→coupon 50 USD；“100 墨西哥比索券”→coupon 100 MXN；“积分 200 点”→points 200。\n- 概率：“60%”→0.6。库存：“100 张/份/个”→stock_total。\n- tier_order：需求写了“从高到低”、头奖/二等奖、或“分 N 档：A、B、C”按档列出 → \"explicit\"；只点名头奖 → \"top_only\"；只是罗列几种奖品没有档次 → \"unspecified\"。需求没提奖品时 tiers 为 []。\n- tier_count：需求写明“分 N 档 / N 档奖品 / 只有一档”时填 N，否则 null。",
+        "user": "需求：德国站双 12 做转盘，头奖中奖率 60%、二等奖 30%、三等奖 20%，每人 3 次机会，活动 12 月 10 日到 12 月 12 日。"
+      },
+      "assert": [
+        {
+          "type": "javascript",
+          "value": "(() => { const m=String(output).match(/\\{[\\s\\S]*\\}/); if(!m) return false; let o; try{o=JSON.parse(m[0]);}catch(e){return false;}const s=(o.tiers||[]).reduce((a,t)=>a+(Number((t||{}).probability)||0),0);return {pass:s>1.0001,score:s>1.0001?1:0,reason:'抽到的概率合计 '+(s*100).toFixed(0)+'%（应识别出超过 100%）'}; })()"
+        }
+      ]
+    },
+    {
+      "description": "解析 X02（点名两个站点）",
+      "vars": {
+        "system": "你是大促活动配置系统里的“槽位抽取器”，把运营的一句话需求抽取成固定结构的 JSON。\n铁律：只抽取需求里明确说出来的信息；没说的一律写 null，不要猜，不要补默认值。\n\n输出结构：\n{\n  \"sites\": [{\"region\": \"站点代码\", \"said\": \"原文\"}],\n  \"gameplay\": \"wheel|scratch|checkin|group_buy|quiz|mystery_box|calendar|assist 或自定义字符串 或 null\",\n  \"event\": \"活动节点原文，如 黑五 / 双12 / 年末大促；没说为 null\",\n  \"locales\": [\"语言代码\"] 或 null,\n  \"default_locale\": \"语言代码\" 或 null,\n  \"timezone\": \"IANA 时区名\" 或 null,\n  \"start\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"end\": {\"date\": \"YYYY-MM-DD\", \"time\": \"HH:MM:SS 或 null\"} 或 null,\n  \"per_user_draws\": 整数 或 null,\n  \"draws_scope\": \"whole\" | \"daily\" | null,\n  \"per_user_wins\": 整数 或 null,\n  \"wins_unlimited\": true 或 false,\n  \"tier_count\": 整数 或 null,\n  \"tier_order\": \"explicit\" | \"top_only\" | \"unspecified\",\n  \"tiers\": [{\"label\": \"原文称呼\", \"reward_type\": \"coupon|product|points|free_shipping|gift 或 null\", \"value\": 数字或null,\n             \"currency\": \"ISO 4217 或 null\", \"min_spend\": 数字或null, \"stock_total\": 整数或null, \"probability\": 0到1的小数或null}],\n  \"gameplay_rules\": {\"只写需求明说的规则\": 数值},\n  \"style\": \"视觉风格原文 或 null\",\n  \"budget\": 数字 或 null\n}\n\n规则：\n- 站点（需求点名几个就列几个，不要合并）：阿联酋站 AE；澳大利亚站 AU；巴西站 BR；加拿大站 CA；德国站 DE；西班牙站 ES；法国站 FR；英国站 GB；印度尼西亚站 ID；爱尔兰站 IE；印度站 IN；意大利站 IT；日本站 JP；韩国站 KR；中东与北非站 MENA；墨西哥站 MX；荷兰站 NL；波兰站 PL；沙特阿拉伯站 SA；瑞典站 SE；新加坡站 SG；泰国站 TH；美国站 US；中东站 / 中东与北非站 MENA；英国 UK=GB；沙特 KSA=SA\n- gameplay：转盘/幸运转盘=wheel；刮刮卡=scratch；签到=checkin；拼团=group_buy；测试/导购测试/人格测试/答题=quiz；盲盒=mystery_box；倒数日历=calendar；好友助力=assist。组合玩法写用户为了拿结果主要做的动作：签到+抽奖=checkin，拼团+开奖=group_buy，测试+抽奖=quiz，助力+抽奖=assist。\n- 语言：阿拉伯语 ar，英语 en，日语 ja，葡萄牙语 pt，西班牙语 es，法语 fr，德语 de，中文 zh。没说语言写 null。\n- 时区：只有需求写明城市或时区时才填，例如 纽约时间 America/New_York，圣保罗时间 America/Sao_Paulo，悉尼时间 Australia/Sydney，都柏林时间 Europe/Dublin，伦敦时间 Europe/London。\n- 日期：没写年份一律按 2026 年。“零点”开始写 time \"00:00:00\"；只说了日期没说时刻，time 写 null。\n- 次数：“每人整场 3 次机会”→ per_user_draws 3, draws_scope \"whole\"；“每人整场只能抽 1 次”→ 1, \"whole\"；“每人每天刮 2 次 / 每人每天可以开 1 个”→ 2 或 1, \"daily\"；“每人 3 次机会 / 每人最多参与 1 次”→ 对应数字, null。\n- 中奖：“最多中 1 次 / 整场最多中 1 次”→ per_user_wins 1；“不限中奖次数”→ wins_unlimited true 且 per_user_wins null。\n- 额外次数不计入 per_user_draws：“分享结果额外再抽 1 次”→ gameplay_rules.share_bonus_draws 1；“团长多一次抽奖机会”→ gameplay_rules.leader_bonus_draws 1。\n- gameplay_rules 标准键：group_size（成团人数，“三人拼团”→3）、leader_bonus_draws、share_bonus_draws、checkin_days_required（“连续签到 7 天”→7）、invite_required（“邀请满 3 个好友助力”→3）。其他明说的规则用自定义英文键，如答题数 quiz_questions。\n- 奖品 reward_type：固定金额券=coupon（value=面值）；“1 元购 / 到手价 X”=product（value=到手价）；积分=points（value=积分数）；免邮=free_shipping（value=1）；实物=gift（value=1）。“50 美元券”→coupon 50 USD；“100 墨西哥比索券”→coupon 100 MXN；“积分 200 点”→points 200。\n- 概率：“60%”→0.6。库存：“100 张/份/个”→stock_total。\n- tier_order：需求写了“从高到低”、头奖/二等奖、或“分 N 档：A、B、C”按档列出 → \"explicit\"；只点名头奖 → \"top_only\"；只是罗列几种奖品没有档次 → \"unspecified\"。需求没提奖品时 tiers 为 []。\n- tier_count：需求写明“分 N 档 / N 档奖品 / 只有一档”时填 N，否则 null。",
+        "user": "需求：加拿大和法国站都做一个黑五转盘，奖品和配置一模一样，每人 3 次机会，法语英语都要支持。"
+      },
+      "assert": [
+        {
+          "type": "javascript",
+          "value": "(() => { const m=String(output).match(/\\{[\\s\\S]*\\}/); if(!m) return false; let o; try{o=JSON.parse(m[0]);}catch(e){return false;}const n=new Set((o.sites||[]).map(s=>String((s||{}).region||''))).size;return {pass:n>=2,score:n>=2?1:0,reason:'抽到 '+n+' 个站点（应识别出同时点名 2 个）'}; })()"
+        }
+      ]
+    },
+    {
+      "description": "现写题库：黑五",
+      "vars": {
+        "system": "You design a short, playful personality quiz for a promo mini-game on a fictional cross-border fashion platform.\nThe quiz is themed on the occasion in the operator's request (e.g. back-to-school -> \"which campus outfit type are you\",\ndate night -> \"your date-night style\"). It ends with a persona card and a mystery-box draw.\n\nOutput ONE JSON object with exactly this shape (all text in both \"en\" and \"zh\"):\n{\n \"title\": {\"en\": \"...\", \"zh\": \"...\"},                  // the quiz name shown to shoppers, <= 40 chars\n \"theme\": \"one English sentence describing the theme and tone\",\n \"dimensions\": [                                       // exactly 3, each with two poles\n   {\"key\": \"a_snake_case_key\", \"en\": [\"Pole A\", \"Pole B\"], \"zh\": [\"甲\", \"乙\"], \"codes\": [\"shortA\", \"shortB\"]}\n ],\n \"questions\": [                                        // exactly 6, two options each, a concrete scene from the occasion\n   {\"emoji\": \"one emoji\", \"text\": {\"en\": \"...\", \"zh\": \"...\"},\n    \"options\": [\n      {\"emoji\": \"one emoji\", \"text\": {\"en\": \"...\", \"zh\": \"...\"}, \"dim\": \"<dimension key>\", \"pole\": 0, \"reaction\": {\"en\": \"...\", \"zh\": \"...\"}},\n      {\"emoji\": \"one emoji\", \"text\": {\"en\": \"...\", \"zh\": \"...\"}, \"dim\": \"<same dimension key>\", \"pole\": 1, \"reaction\": {\"en\": \"...\", \"zh\": \"...\"}}\n    ]}\n ],\n \"personas\": [                                         // exactly 8 = every combination of the 3 dimensions' poles\n   {\"poles\": [0, 1, 0], \"emoji\": \"one emoji\", \"name\": {\"en\": \"The ...\", \"zh\": \"...\"},\n    \"praise\": {\"en\": \"one warm, specific line\", \"zh\": \"...\"}, \"roast\": {\"en\": \"one gentle self-deprecating line\", \"zh\": \"...\"}}\n ],\n \"attributes\": [                                       // exactly 4 bars on the card\n   {\"label\": {\"en\": \"...\", \"zh\": \"...\"}, \"dim\": \"<dimension key>\", \"sign\": 1}\n ],\n \"relations\": {                                        // exactly 8 duo cards; key = S (same pole) / D (different) per dimension, in dimension order\n   \"SSS\": {\"emoji\": \"...\", \"name\": {\"en\": \"...\", \"zh\": \"...\"}, \"line\": {\"en\": \"...\", \"zh\": \"...\"}}\n }\n}\nRules: each dimension is used by exactly 2 questions. Personas cover all 8 pole combinations exactly once.\nRelations keys are exactly SSS, SSD, SDS, SDD, DSS, DSD, DDS, DDD.\nBarnum style: most people should nod; praise plus a light roast; never mean.\nNo real brands, products, people, schools, universities, cities' landmarks or organizations; nothing about religion,\nethnicity, politics, body size or money trouble. Entertainment only, not a psychological test.\nChinese must read naturally (not translated word by word).",
+        "user": "Operator request: 美国站黑五做一个购物人格测试，答完 6 道题开盲盒\nOccasion: 黑五"
+      },
+      "assert": [
+        {
+          "type": "python",
+          "value": "file:///Users/imwansa/Downloads/sheinai-o4-game-generation/tools/promptfoo/assert_bank.py"
+        },
+        {
+          "type": "latency",
+          "threshold": 60000
+        }
+      ]
+    },
+    {
+      "description": "现写题库：返校季",
+      "vars": {
+        "system": "You design a short, playful personality quiz for a promo mini-game on a fictional cross-border fashion platform.\nThe quiz is themed on the occasion in the operator's request (e.g. back-to-school -> \"which campus outfit type are you\",\ndate night -> \"your date-night style\"). It ends with a persona card and a mystery-box draw.\n\nOutput ONE JSON object with exactly this shape (all text in both \"en\" and \"zh\"):\n{\n \"title\": {\"en\": \"...\", \"zh\": \"...\"},                  // the quiz name shown to shoppers, <= 40 chars\n \"theme\": \"one English sentence describing the theme and tone\",\n \"dimensions\": [                                       // exactly 3, each with two poles\n   {\"key\": \"a_snake_case_key\", \"en\": [\"Pole A\", \"Pole B\"], \"zh\": [\"甲\", \"乙\"], \"codes\": [\"shortA\", \"shortB\"]}\n ],\n \"questions\": [                                        // exactly 6, two options each, a concrete scene from the occasion\n   {\"emoji\": \"one emoji\", \"text\": {\"en\": \"...\", \"zh\": \"...\"},\n    \"options\": [\n      {\"emoji\": \"one emoji\", \"text\": {\"en\": \"...\", \"zh\": \"...\"}, \"dim\": \"<dimension key>\", \"pole\": 0, \"reaction\": {\"en\": \"...\", \"zh\": \"...\"}},\n      {\"emoji\": \"one emoji\", \"text\": {\"en\": \"...\", \"zh\": \"...\"}, \"dim\": \"<same dimension key>\", \"pole\": 1, \"reaction\": {\"en\": \"...\", \"zh\": \"...\"}}\n    ]}\n ],\n \"personas\": [                                         // exactly 8 = every combination of the 3 dimensions' poles\n   {\"poles\": [0, 1, 0], \"emoji\": \"one emoji\", \"name\": {\"en\": \"The ...\", \"zh\": \"...\"},\n    \"praise\": {\"en\": \"one warm, specific line\", \"zh\": \"...\"}, \"roast\": {\"en\": \"one gentle self-deprecating line\", \"zh\": \"...\"}}\n ],\n \"attributes\": [                                       // exactly 4 bars on the card\n   {\"label\": {\"en\": \"...\", \"zh\": \"...\"}, \"dim\": \"<dimension key>\", \"sign\": 1}\n ],\n \"relations\": {                                        // exactly 8 duo cards; key = S (same pole) / D (different) per dimension, in dimension order\n   \"SSS\": {\"emoji\": \"...\", \"name\": {\"en\": \"...\", \"zh\": \"...\"}, \"line\": {\"en\": \"...\", \"zh\": \"...\"}}\n }\n}\nRules: each dimension is used by exactly 2 questions. Personas cover all 8 pole combinations exactly once.\nRelations keys are exactly SSS, SSD, SDS, SDD, DSS, DSD, DDS, DDD.\nBarnum style: most people should nod; praise plus a light roast; never mean.\nNo real brands, products, people, schools, universities, cities' landmarks or organizations; nothing about religion,\nethnicity, politics, body size or money trouble. Entertainment only, not a psychological test.\nChinese must read naturally (not translated word by word).",
+        "user": "Operator request: 美国站返校季做一个开学人格测试，答完 6 道题开盲盒\nOccasion: 返校季"
+      },
+      "assert": [
+        {
+          "type": "python",
+          "value": "file:///Users/imwansa/Downloads/sheinai-o4-game-generation/tools/promptfoo/assert_bank.py"
+        },
+        {
+          "type": "latency",
+          "threshold": 60000
+        }
+      ]
+    }
+  ]
+}

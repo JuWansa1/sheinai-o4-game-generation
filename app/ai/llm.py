@@ -8,7 +8,12 @@ import urllib.request
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-API_URL = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/") + "/chat/completions"
+DEFAULT_BASE_URL = "https://api.openai.com/v1"
+
+
+def api_url():
+    """Read at call time: .env.local is loaded after this module is imported."""
+    return (os.environ.get("OPENAI_BASE_URL") or DEFAULT_BASE_URL).rstrip("/") + "/chat/completions"
 
 
 def load_env_file(path=os.path.join(ROOT, ".env.local")):
@@ -26,10 +31,15 @@ class AIUnavailable(Exception):
     pass
 
 
+class BadJSON(AIUnavailable):
+    """The model answered, but not with valid JSON. Callers may retry with the parse error."""
+
+
 class LLM(object):
     def __init__(self, model=None):
         load_env_file()
         self.key = os.environ.get("OPENAI_API_KEY") or ""
+        self.url = api_url()
         self.model = model or os.environ.get("O4_AI_MODEL") or os.environ.get("OPENAI_MODEL") or "gpt-5.4-mini"
         self._extra = {"reasoning_effort": "low"}
         self.disabled = ""
@@ -42,13 +52,15 @@ class LLM(object):
         """Ask for a JSON object. Appends {called_at, model, purpose, raw_output} to `calls`."""
         if not self.key:
             raise AIUnavailable("OPENAI_API_KEY is not set")
-        body = {"model": self.model, "response_format": {"type": "json_object"},
+        body = {"model": self.model,
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+        if not getattr(self, "_no_response_format", False):
+            body["response_format"] = {"type": "json_object"}
         body.update(self._extra)
         last = None
         for attempt in range(3):
             called_at = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
-            req = urllib.request.Request(API_URL, data=json.dumps(body).encode("utf-8"),
+            req = urllib.request.Request(self.url, data=json.dumps(body).encode("utf-8"),
                                          headers={"Authorization": "Bearer " + self.key,
                                                   "Content-Type": "application/json"})
             try:
@@ -59,6 +71,12 @@ class LLM(object):
                 if e.code == 400 and "reasoning_effort" in detail and "reasoning_effort" in body:
                     body.pop("reasoning_effort")
                     self._extra = {}
+                    continue
+                if e.code == 400 and "response_format" in detail and "response_format" in body:
+                    # Some OpenAI-compatible endpoints reject {"type": "json_object"}; the prompt already
+                    # asks for JSON and the reply is parsed below, so retry without the field.
+                    body.pop("response_format")
+                    self._no_response_format = True
                     continue
                 last = "HTTP %d: %s" % (e.code, detail)
                 if "insufficient_quota" in detail or "credit_balance" in detail or e.code in (401, 403):
@@ -79,7 +97,10 @@ class LLM(object):
                 return json.loads(raw)
             except ValueError:
                 m = re.search(r"\{.*\}", raw, re.S)
-                if m:
+                if not m:
+                    raise BadJSON("model did not return JSON")
+                try:
                     return json.loads(m.group(0))
-                raise AIUnavailable("model did not return JSON")
+                except ValueError as e:  # e.g. a missing comma; must not escape as a 500
+                    raise BadJSON("invalid JSON: %s" % e)
         raise AIUnavailable(last or "AI call failed")

@@ -13,6 +13,8 @@ import json
 import os
 import re
 
+from .llm import AIUnavailable, BadJSON
+
 CONTENT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content")
 PRESET = "bf_persona_v1"
 
@@ -259,10 +261,15 @@ def generate(llm_call, text, event, calls):
     user = "Operator request: %s\nOccasion: %s\nSuggested theme: %s (%s)" % (text, event or "not stated", th["title"], th["en"])
     err = None
     for attempt in range(2):
-        raw = llm_call(BANK_SYSTEM, user + ("\n\nYour previous answer was rejected: %s. Fix it and output the full JSON again." % err if err else ""),
-                       "quiz_bank", calls)
+        try:
+            raw = llm_call(BANK_SYSTEM, user + ("\n\nYour previous answer was rejected: %s. Fix it and output the full JSON again." % err if err else ""),
+                           "quiz_bank", calls)
+        except BadJSON as e:
+            err = str(e)
+            continue
         try:
             return normalize(raw, bid)
         except BankError as e:
             err = str(e)
-    raise BankError(err or "bank generation failed")
+    # AIUnavailable so the pipeline falls back to the preset bank instead of failing the request
+    raise AIUnavailable("bank generation failed: %s" % (err or "unknown"))
