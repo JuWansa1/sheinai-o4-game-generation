@@ -205,6 +205,22 @@ def _locale_norm(code):
     return "-".join([parts[0].lower()] + [p.upper() if len(p) == 2 else p for p in parts[1:]])
 
 
+def _fix_offsets(base, new):
+    """A changed start/end keeps the wall-clock time the change asked for, with the offset the zone really
+    has on that date (e.g. Sydney is +10:00 in June but +11:00 in December)."""
+    tw, old = new.get("time_window") or {}, base.get("time_window") or {}
+    tz = tw.get("timezone")
+    if not valid_tz(tz):
+        return
+    for k in ("start", "end"):
+        v = tw.get(k)
+        if not isinstance(v, str) or (v == old.get(k) and tz == old.get("timezone")):
+            continue
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}(?::\d{2})?)", v)
+        if m:
+            tw[k] = local_iso(m.group(1), m.group(2), tz)
+
+
 def refresh_assumption_values(cfg):
     """Keep every assumption's `value` equal to the config's current value (needed after edits)."""
     tw = cfg.get("time_window") or {}
@@ -731,6 +747,34 @@ class Pipeline(object):
         theme["rtl"] = cfg["default_locale"].split("-")[0] in RTL_LANGS
         cfg["theme"] = theme
 
+    def _sync_locales(self, base, new, calls):
+        """After a change to `locales`, keep the text in step: drop text for removed languages and write
+        copy for added ones. Languages that stay keep their existing text, and the theme is kept."""
+        old_l, new_l = list(base.get("locales") or []), list(new.get("locales") or [])
+        if not new_l or new_l == old_l:
+            return []
+        if new.get("default_locale") not in new_l:
+            new["default_locale"] = new_l[0]
+        kept = {"copy": {l: c for l, c in (new.get("copy") or {}).items() if l in new_l},
+                "no_prize": {l: c for l, c in ((new.get("no_prize") or {}).get("i18n") or {}).items() if l in new_l},
+                "tiers": [{l: c for l, c in (t.get("i18n") or {}).items() if l in new_l} for t in new.get("tiers") or []]}
+        notes = []
+        if any(l not in kept["copy"] for l in new_l):
+            theme = copy.deepcopy(new.get("theme"))
+            notes = self.write_copy(new, calls)
+            if theme:
+                theme["rtl"] = new["default_locale"].split("-")[0] in RTL_LANGS
+                new["theme"] = theme
+        new["copy"] = dict(new.get("copy") or {}, **kept["copy"])
+        new.setdefault("no_prize", {})["i18n"] = dict((new.get("no_prize") or {}).get("i18n") or {}, **kept["no_prize"])
+        for t, names in zip(new.get("tiers") or [], kept["tiers"]):
+            t["i18n"] = dict(t.get("i18n") or {}, **names)
+        new["copy"] = {l: c for l, c in new["copy"].items() if l in new_l}
+        new["no_prize"]["i18n"] = {l: c for l, c in new["no_prize"]["i18n"].items() if l in new_l}
+        for t in new.get("tiers") or []:
+            t["i18n"] = {l: c for l, c in (t.get("i18n") or {}).items() if l in new_l}
+        return notes
+
     def _drop_text(self, cfg, path):
         m = re.match(r"^copy\.([^.]+)\.(\w+)", path)
         if m:
@@ -806,11 +850,13 @@ class Pipeline(object):
                     "issues": [{"path": "", "type": "ambiguous", "message": q} for q in out["questions"]],
                     "validation": {"passed": False, "errors": out["questions"]}}
         new, applied, op_errors = ck.apply_ops(base, ops)
+        _fix_offsets(base, new)
+        copy_notes = self._sync_locales(base, new, calls)
         refresh_assumption_values(new)
         changes = ck.diff(base, new)
         v = ck.validate(new, live_stats=live_stats)
         errors = [e["message"] for e in op_errors] + [e["message"] for e in v["errors"]]
-        return {"status": "modified", "config": new, "changes": changes, "ops": applied, "summary": out.get("summary_zh"),
+        return {"status": "modified", "config": new, "changes": changes, "ops": applied, "summary": out.get("summary_zh"), "notes": copy_notes,
                 "risk": ck.classify_risk(changes, live=live), "calls": calls, "issues": [], "questions": [],
                 "validation": {"passed": not errors, "errors": errors, "warnings": [w["message"] for w in v["warnings"]]},
                 "check": v}

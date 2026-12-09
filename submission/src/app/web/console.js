@@ -556,7 +556,13 @@
         return ap.need ? '<div class="path-note need">这一版确认后需要审批再生效' + vs + "：" + ap.reasons.map(esc).join("；") + "</div>"
           : '<div class="path-note">这一版不涉及涉钱字段，二次确认后直接生效' + vs + "。</div>";
       })()
-        : '<div class="alert err">校验未通过，请先用一句话修改或重新描述需求。</div>') +
+        : '<div class="alert err">校验未通过，请先用一句话修改或重新描述需求。' + (function () {
+          var errs = check.errors || [], shown = errs.slice(0, 5);
+          if (!errs.length) return "";
+          return '<div style="margin-top:6px">原因：</div><ul style="margin:4px 0 0;padding-left:18px">' +
+            shown.map(function (e) { return "<li>" + esc(e.message || e) + "</li>"; }).join("") + "</ul>" +
+            (errs.length > shown.length ? '<div class="muted" style="margin-top:4px">还有 ' + (errs.length - shown.length) + " 条，见“校验”页签。</div>" : "");
+        })() + "</div>") +
         '<div class="actions" style="border:0;margin:0;padding:0 0 12px"><button class="btn primary" id="submit"' + (check.ok ? "" : " disabled") + ">确认生效…</button>" +
         (d.kind === "create" ? '<a class="btn" href="#new">放弃，重新描述</a>' : '<a class="btn" href="#act/' + esc(d.base_activity) + '">放弃这次改动</a>') + "</div>" + hist;
       document.getElementById("submit").onclick = function () { confirmModal(d, cfg, scored); };
