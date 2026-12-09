@@ -7,7 +7,6 @@
 data/
 data_test/
 data_*/
-checker_report.json
 
 # Personal data (candidate CVs)
 team_materials/candidate_cvs/
@@ -34,3 +33,7 @@ venv/
 Thumbs.db
 .idea/
 .vscode/
+
+# Demo video: submitted on the website; too big for GitHub (>100 MB)
+submission/*.mov
+submission/*.mp4

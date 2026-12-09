@@ -1,24 +1,23 @@
 {
-  "template_only": true,
   "team": "旧金山没有我们忧郁",
   "checker_version": "O4-checker-1.3",
   "service": {
-    "start_command": "python3 src/app.py --port 8765",
-    "start_notes": "Python 3.9+，无第三方依赖",
-    "base_url": "http://127.0.0.1:8765",
+    "start_command": "python3 run.py --port 8000",
+    "start_notes": "Python 3.9+，仅用标准库，Mac/Linux 无需安装依赖。Windows 用 python 代替 python3，并先 pip install -r requirements.txt（安装 tzdata 时区库）。环境变量（只列变量名，均为可选）：O4_RESET_TOKEN（设置后 POST /api/reset 需带 X-Reset-Token 头）；OPENAI_API_KEY、OPENAI_MODEL（运营后台的 AI 解析与文案）；也支持任一 OpenAI 兼容接口，设置 OPENAI_BASE_URL 即可切换，如 DeepSeek：OPENAI_BASE_URL=https://api.deepseek.com/v1、OPENAI_MODEL=deepseek-chat、OPENAI_API_KEY 填 DeepSeek 的 key。不设置 AI key 时后台自动用规则模式，抽奖与统计接口不依赖 AI。运行数据写在 data/，删除即可从头开始。也可复制 .env.example 为 .env.local 填写。",
+    "base_url": "http://127.0.0.1:8000",
     "implements_reset": true,
-    "reset_token_env": ""
+    "reset_token_env": "O4_RESET_TOKEN"
   },
   "checker_report": "checker_report.json",
   "deliverables": {
-    "report": "方案报告.pdf",
-    "video": "演示视频.mp4",
-    "ai_collab_log": "AI协作记录.md"
+    "report": "O4-一键小游戏-旧金山小队UCB+斯坦福.pdf",
+    "video": "shein-o4-video.mov",
+    "ai_collab_log": "SHEIN AI 创新挑战赛 AI 协作记录.pdf"
   },
   "ai_services": [
     {
-      "name": "demo-llm-1.0",
-      "usage": "解析一句话需求、生成配置和文案"
+      "name": "OpenAI gpt-5.4-mini（Chat Completions）",
+      "usage": "运营后台：解析一句话需求为配置槽位、生成多语言活动文案与奖品名称、一句话修改配置、按主题生成测试题库；评测集 14 条输出均由该模型生成（见 ai_log）。不可用时自动退回内置规则与模板。"
     }
   ],
   "declarations": {
