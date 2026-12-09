@@ -35,7 +35,7 @@
         },
         "i18n": {
           "en": {
-            "name": "A$10 coupon"
+            "name": "AU$10 coupon"
           }
         }
       },
@@ -83,34 +83,33 @@
     },
     "copy": {
       "en": {
-        "title": "Spin the Mid-Year Clearance Wheel",
-        "subtitle": "You've got 5 chances across the event, from 2026-06-15 to 2026-06-21 (Australia/Sydney).",
+        "title": "Spin the Mid-Year Clearance wheel",
+        "subtitle": "You’ve got 5 chances across the event from 2026-06-15 to 2026-06-21. See what lands on your next spin.",
         "cta": "Spin now",
-        "rules": "Each user gets 5 chances for the whole event, with no daily reset. There’s no win cap, and the odds plus remaining quantities are shown on the rules page.",
-        "how_to_use": "If you land a coupon, it goes to your Account and can be applied at checkout on eligible orders of A$19+.",
-        "share_text": "I just spun the Mid-Year Clearance Wheel — your turn to try!"
+        "rules": "Each user gets 5 chances for the whole event, and wins aren’t capped. The odds are public on the rules page.",
+        "how_to_use": "If you win a coupon, it appears in your account and can be used at checkout on orders of AU$19+ before it expires. Free shipping applies at checkout when eligible.",
+        "share_text": "I just spun the Mid-Year Clearance wheel — your turn to try!"
       }
     },
     "no_prize": {
       "i18n": {
         "en": {
-          "text": "No prize this spin — keep your result card and try again later in the event."
+          "text": "No luck this spin, but your result card is still here — keep it and try again later."
         }
       }
     },
     "theme": {
-      "primary": "#FF6B6B",
+      "primary": "#FF6B35",
       "secondary": "#FFD166",
       "background": "#FFF8F1",
-      "text": "#2B2B2B",
-      "style": "bright retail promo, light and playful",
+      "text": "#1F2937",
+      "style": "fresh, playful clearance",
       "motifs": [
         "wheel",
         "sparkles",
-        "confetti",
-        "shopping bag"
+        "sale tags"
       ],
-      "font_hint": "rounded sans-serif",
+      "font_hint": "rounded sans",
       "rtl": false
     },
     "ai": {

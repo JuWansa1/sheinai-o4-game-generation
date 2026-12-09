@@ -3,10 +3,10 @@
   "input_text": "加拿大和法国站都做一个黑五转盘，奖品和配置一模一样，每人 3 次机会，法语英语都要支持。",
   "calls": [
     {
-      "called_at": "2026-12-03T05:02:14-08:00",
+      "called_at": "2026-12-07T02:48:23-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "extract_slots",
-      "raw_output": "{\n  \"sites\": [\n    {\n      \"region\": \"CA\",\n      \"said\": \"加拿大\"\n    },\n    {\n      \"region\": \"FR\",\n      \"said\": \"法国\"\n    }\n  ],\n  \"gameplay\": \"wheel\",\n  \"event\": \"黑五\",\n  \"locales\": [\n    \"fr\",\n    \"en\"\n  ],\n  \"default_locale\": null,\n  \"timezone\": null,\n  \"start\": null,\n  \"end\": null,\n  \"per_user_draws\": 3,\n  \"draws_scope\": \"whole\",\n  \"per_user_wins\": null,\n  \"wins_unlimited\": null,\n  \"tier_count\": null,\n  \"tier_order\": \"unspecified\",\n  \"tiers\": [],\n  \"gameplay_rules\": {},\n  \"style\": null,\n  \"budget\": null\n}"
+      "raw_output": "{\n  \"sites\": [\n    {\n      \"region\": \"CA\",\n      \"said\": \"加拿大\"\n    },\n    {\n      \"region\": \"FR\",\n      \"said\": \"法国\"\n    }\n  ],\n  \"gameplay\": \"wheel\",\n  \"event\": \"黑五\",\n  \"locales\": [\n    \"fr\",\n    \"en\"\n  ],\n  \"default_locale\": null,\n  \"timezone\": null,\n  \"start\": null,\n  \"end\": null,\n  \"per_user_draws\": 3,\n  \"draws_scope\": \"whole\",\n  \"per_user_wins\": null,\n  \"wins_unlimited\": false,\n  \"tier_count\": null,\n  \"tier_order\": \"unspecified\",\n  \"tiers\": [],\n  \"gameplay_rules\": {},\n  \"style\": null,\n  \"budget\": null\n}"
     }
   ],
   "validation": {

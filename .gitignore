@@ -6,6 +6,7 @@
 # Runtime data written by the server and tests
 data/
 data_test/
+data_*/
 checker_report.json
 
 # Personal data (candidate CVs)

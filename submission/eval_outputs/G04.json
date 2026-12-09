@@ -33,11 +33,7 @@
           "currency": "BRL",
           "min_spend": 199
         },
-        "i18n": {
-          "pt": {
-            "name": "Cupom de R$100"
-          }
-        }
+        "i18n": {}
       }
     ],
     "gameplay_rules": {
@@ -49,11 +45,6 @@
         "path": "time_window",
         "value": "2026-12-01T00:00:00-03:00 ~ 2026-12-07T23:59:59-03:00（America/Sao_Paulo）",
         "reason": "需求给了日期，但未说明：开始时刻按当地 00:00:00；结束时刻按当地 23:59:59"
-      },
-      {
-        "path": "limits.reset_period",
-        "value": "none",
-        "reason": "需求说“每人 1 次”但没说“每天”，按整场活动累计"
       },
       {
         "path": "tiers[*].probability",
@@ -77,33 +68,29 @@
     },
     "copy": {
       "pt": {
-        "title": "Aniversário em grupo, com chance de cupom",
-        "subtitle": "Monte um grupo de 3 pessoas e tente abrir sua recompensa do Aniversário Sale entre 01/12 e 07/12.",
-        "cta": "Entrar no grupo",
-        "rules": "Cada usuário tem 1 chance durante todo o evento, sem redefinição diária. O limite de prêmios é ilimitado; as chances e as quantidades restantes ficam visíveis na página de regras.",
-        "how_to_use": "Se você ganhar, o cupom entra em Conta > Cupons e vale para compras de R$199+ no checkout.",
-        "share_text": "Bora montar um grupo de 3 e tentar um cupom de R$100 no Aniversário Sale?"
+        "title": "Aniversário em clima de grupo",
+        "subtitle": "Monte um grupo de 3 e tente sua chance extra no jogo de compra em grupo.",
+        "cta": "Entrar no jogo",
+        "rules": "Você tem 1 chance por usuário durante todo o evento, sem reset diário. O limite de ganhos é ilimitado, e as probabilidades ficam publicadas na página de regras.",
+        "how_to_use": "Se você ganhar, o cupom entra em Minha conta > Cupons e pode ser usado no checkout em pedidos de R$199 ou mais.",
+        "share_text": "Chame 2 pessoas e vem tentar no nosso Aniversário Sale — pode ser sua vez de ganhar um cupom."
       }
     },
     "no_prize": {
       "i18n": {
         "pt": {
-          "text": "Hoje não veio prêmio, mas seu cartão de resultado continua salvo — você pode tentar de novo quando voltar ao evento."
+          "text": "Dessa vez não foi, mas seu resultado fica salvo — vale conferir de novo depois e seguir no grupo."
         }
       }
     },
     "theme": {
-      "primary": "#E85D75",
-      "secondary": "#FFB347",
-      "background": "#FFF7F2",
-      "text": "#2B2B2B",
-      "style": "festivo, leve e moderno",
-      "motifs": [
-        "confetes",
-        "fitas",
-        "presentes"
-      ],
-      "font_hint": "sans-serif arredondada, amigável",
+      "primary": "#111111",
+      "secondary": "#F2C94C",
+      "background": "#FFF8E7",
+      "text": "#1B1B1B",
+      "style": "bold-playful",
+      "motifs": [],
+      "font_hint": "",
       "rtl": false
     },
     "ai": {

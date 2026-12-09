@@ -3,26 +3,26 @@
   "input_text": "G01 的中东转盘头奖库存再追加 30 份，其他不变。",
   "calls": [
     {
-      "called_at": "2026-12-03T05:01:45-08:00",
+      "called_at": "2026-12-07T02:41:03-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "route_intent",
       "raw_output": "{\"kind\":\"modify\"}"
     },
     {
-      "called_at": "2026-12-03T05:01:46-08:00",
+      "called_at": "2026-12-07T02:41:46-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "change_list",
-      "raw_output": "{\"ops\":[{\"op\":\"increase\",\"path\":\"tiers[0].stock_total\",\"by\":30}],\"summary_zh\":\"中东转盘头奖库存追加30份。\",\"questions\":[]}"
+      "raw_output": "{\"ops\":[{\"op\":\"increase\",\"path\":\"tiers[0].stock_total\",\"by\":30}],\"summary_zh\":\"中东转盘头奖库存追加 30 份，其它配置不变。\",\"questions\":[]}"
     }
   ],
   "validation": {
     "passed": true,
     "errors": [],
     "warnings": [
-      "活动开始时间早于现在，发布后立即生效"
+      "活动时间（2026-11-20 至 2026-12-05）已经过去；如果指的是明年，请改成 2027 年"
     ]
   },
   "notes": [],
   "output_file": "eval_outputs/M01.json",
-  "output_sha256": "645b29afbf2287f360793f1234a2847324e58ea09f6bd3dee77d6503d2b5df82"
+  "output_sha256": "a71474250948fb89b2bd9a4e5dc59fbf839ca42d958be2f6d6de1829ff94ba8e"
 }

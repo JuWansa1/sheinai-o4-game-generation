@@ -35,7 +35,7 @@
         },
         "i18n": {
           "en": {
-            "name": "USD 50 coupon"
+            "name": "$50 off orders $99+"
           }
         }
       },
@@ -51,7 +51,7 @@
         },
         "i18n": {
           "en": {
-            "name": "USD 10 coupon"
+            "name": "$10 off orders $19+"
           }
         }
       },
@@ -109,33 +109,33 @@
     },
     "copy": {
       "en": {
-        "title": "Black Friday scratch card",
-        "subtitle": "Two scratches a day, one prize max — try your luck and see what pops up.",
+        "title": "Black Friday Scratch & Win",
+        "subtitle": "Give it a quick scratch—your chance for a little Black Friday luck is here.",
         "cta": "Scratch now",
-        "rules": "You get 2 chances per user each day, and chances reset daily. You can win up to 1 prize total; the odds and remaining quantities are shown on the rules page.",
-        "how_to_use": "If you win a coupon, it will appear in Account > Coupons and can be applied at checkout when your order meets the minimum spend. Free shipping is added to your account and applies automatically at checkout.",
-        "share_text": "I just scratched my Black Friday card — your turn to try!"
+        "rules": "You get 2 chances per day, and your wins are capped at 1. Odds for each prize are public on the rules page.",
+        "how_to_use": "If you win a coupon, it will appear in Account > Coupons and can be used at checkout on eligible orders that meet the minimum spend.",
+        "share_text": "I just scratched my Black Friday card—worth a try if you’re browsing deals!"
       }
     },
     "no_prize": {
       "i18n": {
         "en": {
-          "text": "No win this round — keep your result card and try again later."
+          "text": "No win this time—keep your result card handy and try again later for another scratch."
         }
       }
     },
     "theme": {
       "primary": "#111111",
-      "secondary": "#FF4D4F",
-      "background": "#FFF7F0",
-      "text": "#1F1F1F",
-      "style": "Black Friday promo",
+      "secondary": "#FFB000",
+      "background": "#FFF4E5",
+      "text": "#1A1A1A",
+      "style": "Black Friday scratch card",
       "motifs": [
-        "scratch card shimmer",
-        "bold sale stripes",
-        "confetti sparks"
+        "scratch lines",
+        "confetti sparkles",
+        "coupon card edges"
       ],
-      "font_hint": "Clean sans serif, bold for title and CTA",
+      "font_hint": "clean sans-serif",
       "rtl": false
     },
     "ai": {

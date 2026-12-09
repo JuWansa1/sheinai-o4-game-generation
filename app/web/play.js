@@ -28,7 +28,7 @@
       rule3: "When a prize runs out, a draw that would have won it wins nothing. We never swap in a different prize.",
       rule4: "Sharing is optional and never earns extra draws.", myBoxes: "My draws", noneYet: "No draws yet.", emptyR: "No prize",
       drawNo: "Draw #{n} · decided by our server at {time}",
-      loginTitle: "Log in to play", loginBody: "Prizes go to your account and apply at checkout."
+      loginTitle: "Log in to play", loginBody: "Prizes go to your account and apply at checkout.", endedBody: "Thanks for playing. Prizes you won are still in your account."
     },
     zh: {
       odds: "每次中奖概率 {p}", chancesDaily: "今天还剩 {n} / {t} 次机会", chancesEvent: "还剩 {n} / {t} 次机会",
@@ -44,7 +44,7 @@
       rule3: "某个奖品发完后，再抽到它就算未中奖，不会换成别的奖品。",
       rule4: "分享完全自愿，不会获得额外次数。", myBoxes: "我的记录", noneYet: "还没抽过", emptyR: "未中",
       drawNo: "第 {n} 次 · {time} 由服务器开奖",
-      loginTitle: "登录后参与", loginBody: "奖品会存进你的账户，结账时直接可用。"
+      loginTitle: "登录后参与", loginBody: "奖品会存进你的账户，结账时直接可用。", endedBody: "感谢参与！已中的奖品仍在你的账户里。"
     },
     es: {
       odds: "{p} de probabilidad por intento", chancesDaily: "Te quedan {n} de {t} intentos hoy", chancesEvent: "Te quedan {n} de {t} intentos",
@@ -60,7 +60,7 @@
       rule3: "Cuando un premio se agota, el intento que lo habría ganado queda sin premio. Nunca lo cambiamos por otro.",
       rule4: "Compartir es opcional y nunca da intentos extra.", myBoxes: "Mis intentos", noneYet: "Aún no hay intentos.", emptyR: "Sin premio",
       drawNo: "Intento #{n} · decidido por nuestro servidor a las {time}",
-      loginTitle: "Inicia sesión para jugar", loginBody: "Los premios van a tu cuenta y se aplican al pagar."
+      loginTitle: "Inicia sesión para jugar", loginBody: "Los premios van a tu cuenta y se aplican al pagar.", endedBody: "Gracias por participar. Los premios que ganaste siguen en tu cuenta."
     }
   };
 
@@ -486,12 +486,15 @@
   function handMark(html) {
     return html.replace(/&[#\w]+;|[$€£¥]?\d+(?:[.,]\d+)*\+?%?/g, function (m) { return m.charAt(0) === "&" ? m : '<mark class="hand-mark">' + m + "</mark>"; });
   }
+  // 各档剩余名额：服务器按 总量 − 已发放 返回 remaining，每次抽奖后 refreshAct 重新拉取；预览模式在本地模拟扣减
+  function tierLeft(tr) { return tr.remaining == null ? (tr.stock_total || 0) : tr.remaining; }
+  function leftHTML(tr) { return t("left", { n: tierLeft(tr).toLocaleString(), t: (tr.stock_total || 0).toLocaleString() }); }
   function prizeList() {
     var rows = S.act.tiers.map(function (tr) {
-      // 首页奖品列表只写概率；“规则与概率”里只公示全场奖品总数和剩余总数，不列各档数量
-      var gone = !S.act.preview && tr.remaining <= 0;
+      // 首页奖品列表公示每档概率和剩余名额
+      var gone = tierLeft(tr) <= 0;
       return '<div class="prize' + (gone ? " gone" : "") + '"><div class="pe">' + tierIcon(tr) + '</div><div><div class="pn">' + handMark(esc(tierName(tr))) +
-        (gone ? '<span class="tag">' + esc(t("gone")) + "</span>" : "") + '</div><div class="ps">' + esc(t("odds", { p: pct(tr.probability) })) +
+        (gone ? '<span class="tag">' + esc(t("gone")) + "</span>" : "") + '</div><div class="ps">' + esc(t("odds", { p: pct(tr.probability) })) + " · " + leftHTML(tr) +
         "</div></div></div>";
     }).join("");
     return '<div class="card"><h2>' + esc(isQuiz() ? t("prizesTitle") : S.act.gameplay === "wheel" ? t("wheelPrizes") : hasStage() ? t("stagePrizes") : t("prizesTitleGeneric")) + "</h2>" + rows +
@@ -779,7 +782,8 @@
     for (var i = 0; i < S.act.tiers.length; i++) { acc += S.act.tiers[i].probability; if (r < acc) { hit = S.act.tiers[i]; break; } }
     var cap = S.act.limits.per_user_wins;
     if (hit && cap !== null && S.previewWins >= cap) hit = null;
-    if (hit) S.previewWins += 1;
+    if (hit && tierLeft(hit) <= 0) hit = null;   // 和服务器一样：该档发完就算未中奖，不换档
+    if (hit) { S.previewWins += 1; hit.remaining = tierLeft(hit) - 1; }
     return Promise.resolve({ status: 200, data: { prize_id: hit ? hit.prize_id : null, remaining_chances: S.previewLeft, draw_no: S.act.limits.per_user_draws - S.previewLeft } });
   }
 
@@ -877,11 +881,12 @@
     var a = S.act, lim = a.limits, psum = 0;
     var rows = a.tiers.map(function (tr) {
       psum += tr.probability;
-      return "<tr><td>" + tierIcon(tr) + " " + esc(tierName(tr)) + '</td><td class="num">' + pct(tr.probability) + "</td></tr>";
-    }).join("") + "<tr><td>" + esc(t("noPrize")) + '</td><td class="num">' + pct(Math.max(0, 1 - psum)) + "</td></tr>";
-    // 只公示全场奖品总数和剩余总数（剩余 = Σ(总量 − 已发放)，每次开盒后随活动数据刷新），不列各档数量
+      return "<tr><td>" + tierIcon(tr) + " " + esc(tierName(tr)) + '</td><td class="num">' + pct(tr.probability) + '</td><td class="num">' +
+        tierLeft(tr).toLocaleString() + " / " + (tr.stock_total || 0).toLocaleString() + "</td></tr>";
+    }).join("") + "<tr><td>" + esc(t("noPrize")) + '</td><td class="num">' + pct(Math.max(0, 1 - psum)) + '</td><td class="num">—</td></tr>';
+    // 公示每档剩余 / 总量，以及全场合计（剩余 = Σ(总量 − 已发放)，每次抽奖后随活动数据刷新）
     var poolTotal = 0, poolLeft = 0;
-    a.tiers.forEach(function (tr) { poolTotal += tr.stock_total || 0; poolLeft += a.preview || tr.remaining == null ? (tr.stock_total || 0) : tr.remaining; });
+    a.tiers.forEach(function (tr) { poolTotal += tr.stock_total || 0; poolLeft += tierLeft(tr); });
     var pool = '<p class="muted" style="margin-top:8px">' + esc(t("prizePool", { total: poolTotal.toLocaleString(), left: poolLeft.toLocaleString() })) + "</p>";
     var per = lim.reset_period === "daily" ? t("perDaily", { tz: tzLabel() }) : t("perEvent");
     var rules = [t("rule1", { n: lim.per_user_draws, per: per }), lim.per_user_wins === null ? t("ruleUnlimited") : t("ruleWins", { w: lim.per_user_wins }),
@@ -890,7 +895,7 @@
     var tiersById = {};
     a.tiers.forEach(function (x) { tiersById[x.prize_id] = x; });
     $sheet.innerHTML = '<div class="sheet-body" role="dialog" aria-modal="true"><button class="close" style="position:sticky;float:right" data-act="closeSheet">✕</button><h3>' + esc(t("rules")) +
-      '</h3><table class="odds"><thead><tr><th>' + esc(t("colPrize")) + '</th><th class="num">' + esc(t("colOdds")) + "</th></tr></thead><tbody>" + rows + "</tbody></table>" + pool + '<ul class="rules">' +
+      '</h3><table class="odds"><thead><tr><th>' + esc(t("colPrize")) + '</th><th class="num">' + esc(t("colOdds")) + '</th><th class="num">' + esc(t("colLeft")) + " / " + esc(t("colTotal")) + "</th></tr></thead><tbody>" + rows + "</tbody></table>" + pool + '<ul class="rules">' +
       rules.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul><h4>" + esc(t("myBoxes")) + '</h4><ul class="history">' +
       (hist.length ? hist.map(function (h) {
         var tr = h.prize_id && tiersById[h.prize_id];
@@ -1034,7 +1039,7 @@
     var segs = wheelSegs(), R = 132, paths = "", labels = "", bulbs = "";
     segs.forEach(function (sg, i) {
       var p0 = pt(R, sg.a0), p1 = pt(R, sg.a1), large = sg.a1 - sg.a0 > 180 ? 1 : 0;
-      var gone = sg.tr && !S.act.preview && sg.tr.remaining <= 0;
+      var gone = sg.tr && tierLeft(sg.tr) <= 0;
       var top = sg.tr && sg.tr === S.act.tiers[0];
       // 颜色只用 play.css 里的 --wheel-* 变量（跟着活动的主题色走），这里只决定哪一格用哪一种
       var fill = gone ? "var(--wheel-gone)" : !sg.tr ? "var(--wheel-blank)" : top ? "var(--wheel-top)" : (i % 2 ? "var(--wheel-tint-a)" : "var(--wheel-tint-b)");

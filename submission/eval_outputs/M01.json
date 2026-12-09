@@ -37,7 +37,7 @@
         },
         "i18n": {
           "ar": {
-            "name": "كوبون 50 دولار"
+            "name": "قسيمة 50 دولار"
           },
           "en": {
             "name": "USD 50 coupon"
@@ -56,7 +56,7 @@
         },
         "i18n": {
           "ar": {
-            "name": "كوبون 15 دولار"
+            "name": "قسيمة 15 دولار"
           },
           "en": {
             "name": "USD 15 coupon"
@@ -137,45 +137,45 @@
     },
     "copy": {
       "ar": {
-        "title": "دوّر حظك في عرض نهاية السنة",
-        "subtitle": "عندك 3 فرص خلال الفترة 2026-11-20 إلى 2026-12-05 (Asia/Riyadh) — لفة خفيفة، ومفاجأة ممكنة.",
-        "cta": "لفّ الآن",
-        "rules": "لك 3 فرص فقط طوال الحدث، والحد الأقصى لجائزة رابحة واحدة لكل مستخدم. نسب الفوز والكميات المتبقية ظاهرة للجميع في صفحة القواعد.",
-        "how_to_use": "إذا ربحت كوبونًا، سيظهر في الحساب > الكوبونات، ويُطبَّق عند الدفع على الطلبات التي تطابق الحد الأدنى المذكور. الشحن المجاني أو النقاط تُضاف تلقائيًا إلى الحساب حسب الجائزة.",
-        "share_text": "لفّة سريعة، وممكن تطلع لك مفاجأة لطيفة من عرض نهاية السنة."
+        "title": "لفّ العجلة واربح من فعالية نهاية السنة",
+        "subtitle": "عندك 3 فرص خلال الفعالية، وجائزة واحدة كحدّ أقصى لكل مستخدم. شوف نتيجتك وخلّ حظك يختار.",
+        "cta": "لف الآن",
+        "rules": "لكل مستخدم 3 فرص طوال فترة الفعالية، ولا تتجدد يوميًا. الحد الأقصى للفوز هو جائزة واحدة، وشرح الاحتمالات متاح على صفحة القواعد.",
+        "how_to_use": "إذا ربحت قسيمة، ستظهر في الحساب > القسائم وتُطبّق عند الدفع حسب الحد الأدنى للشراء. أما الشحن المجاني أو النقاط، فستُضاف تلقائيًا إلى حسابك.",
+        "share_text": "لفّيت العجلة في فعالية نهاية السنة — جرّب حظك أنت بعد!"
       },
       "en": {
-        "title": "Spin for your Year-End Sale surprise",
-        "subtitle": "You get 3 chances from 2026-11-20 to 2026-12-05 (Asia/Riyadh) — quick spin, possible treat.",
+        "title": "Spin the wheel for the Year-End Sale",
+        "subtitle": "You get 3 chances during the event, with up to 1 win per user. Spin and see what lands.",
         "cta": "Spin now",
-        "rules": "You have 3 chances for the full event, and each user can win up to 1 prize. The odds and remaining quantities are public on the rules page.",
-        "how_to_use": "If you win a coupon, it will land in Account > Coupons and apply at checkout for orders that meet the minimum spend. Free shipping or points are added to your account automatically, depending on the prize.",
-        "share_text": "A quick spin might land you a nice Year-End Sale surprise."
+        "rules": "Each user gets 3 chances for the full event, and they do not reset daily. The win cap is 1 prize per user, and the official odds are listed on the rules page.",
+        "how_to_use": "If you win a coupon, it will appear in Account > Coupons and apply at checkout when your order meets the minimum spend. Free shipping or points will be added to your account automatically.",
+        "share_text": "I spun the Year-End Sale wheel — your turn to try!"
       }
     },
     "no_prize": {
       "i18n": {
         "ar": {
-          "text": "ما طلع لك شيء هذه المرة، لكن نتيجتك محفوظة — جرّب مرة أخرى لاحقًا، أو احتفظ ببطاقة النتيجة لخطوتك التالية."
+          "text": "لا بأس، ما طلع لك شيء هذه المرة. احتفظ ببطاقة النتيجة وجرّب مرة أخرى لاحقًا."
         },
         "en": {
-          "text": "No prize this time, but your result card is saved — try again later, or keep it handy for your next step."
+          "text": "No win this round — that happens. Keep your result card and try again later."
         }
       }
     },
     "theme": {
-      "primary": "#E85D3F",
-      "secondary": "#FFB347",
-      "background": "#FFF7F1",
-      "text": "#2B1F1A",
-      "style": "festive modern retail",
+      "primary": "#7A2E4D",
+      "secondary": "#D8A24A",
+      "background": "#FFF7EF",
+      "text": "#241A1F",
+      "style": "warm festive luxury, playful wheel-game energy",
       "motifs": [
-        "lucky wheel",
-        "sparkles",
         "confetti",
-        "gift tags"
+        "sparkles",
+        "lucky wheel",
+        "soft ribbon arcs"
       ],
-      "font_hint": "clean rounded sans for English; modern readable Arabic sans with friendly weight",
+      "font_hint": "clean modern sans with a rounded feel",
       "rtl": true
     },
     "ai": {

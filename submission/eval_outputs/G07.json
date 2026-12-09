@@ -4,7 +4,7 @@
   "status": "generated",
   "config": {
     "schema_version": "o4-team-1",
-    "activity_id": "sg_memberday_quiz_2026",
+    "activity_id": "sg_promo_quiz_2026",
     "source_prompt": "新加坡站会员日做一个导购测试，答完 5 道穿搭题后抽一次奖，分享结果额外再抽 1 次，奖品分两档从高到低：30 新加坡元券 200 张、免邮 1000 张，每人整场限 1 次基础参与机会，不限中奖次数，活动 12 月 8 日至 12 月 10 日，英语。",
     "gameplay": "quiz",
     "region": "SG",
@@ -81,38 +81,37 @@
       "share_rewards": true
     },
     "meta": {
-      "event": "会员日",
-      "event_en": "Member Day",
+      "event": null,
+      "event_en": null,
       "style_hint": null
     },
     "copy": {
       "en": {
-        "title": "Member Day Style Quiz",
-        "subtitle": "Answer 5 quick style questions and see what you get.",
+        "title": "Style Quiz, Small Treats",
+        "subtitle": "Answer 5 quick style questions and see what you unlock.",
         "cta": "Start quiz",
-        "rules": "Each user gets 1 chance for the full event, and it does not reset daily. Win cap: unlimited. Odds and remaining quantities are shown on the rules page.",
-        "how_to_use": "If you win a coupon, it will be added to your account and can be used at checkout on eligible orders that meet the S$59 minimum spend. Free shipping is applied to your account and shows up automatically when you check out.",
-        "share_text": "Got your style match? Share your result and see how your look stacks up."
+        "rules": "Each user gets 1 chance during the full event period, and chances do not reset daily. There’s no win cap, and the public odds are listed on the rules page.",
+        "how_to_use": "If you win the S$30 coupon, it will be added to your account and can be used at checkout on orders of S$59+.",
+        "share_text": "I’m taking the style quiz—seeing what I unlock feels kind of fun."
       }
     },
     "no_prize": {
       "i18n": {
         "en": {
-          "text": "No prize this time — keep your result card handy and try again when the next chance comes around."
+          "text": "No match this time—keep your result card and try again next time."
         }
       }
     },
     "theme": {
-      "primary": "#FF6B6B",
-      "secondary": "#FFD166",
-      "background": "#FFF8F2",
-      "text": "#1F2937",
-      "style": "fresh, modern, playful",
+      "primary": "#FF6B8A",
+      "secondary": "#7C5CFF",
+      "background": "#FFF7FB",
+      "text": "#1F1F2B",
+      "style": "clean playful fashion quiz",
       "motifs": [
         "quiz cards",
         "sparkles",
-        "shopping bags",
-        "style tags"
+        "hanger lines"
       ],
       "font_hint": "rounded sans-serif",
       "rtl": false

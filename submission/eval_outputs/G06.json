@@ -77,30 +77,31 @@
     "copy": {
       "en": {
         "title": "New Year Countdown",
-        "subtitle": "Bring 3 friends to boost your chance, then see what the countdown brings.",
-        "cta": "Play now",
-        "rules": "You get 1 chance per user for the whole event, with a win cap of 1. The odds and remaining quantity are shown on the rules page.",
-        "how_to_use": "If you win, your £20 off orders £39+ coupon will be added to your account. Head to Account > Coupons, then use it at checkout on an order of £39 or more.",
-        "share_text": "I’m jumping into the New Year Countdown—bring 3 friends and see if a prize lands for you too."
+        "subtitle": "Boost the game with 3 friends and see what you land.",
+        "cta": "Start boosting",
+        "rules": "You get 1 chance during the whole event, and you can win up to 1 prize. Odds are public on the rules page.",
+        "how_to_use": "If you win the £20 coupon, it’ll appear in Account > Coupons and can be used at checkout on orders of £39 or more.",
+        "share_text": "Bring 3 friends in for a boost and see if a prize lands in your account."
       }
     },
     "no_prize": {
       "i18n": {
         "en": {
-          "text": "No prize this round, but your result card is still worth keeping. Try again later and see what the next countdown brings."
+          "text": "No prize this time — keep your result card handy and try again later if there’s another chance."
         }
       }
     },
     "theme": {
-      "primary": "#1E3A8A",
-      "secondary": "#F59E0B",
-      "background": "#F8FAFC",
-      "text": "#0F172A",
-      "style": "fresh festive",
+      "primary": "#1E5BFF",
+      "secondary": "#FFB84D",
+      "background": "#F7F9FF",
+      "text": "#1F2937",
+      "style": "fresh, festive, playful",
       "motifs": [
         "confetti",
-        "spark",
-        "countdown circles"
+        "sparkles",
+        "gift card",
+        "countdown clock"
       ],
       "font_hint": "clean sans-serif",
       "rtl": false

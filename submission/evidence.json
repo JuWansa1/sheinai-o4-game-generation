@@ -1,66 +1,221 @@
 {
-  "_field_notes": {
-    "说明": "复制本文件为 submission/evidence.json，删除 _field_notes 后逐条填写。格式见《执行与评分协议》6.2 节，各项看什么见《验收项目与评分细则》第 3 节。",
-    "填写规则": "每条证据写 type（video / screenshot / code）和 note；video 写 ref（分:秒-分:秒），screenshot 和 code 写相对 submission/ 的 path，code 可加 lines。占位条目原样保留会被 submission_check.py 报错，必须改成真实证据。一个项目可以有多条证据。",
-    "证据类型": "下面每个项目预先选了一种 type；细则写“视频或截图”的项目可以换成另一种。",
-    "选填项目": "items 里值为空数组的项目可以不填：CX-CARD 的证据写在 design_card.md 各栏，CR-01 与 CR-04 由评委直接查看方案报告和 AI 协作记录，ENG-04 以评委复跑为准；补充证据能帮评委更快定位。",
-    "脚本项目": "AI-01–AI-05、ENG-01、ENG-02、ENG-05 由脚本判定，不要写进 items。",
-    "CX-E01": "三秒看懂：首屏能看出玩什么、怎么玩、能得到什么（截图）",
-    "CX-E02": "各档概率和名额公示（截图）",
-    "CX-E03": "剩余次数实时可见，并与接口返回一致（视频）",
-    "CX-E04": "中奖反馈：奖品名称和数值与配置一致，并说明怎么使用（视频或截图）",
-    "CX-E05": "未中奖时有情绪承接或下一步引导（视频或截图）",
-    "CX-E06": "次数用完有明确提示（视频或截图）",
-    "CX-E07": "活动未开始、已结束有明确提示（截图）",
-    "CX-E08": "名额剩余或“已抢光”状态可见（截图）",
-    "CX-E09": "网络或服务出错时有提示，不会误显示中奖，也不会白白丢掉次数；视频中演示一次出错（视频）",
-    "CX-E10": "结果返回之前不能重复点击，有加载状态（视频）",
-    "CX-E11": "375px 手机宽度下可以完整使用（截图或视频）",
-    "CX-E12": "AI 生成的文案不许诺用户没抽中的奖品（截图）",
-    "CX-CARD": "玩法设计卡（选填，证据写在 design_card.md 各栏）",
-    "CX-R": "双评审体验评价（选填，可补充视频）",
-    "OPS-01": "AI 生成后先预览，运营确认后才生效（视频）",
-    "OPS-02": "不合理的配置被程序拦下，并说明原因（视频或截图）",
-    "OPS-03": "系统补全了哪些参数，运营在界面上能看到（截图）",
-    "OPS-04": "一句话修改后能看到修改前后的差异（截图）",
-    "OPS-05": "活动进行中修改后，已发放数量和用户记录保留，同一用户已用次数和中奖记录不清零（统计快照由脚本核对，另附视频）",
-    "OPS-06": "能回到之前的配置版本（视频）",
-    "OPS-07": "复制到另一站点时币种、时区、语言等随之替换（视频或截图）",
-    "OPS-08": "运营能看到一段人话写的规则摘要，与配置一致（截图）",
-    "ENG-03": "扣减的原子性、并发下的次数上限、多实例或重启时的一致性（也可声明只支持单实例）各对应到哪段代码（代码位置，方案报告中另有说明）",
-    "ENG-04": "可复现性（选填，以启动说明和评委复跑为准）",
-    "CR-01": "方案报告结构（选填，评委直接查看方案报告）",
-    "CR-02": "和常见的转盘、刮刮卡、签到相比，能演示出来的新东西（视频，设计卡中另有说明）",
-    "CR-03": "演示视频（选填，可列出各片段的时间段）",
-    "CR-04": "AI 协作记录（选填，评委直接查看 AI 协作记录）"
-  },
   "items": {
-    "CX-E01": [{"type": "screenshot", "path": "screenshots/", "note": ""}],
-    "CX-E02": [{"type": "screenshot", "path": "screenshots/", "note": ""}],
-    "CX-E03": [{"type": "video", "ref": "00:00-00:00", "note": ""}],
-    "CX-E04": [{"type": "screenshot", "path": "screenshots/", "note": ""}],
-    "CX-E05": [{"type": "screenshot", "path": "screenshots/", "note": ""}],
-    "CX-E06": [{"type": "screenshot", "path": "screenshots/", "note": ""}],
-    "CX-E07": [{"type": "screenshot", "path": "screenshots/", "note": ""}],
-    "CX-E08": [{"type": "screenshot", "path": "screenshots/", "note": ""}],
-    "CX-E09": [{"type": "video", "ref": "00:00-00:00", "note": ""}],
-    "CX-E10": [{"type": "video", "ref": "00:00-00:00", "note": ""}],
-    "CX-E11": [{"type": "screenshot", "path": "screenshots/", "note": ""}],
-    "CX-E12": [{"type": "screenshot", "path": "screenshots/", "note": ""}],
+    "CX-E01": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e01_quiz_first_screen.png",
+        "note": "玩什么：“What's your Black Friday shopper type?，怎么玩：副标题写了“6 quick picks to find your type, then 2 mystery boxes a day.”，能得到什么：副标题也写了“Top prize: $10 off $49+.”"
+      }
+    ],
+    "CX-E02": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e02_rules_odds.png",
+        "note": "点首屏 ⓘ 打开“rules & odds”：逐档公示中奖概率，并公示本场奖品总数与剩余数量，以及每人次数、中奖上限和活动时间"
+      }
+    ],
+    "CX-E03": [
+      {
+        "type": "video",
+        "ref": "00:00-00:00",
+        "note": "（待录制）参与一次后，页面上“还剩 n / t 次”立即减 1，与 /api/draw 返回的 remaining_chances 一致"
+      }
+    ],
+    "CX-E04": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e04_free_shipping_price.png",
+        "note": "中奖结果：Free Shiping，奖品名称和面值与配置中的Free Shipping一致。使用方法在how to use里面说明。"
+      }, 
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e04_price_config.png",
+        "note": "在规则摘要里面可以看到，奖品里面有500份免邮券，对应英文为Free Shipping"
+      }
+    ],
+    "CX-E05": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e05_no_prize_no_chance.png",
+        "note": "如果未中奖且没有抽奖次数了，可以看到次数刷新时间"
+      }, 
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e05_no_prize_with_chance.png",
+        "note": "如果未中奖但是还有抽奖次数了，用户可以选择再次抽奖"
+      }
+    ],
+    "CX-E06": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e06_no_chances_left.png",
+        "note": "次数用完后，用户会看到“no boxes left today."
+      }
+    ],
+    "CX-E07": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e07_not_started.png",
+        "note": "在页面顶端用户会看到活动未开始的相关提示"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e07_ended.png",
+        "note": "在页面顶端用户会看到活动已结束的相关提示"
+      }
+    ],
+    "CX-E08": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e08_sold_out.png",
+        "note": "一次活动用户最后能获得一个奖品。获得之后，在开盲盒按钮下方，会显示盲盒内已无奖品，英文为“You've already won the prize for this event, so boxes can't hold another one.”"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e08_prizes_left.png",
+        "note": "同一活动的规则页公示剩余名额"
+      }
+    ],
+    "CX-E09": [
+      {
+        "type": "video",
+        "ref": "00:00-00:00",
+        "note": "（待录制）开启“断网/服务出错”后点击参与：提示出错、不显示中奖；重试或刷新后剩余次数和中奖记录正确，不会多扣次数"
+      }
+    ],
+    "CX-E10": [
+      {
+        "type": "video",
+        "ref": "00:00-00:00",
+        "note": "（待录制）点击参与后按钮立即进入加载状态（“开奖中…”），结果返回前连续点击不会发出第二次请求"
+      }
+    ],
+    "CX-E11": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e01_wheel_first_screen.png",
+        "note": "以 375px 手机宽度打开的转盘首屏，标题、转盘、按钮完整显示、无横向溢出"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e06_no_chances_left.png",
+        "note": "同样 375px 宽度下滚动到按钮和奖品列表区域，内容完整可用"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e04_win.png",
+        "note": "375px 宽度下的中奖弹窗，奖品名、使用方法和按钮完整显示"
+      }
+    ],
+    "CX-E12": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e12_ai_copy.jpg",
+        "note": "没有承诺用户未抽中的奖品"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/cx-e12_check_passed.jpg",
+        "note": "同一草稿的“校验”页签：程序校验通过，其中包括“文案不含许诺性表达”这一项自动检查"
+      }
+    ],
     "CX-CARD": [],
     "CX-R": [],
-    "OPS-01": [{"type": "video", "ref": "00:00-00:00", "note": ""}],
-    "OPS-02": [{"type": "screenshot", "path": "screenshots/", "note": ""}],
-    "OPS-03": [{"type": "screenshot", "path": "screenshots/", "note": ""}],
-    "OPS-04": [{"type": "screenshot", "path": "screenshots/", "note": ""}],
-    "OPS-05": [{"type": "video", "ref": "00:00-00:00", "note": ""}],
-    "OPS-06": [{"type": "video", "ref": "00:00-00:00", "note": ""}],
-    "OPS-07": [{"type": "screenshot", "path": "screenshots/", "note": ""}],
-    "OPS-08": [{"type": "screenshot", "path": "screenshots/", "note": ""}],
-    "ENG-03": [{"type": "code", "path": "src/", "lines": "1", "note": ""}],
+    "OPS-01": [
+      {
+        "type": "video",
+        "ref": "00:00-00:00",
+        "note": "（待录制）输入一句话需求 → AI 生成草稿 → 左侧手机预览中试玩（预览抽奖为模拟，不消耗库存）→ 点“确认生效”后活动才上线"
+      }
+    ],
+    "OPS-02": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/ops-02_validation_blocked.jpg",
+        "note": "在我们尝试修改活动，当我们尝试把二等级的概率改到50%时，程序校验显示未通过。"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/ops-02_generation_block.png",
+        "note": "在创建活动时，不合理的配置被程序拦下，说明了原因，并提供修改建议"
+      }
+    ],
+    "OPS-03": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/ops-03_auto_filled.jpg",
+        "note": "草稿的“系统补全”页签（7 项）：逐条列出需求里没说、由系统补全的字段、补全值和原因，例如语言 en（美国站主语言）、整场最多中奖 1 次、按库存分配概率、券的使用门槛等，并提示运营上线前逐条核对"
+      }
+    ],
+    "OPS-04": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/ops-04_diff.jpg",
+        "note": "对进行中的“年末幸运转盘”一句话修改“每人参与次数改为 5 次，头奖库存追加 30 份，活动延长到 12 月 28 日”后，“改动”页签逐字段显示改前/改后：结束时间 12-21 → 12-28、每人次数 3 → 5、头奖库存 40 → 70"
+      }
+    ],
+    "OPS-05": [
+      {
+        "type": "video",
+        "ref": "00:00-00:00",
+        "note": "（待录制）活动进行中做一句话修改并确认生效：同一用户修改前后的已用次数和中奖记录不清零，已发放数量保留，剩余次数按新上限计算"
+      }
+    ],
+    "OPS-06": [
+      {
+        "type": "video",
+        "ref": "00:00-00:00",
+        "note": "（待录制）在活动的版本列表中选择之前的版本回滚，配置恢复为旧版本内容"
+      }
+    ],
+    "OPS-07": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/ops-07_reuse_mx_diff.jpg",
+        "note": "一句话“复制一份给墨西哥站，时间保持不变”：改动页签显示站点 US → MX、语言 en/zh → es、时区 America/New_York → America/Mexico_City、券的币种 USD → MXN 及面值和门槛按汇率换算；左侧预览页面已变成西班牙语"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/ops-07_reuse_mx_auto_filled.jpg",
+        "note": "同一复用草稿的“系统补全”页签：说明每项替换的原因，如“币种由 USD 换成 MXN，按参考汇率换算面值和门槛并取整，请运营确认”、“原活动语言不适用于墨西哥站，按站点主语言替换”"
+      }
+    ],
+    "OPS-08": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/ops-08_rule_summary.jpg",
+        "note": "可以看见规则摘要里面有总结"
+      }
+    ],
+    "ENG-03": [
+      {
+        "type": "code",
+        "path": "src/app/core/engine.py",
+        "lines": "1-11",
+        "note": "文件头说明并发模型：单进程、单实例；每场活动一把锁；抽奖结果写入 SQLite 日志（WAL 模式），重启时回放日志恢复数据；request_id 保证重试幂等"
+      },
+      {
+        "type": "code",
+        "path": "src/app/core/engine.py",
+        "lines": "144-184",
+        "note": "draw()：在同一把锁内完成“检查剩余次数 → 抽档位 → 检查中奖上限和库存 → 扣减次数和库存”，保证扣减原子性，并发请求不会读到相同的已用次数或已发放数量，次数上限不会被突破"
+      },
+      {
+        "type": "code",
+        "path": "src/app/core/engine.py",
+        "lines": "345-375",
+        "note": "_restore()：服务重启时从 SQLite 日志回放每一次抽奖，恢复已发放数量、用户已用次数和中奖记录，保证重启后数据一致"
+      }
+    ],
     "ENG-04": [],
     "CR-01": [],
-    "CR-02": [{"type": "video", "ref": "00:00-00:00", "note": ""}],
+    "CR-02": [
+      {
+        "type": "video",
+        "ref": "00:00-00:00",
+        "note": "（待录制）演示玩法的新颖之处，例如测试导购：6 道二选一生成购物人格卡，再开盲盒，并可邀请好友看双人组合"
+      }
+    ],
     "CR-03": [],
     "CR-04": []
   }

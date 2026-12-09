@@ -3,32 +3,32 @@
   "input_text": "把 G01 的中东转盘复制一份给沙特阿拉伯站，币种换成沙特里亚尔，时间和次数保持不变，阿拉伯语和英语。",
   "calls": [
     {
-      "called_at": "2026-12-03T05:01:51-08:00",
+      "called_at": "2026-12-07T02:43:14-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "route_intent",
       "raw_output": "{\"kind\":\"reuse\"}"
     },
     {
-      "called_at": "2026-12-03T05:01:52-08:00",
+      "called_at": "2026-12-07T02:43:57-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "reuse_params",
       "raw_output": "{\"target_sites\":[{\"region\":\"SA\",\"said\":\"沙特阿拉伯站\"}],\"currency\":\"SAR\",\"locales\":[\"ar\",\"en\"],\"timezone\":null,\"start\":null,\"end\":null,\"event\":null,\"keep_time\":true,\"keep_limits\":true,\"other_changes_zh\":\"币种换成沙特里亚尔\"}"
     },
     {
-      "called_at": "2026-12-03T05:01:55-08:00",
+      "called_at": "2026-12-07T02:44:41-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "write_copy",
-      "raw_output": "{\n  \"copy\": {\n    \"ar\": {\n      \"title\": \"لفّة الحظ مع تخفيضات نهاية السنة\",\n      \"subtitle\": \"جرّب حظك على عجلة الحظ خلال 20 نوفمبر إلى 5 ديسمبر 2026\",\n      \"cta\": \"لفّ الآن\",\n      \"rules\": \"لك 3 فرص خلال فترة الحدث كاملة، ويمكنك الفوز مرة واحدة كحد أقصى. نسب الفوز والكميات المتبقية ظاهرة للجميع في صفحة القواعد.\",\n      \"how_to_use\": \"إذا ربحت قسيمة، ستظهر في حسابك > القسائم، وتُستخدم عند الدفع إذا وصلت قيمة الطلب إلى الحد الأدنى المذكور. أما النقاط أو الشحن المجاني فسيُضافان إلى حسابك تلقائيًا وفق نوع الجائزة.\",\n      \"share_text\": \"لفّ عجلة الحظ مع تخفيضات نهاية السنة—يمكن تطلع لك قسيمة، شحن مجاني، أو نقاط.\"\n    },\n    \"en\": {\n      \"title\": \"Spin for Year-End surprises\",\n      \"subtitle\": \"Try your luck on the wheel from Nov 20 to Dec 5, 2026\",\n      \"cta\": \"Spin now\",\n      \"rules\": \"You get 3 chances for the full event, and you can win at most once. Win odds and remaining stock are public on the rules page.\",\n      \"how_to_use\": \"If you win a coupon, it will appear in Account > Coupons and can be used at checkout when your order meets the minimum spend. Points and free shipping will be added to your account automatically based on the prize type.\",\n      \"share_text\": \"Spin the Year-End Sale wheel—your turn could land on a coupon, free shipping, or points.\"\n    }\n  },\n  \"no_prize\": {\n    \"ar\": \"هذه اللفة ما طلّعت لك جائزة هذه المرة—احتفظ ببطاقة النتيجة، وقد تعود المحاولة لاحقًا.\",\n    \"en\": \"No prize this time—save your result card and try again later.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_190\": {\n      \"ar\": \"قسيمة 190 ريال سعودي\",\n      \"en\": \"190 SAR coupon\"\n    },\n    \"T2_COUPON_56\": {\n      \"ar\": \"قسيمة 56 ريال سعودي\",\n      \"en\": \"56 SAR coupon\"\n    },\n    \"T3_FREESHIP\": {\n      \"ar\": \"شحن مجاني\",\n      \"en\": \"Free shipping\"\n    },\n    \"T4_POINTS_100\": {\n      \"ar\": \"100 نقطة\",\n      \"en\": \"100 points\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"festive, premium, playful\",\n    \"primary\": \"#C98A2E\",\n    \"secondary\": \"#7A3EF0\",\n    \"background\": \"#FFF7EA\",\n    \"text\": \"#1F1A17\",\n    \"motifs\": [\n      \"sparkles\",\n      \"wheel segments\",\n      \"gift ribbons\"\n    ],\n    \"font_hint\": \"modern sans-serif with clean Arabic support\"\n  }\n}"
+      "raw_output": "{\n  \"copy\": {\n    \"ar\": {\n      \"title\": \"دوّر حظك في عجلة نهاية السنة\",\n      \"subtitle\": \"جرّب حظك حتى 3 مرات خلال الفعالية، وقد يظهر لك عرض مناسب للتسوّق.\",\n      \"cta\": \"دوّر الآن\",\n      \"rules\": \"لكل مستخدم 3 فرص خلال الفعالية، وتُستعاد الفرص طوال مدة الفعالية فقط. الحد الأقصى هو فوز واحد لكل مستخدم، ونِسَب الفوز منشورة بوضوح في صفحة القواعد.\",\n      \"how_to_use\": \"إذا ربحت قسيمة، ستجدها في الحساب > القسائم، وتُطبَّق عند الدفع وفق الحد الأدنى للطلب. أما الشحن المجاني أو النقاط فستظهر في حسابك مباشرة حسب نوع الجائزة.\",\n      \"share_text\": \"لفّ العجلة وشوف حظك مع عروض نهاية السنة—يمكن يطلع لك شيء حلو.\"\n    },\n    \"en\": {\n      \"title\": \"Spin the Year-End wheel\",\n      \"subtitle\": \"You get up to 3 spins during the event—maybe your next order gets a little extra love.\",\n      \"cta\": \"Spin now\",\n      \"rules\": \"Each user has 3 chances during the event, and chances reset for the whole event period only. The win cap is 1 per user, and the odds are published on the rules page.\",\n      \"how_to_use\": \"If you win a coupon, you’ll find it under Account > Coupons and can apply it at checkout if your order meets the minimum spend. Free shipping and points are added to your account based on the prize type.\",\n      \"share_text\": \"Give the wheel a spin for Year-End Sale vibes—your next surprise might be waiting.\"\n    }\n  },\n  \"no_prize\": {\n    \"ar\": \"ما صار نصيب هذه المرة—احتفظ ببطاقة النتيجة وجرّب مرة ثانية لاحقًا.\",\n    \"en\": \"No win this time—keep your result card and try again later.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_190\": {\n      \"ar\": \"قسيمة 190 SAR\",\n      \"en\": \"SAR 190 coupon\"\n    },\n    \"T2_COUPON_56\": {\n      \"ar\": \"قسيمة 56 SAR\",\n      \"en\": \"SAR 56 coupon\"\n    },\n    \"T3_FREESHIP\": {\n      \"ar\": \"شحن مجاني\",\n      \"en\": \"Free shipping\"\n    },\n    \"T4_POINTS_100\": {\n      \"ar\": \"100 نقطة\",\n      \"en\": \"100 points\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"festive, clean, retail-luxe\",\n    \"primary\": \"#C2185B\",\n    \"secondary\": \"#F4B400\",\n    \"background\": \"#FFF8F3\",\n    \"text\": \"#2B1B17\",\n    \"motifs\": [\n      \"sparkles\",\n      \"wheel\",\n      \"confetti\",\n      \"soft ribbons\"\n    ],\n    \"font_hint\": \"modern rounded sans\"\n  }\n}"
     }
   ],
   "validation": {
     "passed": true,
     "errors": [],
     "warnings": [
-      "活动开始时间早于现在，发布后立即生效"
+      "活动时间（2026-11-20 至 2026-12-05）已经过去；如果指的是明年，请改成 2027 年"
     ]
   },
   "notes": [],
   "output_file": "eval_outputs/M03.json",
-  "output_sha256": "b1607e40ba629b671ef2c8c2219019af8181d2751084d64c2d01ac4fd3983b9b"
+  "output_sha256": "ce4e2c5e9f404eb3add6ccb1b7e55e0e562c72d71c590f7b2da1877032cfe8a5"
 }

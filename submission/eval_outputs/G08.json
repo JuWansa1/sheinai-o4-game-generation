@@ -99,32 +99,32 @@
     },
     "copy": {
       "es": {
-        "title": "Abre tu caja sorpresa de Back to School",
-        "subtitle": "Tienes 1 intento al día del 2026-08-10 al 2026-08-20. A ver qué te toca hoy.",
-        "cta": "Abrir caja",
-        "rules": "Cada usuario tiene 1 oportunidad al día, que se reinicia diariamente. El límite de premio por usuario es 1; las probabilidades y las cantidades restantes se muestran en la página de reglas.",
-        "how_to_use": "Si ganas un cupón, lo verás en tu cuenta y podrás aplicarlo al pagar en pedidos que cumplan el mínimo de compra. Si ganas puntos, se acreditarán en tu cuenta para usar después.",
-        "share_text": "Abrí mi caja sorpresa de Back to School. ¿Te animas a probar la tuya?"
+        "title": "Caja misteriosa de Back to School",
+        "subtitle": "Del 10 al 20 de agosto, abre tu caja y mira qué te toca.",
+        "cta": "Abrir mi caja",
+        "rules": "Tienes 1 oportunidad por usuario y se reinicia cada día. El límite de premio por usuario es 1, y las probabilidades están publicadas en la página de reglas.",
+        "how_to_use": "Si ganas un cupón, lo verás en tu cuenta y podrás aplicarlo al pagar. En cupones, revisa el mínimo de compra antes de usarlo.",
+        "share_text": "Ya abrí mi caja misteriosa de Back to School. ¿Qué te tocará a ti?"
       }
     },
     "no_prize": {
       "i18n": {
         "es": {
-          "text": "Esta vez no salió premio, pero tu tarjeta de resultado sigue ahí. Puedes volver a intentarlo más tarde."
+          "text": "Esta vez no salió premio, pero puedes guardar tu resultado y volver a intentarlo más tarde."
         }
       }
     },
     "theme": {
-      "primary": "#FF7A59",
-      "secondary": "#3B82F6",
-      "background": "#FFF7ED",
-      "text": "#1F2937",
-      "style": "fresh playful school-season",
+      "primary": "#2F6BFF",
+      "secondary": "#FFB84D",
+      "background": "#F7FAFF",
+      "text": "#1F2A44",
+      "style": "fresh, playful, school-season shopping",
       "motifs": [
-        "box surprise",
+        "backpack",
         "notebook",
         "pencil",
-        "paper stars"
+        "sparkles"
       ],
       "font_hint": "rounded sans-serif",
       "rtl": false

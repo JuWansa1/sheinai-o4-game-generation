@@ -3,16 +3,16 @@
   "input_text": "巴西站周年庆做一个三人拼团开奖，团长多一次抽奖机会，奖品只有一档：100 巴西雷亚尔券，共 300 张，每人最多参与 1 次，不限中奖次数，活动从 12 月 1 日到 12 月 7 日，圣保罗时间，葡萄牙语。",
   "calls": [
     {
-      "called_at": "2026-12-03T05:01:05-08:00",
+      "called_at": "2026-12-07T02:33:38-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "extract_slots",
-      "raw_output": "{\n  \"sites\": [\n    {\n      \"region\": \"BR\",\n      \"said\": \"巴西站\"\n    }\n  ],\n  \"gameplay\": \"group_buy\",\n  \"event\": \"周年庆\",\n  \"locales\": [\n    \"pt\"\n  ],\n  \"default_locale\": \"pt\",\n  \"timezone\": \"America/Sao_Paulo\",\n  \"start\": {\n    \"date\": \"2026-12-01\",\n    \"time\": null\n  },\n  \"end\": {\n    \"date\": \"2026-12-07\",\n    \"time\": null\n  },\n  \"per_user_draws\": 1,\n  \"draws_scope\": null,\n  \"per_user_wins\": null,\n  \"wins_unlimited\": true,\n  \"tier_count\": 1,\n  \"tier_order\": \"unspecified\",\n  \"tiers\": [\n    {\n      \"label\": \"一档\",\n      \"reward_type\": \"coupon\",\n      \"value\": 100,\n      \"currency\": \"BRL\",\n      \"min_spend\": null,\n      \"stock_total\": 300,\n      \"probability\": null\n    }\n  ],\n  \"gameplay_rules\": {\n    \"group_size\": 3,\n    \"leader_bonus_draws\": 1\n  },\n  \"style\": null,\n  \"budget\": null\n}"
+      "raw_output": "{\n  \"sites\": [\n    {\n      \"region\": \"BR\",\n      \"said\": \"巴西站\"\n    }\n  ],\n  \"gameplay\": \"group_buy\",\n  \"event\": \"周年庆\",\n  \"locales\": [\n    \"pt\"\n  ],\n  \"default_locale\": \"pt\",\n  \"timezone\": \"America/Sao_Paulo\",\n  \"start\": {\n    \"date\": \"2026-12-01\",\n    \"time\": null\n  },\n  \"end\": {\n    \"date\": \"2026-12-07\",\n    \"time\": null\n  },\n  \"per_user_draws\": 1,\n  \"draws_scope\": \"whole\",\n  \"per_user_wins\": null,\n  \"wins_unlimited\": true,\n  \"tier_count\": 1,\n  \"tier_order\": \"explicit\",\n  \"tiers\": [\n    {\n      \"label\": \"一档\",\n      \"reward_type\": \"coupon\",\n      \"value\": 100,\n      \"currency\": \"BRL\",\n      \"min_spend\": null,\n      \"stock_total\": 300,\n      \"probability\": null\n    }\n  ],\n  \"gameplay_rules\": {\n    \"group_size\": 3,\n    \"leader_bonus_draws\": 1\n  },\n  \"style\": null,\n  \"budget\": null\n}"
     },
     {
-      "called_at": "2026-12-03T05:01:09-08:00",
+      "called_at": "2026-12-07T02:34:23-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "write_copy",
-      "raw_output": "{\n  \"copy\": {\n    \"pt\": {\n      \"title\": \"Aniversário em grupo, com chance de cupom\",\n      \"subtitle\": \"Monte um grupo de 3 pessoas e tente abrir sua recompensa do Aniversário Sale entre 01/12 e 07/12.\",\n      \"cta\": \"Entrar no grupo\",\n      \"rules\": \"Cada usuário tem 1 chance durante todo o evento, sem redefinição diária. O limite de prêmios é ilimitado; as chances e as quantidades restantes ficam visíveis na página de regras.\",\n      \"how_to_use\": \"Se você ganhar, o cupom entra em Conta > Cupons e vale para compras de R$199+ no checkout.\",\n      \"share_text\": \"Bora montar um grupo de 3 e tentar um cupom de R$100 no Aniversário Sale?\"\n    }\n  },\n  \"no_prize\": {\n    \"pt\": \"Hoje não veio prêmio, mas seu cartão de resultado continua salvo — você pode tentar de novo quando voltar ao evento.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_100\": {\n      \"pt\": \"Cupom de R$100\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"festivo, leve e moderno\",\n    \"primary\": \"#E85D75\",\n    \"secondary\": \"#FFB347\",\n    \"background\": \"#FFF7F2\",\n    \"text\": \"#2B2B2B\",\n    \"motifs\": [\n      \"confetes\",\n      \"fitas\",\n      \"presentes\"\n    ],\n    \"font_hint\": \"sans-serif arredondada, amigável\"\n  }\n}"
+      "raw_output": "{\n  \"copy\": {\n    \"pt\": {\n      \"title\": \"Aniversário em clima de grupo\",\n      \"subtitle\": \"Monte um grupo de 3 e tente sua chance extra no jogo de compra em grupo.\",\n      \"cta\": \"Entrar no jogo\",\n      \"rules\": \"Você tem 1 chance por usuário durante todo o evento, sem reset diário. O limite de ganhos é ilimitado, e as probabilidades ficam publicadas na página de regras.\",\n      \"how_to_use\": \"Se você ganhar, o cupom entra em Minha conta > Cupons e pode ser usado no checkout em pedidos de R$199 ou mais.\",\n      \"share_text\": \"Chame 2 pessoas e vem tentar no nosso Aniversário Sale — pode ser sua vez de ganhar um cupom.\"\n    }\n  },\n  \"no_prize\": {\n    \"pt\": \"Dessa vez não foi, mas seu resultado fica salvo — vale conferir de novo depois e seguir no grupo.\",\n  \"tier_names\": {\n    \"T1_COUPON_100\": {\n      \"pt\": \"Cupom de R$100\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"celebração leve e social, com energia de compra em grupo\",\n    \"primary\": \"#E84D8A\",\n    \"secondary\": \"#FFB347\",\n    \"background\": \"#FFF6F8\",\n    \"text\": \"#2B1B22\",\n    \"motifs\": [\n      \"confetes\",\n      \"balões\",\n      \"ícones de grupo\",\n      \"fitas\"\n    ],\n    \"font_hint\": \"sans-serif arredondada, amigável e moderna\"\n  }\n}}"
     }
   ],
   "validation": {
@@ -24,5 +24,5 @@
   },
   "notes": [],
   "output_file": "eval_outputs/G04.json",
-  "output_sha256": "b6a3b6b4ef63a123e4a331c244a16caeb757d1d07be231f182b0496be8d39e7c"
+  "output_sha256": "85fafcf75d3942bfc22d7616e811d10023c183f8212aa15d8a96b60387b734e4"
 }

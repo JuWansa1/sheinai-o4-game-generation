@@ -3,16 +3,16 @@
   "input_text": "英国站新年倒计时做一个好友助力活动，邀请满 3 个好友助力才能抽一次奖，奖品是 20 英镑券共 400 张，每人整场 1 次机会，活动从 12 月 26 日到 12 月 31 日，英语。",
   "calls": [
     {
-      "called_at": "2026-12-03T05:01:23-08:00",
+      "called_at": "2026-12-07T02:36:36-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "extract_slots",
-      "raw_output": "{\n  \"sites\": [\n    {\n      \"region\": \"GB\",\n      \"said\": \"英国站\"\n    }\n  ],\n  \"gameplay\": \"assist\",\n  \"event\": \"新年倒计时\",\n  \"locales\": [\n    \"en\"\n  ],\n  \"default_locale\": \"en\",\n  \"timezone\": null,\n  \"start\": {\n    \"date\": \"2026-12-26\",\n    \"time\": null\n  },\n  \"end\": {\n    \"date\": \"2026-12-31\",\n    \"time\": null\n  },\n  \"per_user_draws\": 1,\n  \"draws_scope\": \"whole\",\n  \"per_user_wins\": null,\n  \"wins_unlimited\": false,\n  \"tier_count\": null,\n  \"tier_order\": \"unspecified\",\n  \"tiers\": [\n    {\n      \"label\": \"20 英镑券\",\n      \"reward_type\": \"coupon\",\n      \"value\": 20,\n      \"currency\": \"GBP\",\n      \"min_spend\": null,\n      \"stock_total\": 400,\n      \"probability\": null\n    }\n  ],\n  \"gameplay_rules\": {\n    \"invite_required\": 3\n  },\n  \"style\": null,\n  \"budget\": null\n}"
+      "raw_output": "{\n  \"sites\": [\n    {\n      \"region\": \"GB\",\n      \"said\": \"英国站\"\n    }\n  ],\n  \"gameplay\": \"assist\",\n  \"event\": \"新年倒计时\",\n  \"locales\": [\n    \"en\"\n  ],\n  \"default_locale\": \"en\",\n  \"timezone\": null,\n  \"start\": {\n    \"date\": \"2026-12-26\",\n    \"time\": null\n  },\n  \"end\": {\n    \"date\": \"2026-12-31\",\n    \"time\": null\n  },\n  \"per_user_draws\": 1,\n  \"draws_scope\": \"whole\",\n  \"per_user_wins\": null,\n  \"wins_unlimited\": null,\n  \"tier_count\": null,\n  \"tier_order\": \"unspecified\",\n  \"tiers\": [\n    {\n      \"label\": \"20 英镑券\",\n      \"reward_type\": \"coupon\",\n      \"value\": 20,\n      \"currency\": \"GBP\",\n      \"min_spend\": null,\n      \"stock_total\": 400,\n      \"probability\": null\n    }\n  ],\n  \"gameplay_rules\": {\n    \"invite_required\": 3\n  },\n  \"style\": null,\n  \"budget\": null\n}"
     },
     {
-      "called_at": "2026-12-03T05:01:26-08:00",
+      "called_at": "2026-12-07T02:37:20-08:00",
       "model": "gpt-5.4-mini-2026-03-17",
       "purpose": "write_copy",
-      "raw_output": "{\"copy\":{\"en\":{\"title\":\"New Year Countdown\",\"subtitle\":\"Bring 3 friends to boost your chance, then see what the countdown brings.\",\"cta\":\"Play now\",\"rules\":\"You get 1 chance per user for the whole event, with a win cap of 1. The odds and remaining quantity are shown on the rules page.\",\"how_to_use\":\"If you win, your £20 off orders £39+ coupon will be added to your account. Head to Account > Coupons, then use it at checkout on an order of £39 or more.\",\"share_text\":\"I’m jumping into the New Year Countdown—bring 3 friends and see if a prize lands for you too.\"}},\"no_prize\":{\"en\":\"No prize this round, but your result card is still worth keeping. Try again later and see what the next countdown brings.\"},\"tier_names\":{\"T1_COUPON_20\":{\"en\":\"£20 off orders £39+\"}},\"theme\":{\"style\":\"fresh festive\",\"primary\":\"#1E3A8A\",\"secondary\":\"#F59E0B\",\"background\":\"#F8FAFC\",\"text\":\"#0F172A\",\"motifs\":[\"confetti\",\"spark\",\"countdown circles\"],\"font_hint\":\"clean sans-serif\"}}"
+      "raw_output": "{\n  \"copy\": {\n    \"en\": {\n      \"title\": \"New Year Countdown\",\n      \"subtitle\": \"Boost the game with 3 friends and see what you land.\",\n      \"cta\": \"Start boosting\",\n      \"rules\": \"You get 1 chance during the whole event, and you can win up to 1 prize. Odds are public on the rules page.\",\n      \"how_to_use\": \"If you win the £20 coupon, it’ll appear in Account > Coupons and can be used at checkout on orders of £39 or more.\",\n      \"share_text\": \"Bring 3 friends in for a boost and see if a prize lands in your account.\"\n    }\n  },\n  \"no_prize\": {\n    \"en\": \"No prize this time — keep your result card handy and try again later if there’s another chance.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_20\": {\n      \"en\": \"£20 off orders £39+\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"fresh, festive, playful\",\n    \"primary\": \"#1E5BFF\",\n    \"secondary\": \"#FFB84D\",\n    \"background\": \"#F7F9FF\",\n    \"text\": \"#1F2937\",\n    \"motifs\": [\"confetti\", \"sparkles\", \"gift card\", \"countdown clock\"],\n    \"font_hint\": \"clean sans-serif\"\n  }\n}"
     }
   ],
   "validation": {
@@ -22,5 +22,5 @@
   },
   "notes": [],
   "output_file": "eval_outputs/G06.json",
-  "output_sha256": "5722ec1fb7bc479cb5a94509b35cafa4b2635458c62c6191284cd4163b618455"
+  "output_sha256": "9b0a80239b6f29e3424bbac2d4cf1f8ecc63caeb367cc9e75bb37623b710bd71"
 }
