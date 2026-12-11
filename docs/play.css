@@ -1,0 +1,821 @@
+:root {
+  --primary: #111111;
+  --secondary: #F2C94C;
+  --bg: #FFF6DA;
+  --text: #161616;
+  --muted: #6b6b6b;
+  --card: #ffffff;
+  --line: rgba(0, 0, 0, .08);
+  --shadow: 0 10px 30px rgba(0, 0, 0, .08);
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Didot", "Bodoni 72", "Bodoni MT", "Playfair Display", "Times New Roman", "Songti SC", "STSong", serif;
+  --font-hand: "Bradley Hand", "Marker Felt", "Chalkboard SE", "Segoe Print", "Comic Neue", "Kaiti SC", "STKaiti", cursive;   /* 手写字：只用系统自带字体，不联网；Windows / Linux 上会回退成别的手写体 */
+
+  /* 弥散渐变 + Y2K 拼贴：调风格只改这一组。--primary / --secondary / --bg 仍由活动配置 theme 覆盖（play.js applyTheme） */
+  /* 光晕颜色在下面的配色组里（[data-palette]） */
+  --aura-blur: 50px;
+  --aura-drift: 26s;
+  --geo-highlight: rgba(255, 255, 255, .9);
+  --grain-opacity: .45;                     /* 胶片颗粒强度 */
+  --grain-blend: overlay;
+  --grain-z: 30;                            /* 颗粒盖在内容上方（低于弹窗 / 提示），像整张海报的胶片质感 */
+  --glass-blur: 18px;
+  --glass-shadow: 0 10px 30px rgba(var(--aura-ink), .12);
+  --y2k-grid: rgba(var(--aura-ink), .08);       /* 填字格 */
+  --y2k-dot: rgba(var(--aura-ink), .1);         /* 网点 */
+  --y2k-tape: rgba(205, 235, 255, .85);     /* 胶带 */
+  --star-y: 44vh;                           /* 大四角星中心的高度 */
+  --star-w: min(680px, 160vw);              /* 星的宽度，比屏幕宽，左右尖角伸出屏幕（高度按 560:640 自动算） */
+  --star-max-h: 100vh;
+  --sparkle-lg: 26px;                       /* 标题旁两颗闪烁小星的宽度 */
+  --sparkle-sm: 15px;
+  --star-glow: min(220px, 56vw);            /* 星心白色光晕直径 */
+  --topbar-gap: 30px;
+  --step-tag-size: 14px;                    /* 拍立得上「STEP 0N」小标签的字号（手机见 max-width:400px） */
+  /* 人格卡底色：6 组复古双色（深 → 浅），白字可读；按人格 id 固定分到一组（见 play.js cardTone），同一人格永远同色 */
+  --card-tones: 6;
+  --card-1-a: #8C6A12; --card-1-b: #B08A28;   /* 芥末黄 */
+  --card-2-a: #8E4352; --card-2-b: #B56B78;   /* 灰玫瑰 */
+  --card-3-a: #46624A; --card-3-b: #6F8C6A;   /* 鼠尾草绿 */
+  --card-4-a: #3A5494; --card-4-b: #6680BC;   /* 矢车菊蓝 */
+  --card-5-a: #94432A; --card-5-b: #B9684A;   /* 陶土橙 */
+  --card-6-a: #55305F; --card-6-b: #7E5688;   /* 梅紫 */
+  --chances-gap: 40px;                      /* 剩余次数贴纸和下面按钮之间的空隙（手机见 max-width:400px） */                       /* 顶栏和下面第一块内容之间的空隙（手机见 max-width:400px） */
+  --stamp-r: 5px;                           /* 邮票锯齿半径 */
+  --label-track: .2em;
+  --deco-color: #fff;                       /* 四周装饰小字 */
+  --deco-opacity: .75;
+  --deco-z: -3;                             /* 在星星上方、内容后面：卡片是半透明的，字会隐约透出来 */
+  --deco-gap: 56px;                         /* 宽屏时两侧竖排字离内容列的距离（手机上贴屏幕边） */
+  --app-w: 440px;                           /* 内容列宽度（首页、规则抽屉共用） */
+  /* Y2K 贴纸按钮 / 票据弹窗 */
+  /* 复古印刷：墨色 / 纸色 / 套色错位 / 印刷 emoji。调复古感只改这一组 */
+  --ink: #3A2E2A;                           /* 可可墨色，代替纯黑（只用在我们这套组件上；运营配的 --primary / --text 不动） */
+  --paper: #F7F1E6;                         /* 暖奶油纸，代替纯白 */
+  --paper-bg: radial-gradient(120% 80% at 12% 0, rgba(196, 160, 104, .12), transparent 60%), radial-gradient(90% 70% at 100% 100%, rgba(196, 160, 104, .16), transparent 55%), var(--paper);   /* 旧纸：边角微微泛黄 */
+  --paper-shadow: 0 1px 2px rgba(58, 46, 42, .14), 0 8px 18px rgba(58, 46, 42, .10);   /* 软纸影 */
+  --misreg: 2px 2px 0 rgba(var(--aura-ink), .38);   /* 孔版印刷的套色错位：1–2px 配色墨偏移 */
+  --rule: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);   /* 细线（目录 / 价目表那种） */
+  --font-text: "Iowan Old Style", "Palatino", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", "STSong", serif;   /* 正文旧式衬线，系统自带 */
+  --label-caps: .12em;                      /* 小型大写字的字距 */
+  --ico-stroke: 1.5px;                      /* 线描图标的线宽（不随图标放大变粗） */
+  --ico-stroke-lg: 2.2px;                   /* 大图标（拍立得、弹窗、人格卡）的线宽 */
+  --sticker-drop: var(--misreg), var(--paper-shadow);         /* 贴纸投影：套色错位 + 软纸影（不再是大块硬投影） */
+  --cta-gap: 28px;
+  --cta-cut: 12px;                          /* 主按钮字外面那圈模切边的粗细（描边一半在字外） */
+  --topbar-chip-shift: -8px;                /* 顶栏左边活动名胶囊往左挪的距离（负数 = 往左） */
+  --top-actions-gap: 16px;                  /* 顶栏右侧几个圆按钮之间的距离 */                          /* 首页奖品卡到主按钮的距离 */
+  --sticker-drop-pressed: 1px 1px 0 rgba(var(--aura-ink), .38), 0 1px 2px rgba(58, 46, 42, .14);
+  --state-brick: #9E3B2C;                   /* 状态色（不随活动配色变）：已结束 = 暗砖红 */
+  --state-amber: #9A6412;                   /* 已抢光 / 待确认 = 琥珀 */
+  --state-gone: #E4E1DA; --state-gone-text: #8a857a;   /* 转盘上已抢光的格子：灰 */
+  --tilt: 0deg;                             /* 全站倾斜统一用这一个变量：Tata 要求所有东西拉平，默认 0 */
+  --hand-ink: color-mix(in srgb, rgb(var(--aura-ink)) 40%, var(--ink));   /* 手写批注的墨色：可可墨里带一点配色 */
+  --hand-accent: var(--ink-2);              /* 圈重点（剩余次数 / 金额）= 当前配色的第二墨色 */
+  --env-paper: var(--paper);                /* 信封正面：同一张奶油纸 */
+  --env-flap: #F1ECF6;                      /* 信封背面 / 打开的盖子，比正面暗一点 */
+  --env-scale: 1.35;                        /* 信封 + 三张拍立得整体放大倍数（1 = 和卡片一样大）。只改这一个数 */
+  --env-grow: calc((var(--env-scale) - 1) * 100%);   /* 由上面算出：比内容列宽出多少 */
+  --env-v: calc(34px * var(--env-scale));   /* 信封开口 V 形的深度 */
+  --env-edge: 12px;                         /* 信封离屏幕边最少留多少（手机上起作用） */
+  --env-tuck: calc(30px * var(--env-scale));                         /* 照片下半截插进信封的深度 */
+  --env-ratio: 2.2;                         /* 信封正面宽 : 高（宽扁） */
+  --env-front-text: 84px;                   /* 信封正面下部留给标题 + 小字的高度 */
+  --env-fine-pad: 16%;                      /* 信封正面小字左右留白 */
+  --env-flap-h: 62%;                        /* 背后打开的三角盖有多高（相对照片高度） */
+  /* 信封里照片的位置：按信封宽度的百分比，写成「起点列 / 终点列」（1–101） */
+  --ph1-col: 22 / 45;                       /* STEP 01 小拍立得（最前、最低） */
+  --ph2-col: 13 / 79;                       /* STEP 02 横幅大照片（中间层） */
+  --ph3-col: 58 / 85;                       /* STEP 03 竖长照片（最后、最高） */
+  --ph2-ar: 2;                              /* 大照片宽 : 高 */
+  --ph3-ar: .45;                            /* 竖长照片宽 : 高 */
+  --ph3-ico-top: 22%;                       /* 竖长照片里图标离顶部多远 */
+  --ph1-sink: 34px;                         /* 小拍立得比别的照片多插进信封多少 */
+  --caption-max: 4.4vw;                     /* 照片标题字号上限（窄屏时按屏宽缩） */
+  --ribbon-pink: #F6C6D8;                   /* 粉色纸条 / 胶带 */
+  --ribbon-x: 84%; --ribbon-w: 6%; --ribbon-h: 78%;   /* 右侧竖纸条的位置、宽、高（高相对照片区） */
+  --tape-x: 19%; --tape-y: 72%; --tape-w: 14px; --tape-h: 44px;   /* 左边胶带 */
+  --receipt-w: 390px;                       /* 价目小票最宽多少（电脑上比信封窄，像夹在下面的一张票） */
+  --receipt-inset: 12px;                    /* 手机上小票比信封两边各窄多少 */
+  --receipt-gap: 18px;                      /* 信封到小票的距离 */
+  /* 整页最多只有 2 个主体元素倾斜（Tata 的规则），其余一律用 --tilt: 0 */
+  /* 拼贴：撕纸边 / 模切贴纸 / 文字贴纸 */
+  --accent-ink: var(--ink-1);               /* 主墨色（主按钮、照片标题、右上角邮票）= 当前配色的 --ink-1 */
+  --sticker-white: #fff;                    /* 模切白边 */
+  --sticker-shadow: drop-shadow(0 2px 3px rgba(58, 46, 42, .22));   /* 贴纸下面的软影 */
+  --font-cond: "Bodoni 72 Oldstyle", "Bodoni 72", "Didot", "Times New Roman", serif;   /* 贴纸字：窄长斜体衬线 */
+  --font-heavy: "Futura", "Avenir Next", "Helvetica Neue", "Arial Black", sans-serif;  /* 主按钮：粗体几何无衬线 */
+  --torn-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5L7 2 12 6 19 3 23 7 31 4 36 8 44 3 49 5 56 1 63 6 68 4 75 7 81 2 88 5 94 3 101 7 107 4 113 6 120 2 126 5 133 3 139 8 146 4 152 6 159 2 165 5 172 3 180 5V10H0Z'/%3E%3C/svg%3E");
+  --torn-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5L6 8 13 4 18 7 26 3 31 6 38 2 45 7 51 4 57 8 64 3 70 6 77 2 83 7 90 5 96 8 102 3 109 6 115 4 122 8 128 3 135 6 141 2 148 7 154 4 161 8 167 3 174 6 180 5V0H0Z'/%3E%3C/svg%3E");
+  --torn-size: 150px 9px;                   /* 撕边锯齿一段的宽、高 */
+  /* 图形贴纸：上层是白边 + 白网点（--art-*），模切形状用遮罩（--cut-*），中间透出的颜色由 CSS 墨色变量决定 */
+  --art-butterfly: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 56 56'%3E%3Cdefs%3E%3Cpattern id='h' width='3' height='3' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='1.5' cy='1.5' r='.55' fill='%23fff' fill-opacity='.4'/%3E%3C/pattern%3E%3Cmask id='o'%3E%3Crect x='-4' y='-4' width='56' height='56' fill='%23fff'/%3E%3Cg fill='%23000'%3E%3Cpath d='M24 22C19 8 6 5 5 14c0 7 9 10 19 9z'/%3E%3Cpath d='M24 25c-9 0-15 4-13 10 2 5 9 3 13-8z'/%3E%3Cpath d='M24 22c5-14 18-17 19-8 0 7-9 10-19 9z'/%3E%3Cpath d='M24 25c9 0 15 4 13 10-2 5-9 3-13-8z'/%3E%3Crect x='22.6' y='17' width='2.8' height='18' rx='1.4'/%3E%3C/g%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23o)' fill='%23fff' stroke='%23fff' stroke-width='7' stroke-linejoin='round'%3E%3Cpath d='M24 22C19 8 6 5 5 14c0 7 9 10 19 9z'/%3E%3Cpath d='M24 25c-9 0-15 4-13 10 2 5 9 3 13-8z'/%3E%3Cpath d='M24 22c5-14 18-17 19-8 0 7-9 10-19 9z'/%3E%3Cpath d='M24 25c9 0 15 4 13 10-2 5-9 3-13-8z'/%3E%3Crect x='22.6' y='17' width='2.8' height='18' rx='1.4'/%3E%3C/g%3E%3Cg fill='url(%23h)'%3E%3Cpath d='M24 22C19 8 6 5 5 14c0 7 9 10 19 9z'/%3E%3Cpath d='M24 25c-9 0-15 4-13 10 2 5 9 3 13-8z'/%3E%3Cpath d='M24 22c5-14 18-17 19-8 0 7-9 10-19 9z'/%3E%3Cpath d='M24 25c9 0 15 4 13 10-2 5-9 3-13-8z'/%3E%3Crect x='22.6' y='17' width='2.8' height='18' rx='1.4'/%3E%3C/g%3E%3Cpath d='M21 17c-4-2-9-3-11-1M27 17c4-2 9-3 11-1' fill='none' stroke='%23fff' stroke-width='1' stroke-opacity='.75' stroke-linecap='round'/%3E%3C/svg%3E");
+  --cut-butterfly: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 56 56'%3E%3Cg fill='%23000' stroke='%23000' stroke-width='7' stroke-linejoin='round'%3E%3Cpath d='M24 22C19 8 6 5 5 14c0 7 9 10 19 9z'/%3E%3Cpath d='M24 25c-9 0-15 4-13 10 2 5 9 3 13-8z'/%3E%3Cpath d='M24 22c5-14 18-17 19-8 0 7-9 10-19 9z'/%3E%3Cpath d='M24 25c9 0 15 4 13 10-2 5-9 3-13-8z'/%3E%3Crect x='22.6' y='17' width='2.8' height='18' rx='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  --art-bang: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 56 56'%3E%3Cdefs%3E%3Cpattern id='h' width='3' height='3' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='1.5' cy='1.5' r='.55' fill='%23fff' fill-opacity='.4'/%3E%3C/pattern%3E%3Cmask id='o'%3E%3Crect x='-4' y='-4' width='56' height='56' fill='%23fff'/%3E%3Cg fill='%23000'%3E%3Cpath d='M12 4h9l-3 26h-3z'/%3E%3Crect x='13.5' y='34' width='6' height='6' rx='1'/%3E%3Cpath d='M28 2h9l-3 26h-3z'/%3E%3Crect x='29.5' y='32' width='6' height='6' rx='1'/%3E%3C/g%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23o)' fill='%23fff' stroke='%23fff' stroke-width='7' stroke-linejoin='round'%3E%3Cpath d='M12 4h9l-3 26h-3z'/%3E%3Crect x='13.5' y='34' width='6' height='6' rx='1'/%3E%3Cpath d='M28 2h9l-3 26h-3z'/%3E%3Crect x='29.5' y='32' width='6' height='6' rx='1'/%3E%3C/g%3E%3Cg fill='url(%23h)'%3E%3Cpath d='M12 4h9l-3 26h-3z'/%3E%3Crect x='13.5' y='34' width='6' height='6' rx='1'/%3E%3Cpath d='M28 2h9l-3 26h-3z'/%3E%3Crect x='29.5' y='32' width='6' height='6' rx='1'/%3E%3C/g%3E%3C/svg%3E");
+  --cut-bang: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 56 56'%3E%3Cg fill='%23000' stroke='%23000' stroke-width='7' stroke-linejoin='round'%3E%3Cpath d='M12 4h9l-3 26h-3z'/%3E%3Crect x='13.5' y='34' width='6' height='6' rx='1'/%3E%3Cpath d='M28 2h9l-3 26h-3z'/%3E%3Crect x='29.5' y='32' width='6' height='6' rx='1'/%3E%3C/g%3E%3C/svg%3E");
+  --art-record: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 56 56'%3E%3Cdefs%3E%3Cpattern id='h' width='3' height='3' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='1.5' cy='1.5' r='.55' fill='%23fff' fill-opacity='.4'/%3E%3C/pattern%3E%3Cmask id='o'%3E%3Crect x='-4' y='-4' width='56' height='56' fill='%23fff'/%3E%3Cg fill='%23000'%3E%3Ccircle cx='24' cy='24' r='22'/%3E%3C/g%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23o)' fill='%23fff' stroke='%23fff' stroke-width='7' stroke-linejoin='round'%3E%3Ccircle cx='24' cy='24' r='22'/%3E%3C/g%3E%3Cg fill='url(%23h)'%3E%3Ccircle cx='24' cy='24' r='22'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.5' stroke-width='.8'%3E%3Ccircle cx='24' cy='24' r='18'/%3E%3Ccircle cx='24' cy='24' r='14.5'/%3E%3Ccircle cx='24' cy='24' r='11'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='7' fill='%23fff' fill-opacity='.85'/%3E%3Ccircle cx='24' cy='24' r='1.6' fill='%23fff'/%3E%3C/svg%3E");
+  --cut-record: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 56 56'%3E%3Cg fill='%23000' stroke='%23000' stroke-width='7' stroke-linejoin='round'%3E%3Ccircle cx='24' cy='24' r='22'/%3E%3C/g%3E%3C/svg%3E");
+  --collage-gap: 70px;                      /* 副标题到最高那张照片的距离 */
+  --tilt-a: 3deg;                           /* 倾斜 1：信封右侧的粉色竖纸条 */
+  --tilt-b: -2deg;                          /* 倾斜 2：剩余次数贴纸 */
+  --ticket-frame: 8px;
+  --deco-shadow: 0 0 6px rgba(var(--aura-ink), .45);   /* 浅色背景上给白字一圈同色系柔光，才看得出来 */
+  --deco-blur: .4px;
+  --deco-size: 12px;
+  --deco-top: 64px;                         /* 顶部那排小字离屏幕顶部的距离（避开顶栏） */
+}
+/* 配色组：每组只定光晕的 7 个颜色 + 一个「墨色」（阴影 / 网格 / 白字柔光用的 RGB）+ 可选底色。
+   html 上的 data-palette 决定用哪组（play.js initPalette，?demo=1 时右下角可切换，选择存在 localStorage）；
+   不写 --aura-base 的组沿用活动配置的 --bg。加新配色：在这里加一组，再在 play.js 的 PALETTES 里加一个名字 */
+:root, [data-palette="lavender"] {   /* 紫粉（默认） */
+  --aura-peach: #FFB48F;      /* 蜜桃橙 */
+  --aura-sakura: #FFA6CF;     /* 樱花粉 */
+  --aura-lavender: #C3AEFF;   /* 薰衣草紫 */
+  --aura-taro: #9B87F5;       /* 芋泥紫：中心主光晕 + 小号点缀色 */
+  --aura-sky: #8FC8FF;        /* 电光浅蓝：主光晕外圈 */
+  --aura-ice: #CDEBFF;        /* 冰蓝 */
+  --aura-mint: #A9EEDD;       /* 薄荷蓝 */
+  --aura-ink: 100, 76, 190;
+  --ink-1: #4B2A6B; --ink-2: #E0607E; --ink-3: #F08A4B; --ink-4: #1F3FC8;   /* 深梅紫 / 珊瑚玫瑰 / 杏橙 / 一点克莱因蓝 */
+}
+[data-palette="yellow"] {    /* 黄色系：奶黄底，明黄到橘黄的光晕 */
+  --aura-base: #FFF8E1;
+  --aura-peach: #FFB36B; --aura-sakura: #FFD98A; --aura-lavender: #FFE58A; --aura-taro: #FFB020;
+  --aura-sky: #FFD54A; --aura-ice: #FFF1C2; --aura-mint: #FFE7A3;
+  --aura-ink: 205, 130, 20;
+  --ink-1: #9A3F12; --ink-2: #3F6B3A; --ink-3: #6B2D5C; --ink-4: #9A3F12;   /* 焦橙 / 森林绿 / 梅紫 */
+}
+[data-palette="peach"] {     /* 桃粉色系 */
+  --aura-base: #FFF2EE;
+  --aura-peach: #FFB49A; --aura-sakura: #FF9EB5; --aura-lavender: #FFC2D1; --aura-taro: #FF8FA3;
+  --aura-sky: #FFBCA6; --aura-ice: #FFE3DA; --aura-mint: #FFD6C2;
+  --aura-ink: 215, 90, 110;
+  --ink-1: #7A1F3D; --ink-2: #C8553D; --ink-3: #5B7DA8; --ink-4: #7A1F3D;   /* 酒红 / 赤陶 / 灰蓝 */
+}
+[data-palette="mint-sakura"] {   /* 薄荷绿 + 樱花粉：中心薄荷，四角樱花 */
+  --aura-base: #F3FFF9;
+  --aura-peach: #FFC2D6; --aura-sakura: #FFA6CF; --aura-lavender: #FFC8E0; --aura-taro: #6FD9BE;
+  --aura-sky: #A9EEDD; --aura-ice: #D8F7EE; --aura-mint: #8EE3CB;
+  --aura-ink: 40, 150, 130;
+  --ink-1: #1F5E58; --ink-2: #D9578C; --ink-3: #6B4A3A; --ink-4: #1F5E58;   /* 深青 / 樱花深粉 / 可可 */
+}
+[data-palette="red-blue"] {  /* 红蓝：珊瑚红 + 钴蓝，保持柔焦 */
+  --aura-base: #FFF5F2;
+  --aura-peach: #FF8A7A; --aura-sakura: #FF9C8F; --aura-lavender: #B7C6FF; --aura-taro: #5B7CFF;
+  --aura-sky: #8FB0FF; --aura-ice: #D6E2FF; --aura-mint: #FFB3A7;
+  --aura-ink: 60, 80, 200;
+  --ink-1: #1D2B5C; --ink-2: #D9412F; --ink-3: #E3A925; --ink-4: #1D2B5C;   /* 海军蓝 / 番茄红 / 奶油黄 */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font); color: var(--text); min-height: 100vh;
+  background: var(--aura-base, var(--bg));
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+/* 背景只有一个主体（参考「Shine From Within」）：柔焦光晕 → 白色光晕 → 白色大四角星 + 四条扁椭圆轨道；胶片颗粒盖在最上层。
+   星的四边内凹、尖端细如针，边缘在 SVG 里做了高斯模糊（stdDeviation 越大越虚），中心最亮向外晕开。全是装饰，不接收点击 */
+body::before, body::after, html::before, .app::before { content: ""; position: fixed; pointer-events: none; }
+body::before {   /* 光晕：星的四周偏冷，外圈偏暖 */
+  inset: -15%; z-index: -6; filter: blur(var(--aura-blur));
+  background:
+    radial-gradient(52% 40% at 50% 34%, var(--aura-taro) 0, var(--aura-taro) 30%, var(--aura-sky) 55%, transparent 80%),
+    radial-gradient(40% 32% at 12% 10%, var(--aura-peach) 0, transparent 70%),
+    radial-gradient(40% 34% at 92% 40%, var(--aura-ice) 0, transparent 70%),
+    radial-gradient(60% 30% at 40% 92%, var(--aura-sakura) 0, transparent 70%),
+    radial-gradient(36% 26% at 92% 96%, var(--aura-mint) 0, transparent 70%);
+  animation: aura-drift var(--aura-drift) ease-in-out infinite alternate;
+}
+.app::before {   /* 星心向外的白色光晕 */
+  z-index: -5; left: 50%; top: var(--star-y); width: var(--star-glow); height: var(--star-glow);
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(closest-side, var(--geo-highlight), transparent);
+}
+html::before {   /* 白色大四角星 + 四条轨道（像球体纬线：靠近星心的两条最宽，上下两条窄、间距收紧；同一个 SVG 蒙版，填充从星心向外变淡） */
+  z-index: -4; left: 50%; top: var(--star-y); width: var(--star-w); aspect-ratio: 560 / 640; max-height: var(--star-max-h);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, #fff 0, var(--geo-highlight) 35%, rgba(255, 255, 255, .7) 100%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 640'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='3.5'/%3E%3C/filter%3E%3Cpath filter='url%28%23b%29' d='M280 6C280 300 330 320 554 320C330 320 280 340 280 634C280 340 230 320 6 320C230 320 280 300 280 6Z'/%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.55' stroke-width='1.2'%3E%3Cellipse cx='280' cy='236' rx='96' ry='22'/%3E%3Cellipse cx='280' cy='288' rx='132' ry='30'/%3E%3Cellipse cx='280' cy='352' rx='132' ry='30'/%3E%3Cellipse cx='280' cy='404' rx='96' ry='22'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 640'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='3.5'/%3E%3C/filter%3E%3Cpath filter='url%28%23b%29' d='M280 6C280 300 330 320 554 320C330 320 280 340 280 634C280 340 230 320 6 320C230 320 280 300 280 6Z'/%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.55' stroke-width='1.2'%3E%3Cellipse cx='280' cy='236' rx='96' ry='22'/%3E%3Cellipse cx='280' cy='288' rx='132' ry='30'/%3E%3Cellipse cx='280' cy='352' rx='132' ry='30'/%3E%3Cellipse cx='280' cy='404' rx='96' ry='22'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+body::after { inset: 0; z-index: var(--grain-z); opacity: var(--grain-opacity); mix-blend-mode: var(--grain-blend); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); }
+@keyframes aura-drift { to { transform: translate3d(3%, -2%, 0) rotate(8deg) scale(1.06); } }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:disabled { cursor: not-allowed; }
+.ico {   /* 线描图标（play.js icon()）：1em 大小跟着所在位置的字号走，颜色 = 当前文字色 */
+  width: 1em; height: 1em; vertical-align: -.14em; fill: none; stroke: currentColor; stroke-width: var(--ico-stroke); stroke-linecap: round; stroke-linejoin: round; flex: none;
+}
+.ico path { vector-effect: non-scaling-stroke; }
+.app { max-width: var(--app-w); margin: 0 auto; padding: 14px 18px 40px; min-height: 100vh; position: relative; }
+[dir="rtl"] .app { direction: rtl; }
+.boot { display: grid; place-items: center; height: 80vh; }
+.spinner { width: 38px; height: 38px; border-radius: 50%; border: 4px solid rgba(0,0,0,.12); border-top-color: var(--primary); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* top bar */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: var(--topbar-gap); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 2px; color: var(--ink); border-block: var(--rule); font-family: var(--font-text); font-variant: small-caps; font-weight: 600; font-size: 13.5px; letter-spacing: var(--label-caps); }   /* 印刷品小字：上下两道细线，不是胶囊 */
+.chip.dark { text-transform: lowercase; }   /* 活动名转小写 → small-caps 印成一排等高小型大写 */
+.home-link { background: none; border-inline: 0; border-radius: 0; cursor: pointer; }   /* 顶栏活动名是回首页的按钮，外观和原来的印刷小字一样 */
+.home-link:hover, .home-link:focus-visible { color: var(--ink-1); border-block-color: var(--ink-1); }
+.home-link:focus-visible { outline: 2px dashed var(--ink-1); outline-offset: 3px; }
+.chip.dark::before { content: "✦"; color: var(--hand-accent); letter-spacing: 0; margin-inline-end: 6px; }
+.iconbtn {   /* 顶栏「中」「ⓘ」：小邮票贴纸——齿孔边 + 白纸网点 + 主墨色（--ink-1）内框和字，软影，平贴 */
+  width: 40px; height: 40px; display: grid; place-items: center; border-radius: 0; color: var(--accent-ink); font-family: var(--font-cond); font-size: 18px; font-weight: 700;
+  background: radial-gradient(color-mix(in srgb, var(--accent-ink) 14%, transparent) .8px, transparent 1.2px) 0 0 / 4px 4px, var(--sticker-white);
+  outline: 1px solid var(--accent-ink); outline-offset: -6px; filter: var(--sticker-shadow);
+  -webkit-mask: radial-gradient(3px, transparent 98%, #000) round -4.5px -4.5px / 9px 9px, linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 9px) calc(100% - 9px);
+  mask: radial-gradient(3px, transparent 98%, #000) round -4.5px -4.5px / 9px 9px, linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 9px) calc(100% - 9px);
+}
+.iconbtn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -4px; }
+.top-actions { display: flex; align-items: center; gap: var(--top-actions-gap); }
+.topbar > .chip { margin-inline-start: var(--topbar-chip-shift); display: block; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }   /* 顶栏挤的时候活动名省略，不折行 */
+.top-actions > * { flex: none; white-space: nowrap; }
+@media (max-width: 400px) { .top-actions { --top-actions-gap: 10px; } :root { --topbar-gap: 26px; --step-tag-size: 12.5px; --chances-gap: 28px; --collage-gap: 50px; --env-ratio: 1.9; --env-tuck: 40px; --env-fine-pad: 7%; --env-front-text: 96px; --ph1-col: 10 / 40; --ph2-col: 6 / 80; --ph3-col: 56 / 90; --ph2-ar: 1.7; --ph3-ar: .42; --ph3-ico-top: 8%; --ph1-sink: 30px; --caption-max: 3.6vw; --ribbon-x: 88%; --tape-x: 9%; } }   /* 手机：信封没那么扁，照片占更宽 */
+
+/* banners */
+/* 活动状态提示（预览 / 未开始 / 已结束 / 已抢光 / 待确认）：同一张奶油纸便签，可可墨字，细边 + 纸影，
+   顶上正中一截胶带把它「贴」住；左边一个小圆章放图标，标题用章的颜色。各状态只换 --banner-c 这一个颜色，不倾斜 */
+.banner {
+  --banner-c: var(--ink-1, var(--ink));
+  position: relative; border-radius: 3px; font-family: var(--font-text); padding: 16px 16px 14px; margin: 14px 0 16px; font-size: 14px; line-height: 1.5;
+  display: flex; gap: 12px; align-items: flex-start; color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 94%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  box-shadow: 0 1px 2px rgba(58, 46, 42, .10), 0 6px 16px rgba(58, 46, 42, .08);
+}
+.banner::before {   /* 胶带：正中压在便签上沿，一半在纸上一半在外面 */
+  content: ""; position: absolute; top: -8px; left: 50%; width: 64px; height: 16px; transform: translateX(-50%);
+  background: var(--y2k-tape); box-shadow: 0 1px 1px rgba(58, 46, 42, .08);
+}
+.banner b { display: block; color: var(--banner-c); font-family: var(--font-display); font-size: 15px; letter-spacing: .02em; margin-bottom: 2px; }
+.banner.info { --banner-c: var(--ink-4, var(--ink-1)); }   /* 未开始 */
+.banner.warn { --banner-c: var(--state-amber); }                       /* 已抢光 / 待确认：琥珀 */
+.banner.stop { --banner-c: var(--state-brick); }                       /* 已结束：暗砖红，像盖了个「已结束」的章 */
+.banner.preview { --banner-c: var(--ink-1, var(--ink)); }   /* 预览 */
+.banner .emo {   /* 圆章：图标在一个细双圈里，颜色跟状态走 */
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: 17px; line-height: 1;
+  color: var(--banner-c); border: 1.5px solid var(--banner-c); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px color-mix(in srgb, var(--banner-c) 45%, transparent);
+}
+
+/* hero */
+.badge { display: inline-block; color: var(--primary); font-weight: 600; letter-spacing: var(--label-track); font-size: 11px; text-transform: uppercase; }
+.badge::before, .badge::after { content: ""; display: inline-block; width: 22px; height: 1px; background: currentColor; opacity: .5; vertical-align: middle; margin: 0 10px; }
+.hero { position: relative; text-align: center; padding: 26px 6px 8px; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(42px, 12.5vw, 60px); line-height: .98; margin: 18px 0 14px; font-weight: 400; letter-spacing: -.025em; }
+.hero p {   /* 副标题：手写体批注，不倾斜；数字 / 金额自动圈出（play.js handMark） */
+  margin: 0 auto 18px; color: var(--text); color: var(--hand-ink); font-family: var(--font-hand); font-size: 17px; line-height: 1.7; max-width: 30ch;
+}
+.hand-mark { position: relative; background: none; color: var(--hand-accent); font-weight: 700; padding: 0 .12em; }
+.hero p .hand-mark { margin: 0 .3em; }   /* 给圈留出位置，不压到旁边的字 */
+.hero p .hand-mark::after, .chances .hand-mark:first-of-type::after {   /* 剩余次数只圈第一个数（剩几次），总数不圈 */   /* 手绘椭圆圈：不规则圆角 + 微转，像笔随手一圈 */
+  content: ""; position: absolute; inset: -.12em -.32em -.08em; border: 2px solid var(--hand-accent); pointer-events: none;
+  border-radius: 58% 42% 52% 48% / 55% 48% 52% 45%;
+}
+.prize .pn .hand-mark { padding: 0; }   /* 奖品名里的金额：只用珊瑚色，不圈（一行两个圈太乱） */
+.hero::before, .hero::after {   /* 小四角星光：和背景大星同样的细长内凹造型 */
+  content: ""; position: absolute; pointer-events: none; background: var(--geo-highlight);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 40'%3E%3Cpath d='M14 0C14 18.5 17 20 28 20C17 20 14 21.5 14 40C14 21.5 11 20 0 20C11 20 14 18.5 14 0Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 40'%3E%3Cpath d='M14 0C14 18.5 17 20 28 20C17 20 14 21.5 14 40C14 21.5 11 20 0 20C11 20 14 18.5 14 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 6px var(--aura-taro)); animation: sparkle 3.2s ease-in-out infinite;
+}
+.hero::before { width: var(--sparkle-lg); aspect-ratio: 28 / 40; top: 10px; inset-inline-end: 8%; }
+.hero::after { width: var(--sparkle-sm); aspect-ratio: 28 / 40; top: 18px; inset-inline-start: 10%; animation-delay: 1.4s; }
+@keyframes sparkle { 0%, 100% { opacity: .35; transform: scale(.75); } 50% { opacity: 1; transform: scale(1.15); } }
+/* 首页四周的装饰小字（内容由 play.js decoText() 从活动配置生成）：白色、半透明、微虚，贴屏幕四边，不响应点击。
+   都放在内容后面（半透明卡片下隐约透出）；两侧竖排在手机上贴屏幕边，宽屏时靠近内容列 */
+.deco { display: contents; }
+.deco > div {
+  position: fixed; z-index: var(--deco-z); pointer-events: none; color: var(--deco-color); opacity: var(--deco-opacity);
+  filter: blur(var(--deco-blur)); text-shadow: var(--deco-shadow);
+  font-size: var(--deco-size); line-height: 1.5; letter-spacing: var(--label-track); text-transform: uppercase; font-weight: 600;
+}
+.deco-top { top: var(--deco-top); left: 18px; right: 18px; display: flex; justify-content: space-between; }
+.deco-left, .deco-right { writing-mode: vertical-rl; font-family: var(--font-display); font-size: calc(var(--deco-size) * 1.2); line-height: 1; letter-spacing: .12em; text-transform: none; font-weight: 400; }
+.deco-left { left: max(1px, calc(50vw - var(--app-w) / 2 - var(--deco-gap))); top: 40vh; }
+.deco-right { right: max(1px, calc(50vw - var(--app-w) / 2 - var(--deco-gap))); top: 64vh; }
+.deco-bl, .deco-br { bottom: 12px; }
+.deco-bl { left: 18px; }
+.deco-br { right: 18px; text-align: end; }
+@media (max-width: 360px) { .deco-bl, .deco-br { display: none; } }
+/* 三步说明：插在大信封里的三张拍立得（按 Tata 发的信封海报的比例）——一张大的在后，两张小的在前、压住它的两边；
+   照片大半截露在信封口外面，下沿插进信封。相纸 + 彩色网点「照片」+ 斜体衬线标题；文字和图标仍来自 play.js */
+.steps {
+  display: grid; grid-template-columns: repeat(100, 1fr); align-items: end; margin-top: var(--collage-gap); counter-reset: step;   /* 100 列 = 按信封宽度的百分比摆照片 */
+  position: relative; isolation: isolate;
+  background: linear-gradient(var(--ribbon-pink), var(--ribbon-pink)) var(--tape-x) var(--tape-y) / var(--tape-w) var(--tape-h) no-repeat;   /* 左边那张拍立得后面露出的一小截粉色胶带 */
+}
+.steps::after {   /* 右边竖着的粉色纸条，两头邮票齿边；这是整页两处倾斜之一（--tilt-a） */
+  content: ""; position: absolute; z-index: 2; left: var(--ribbon-x); bottom: calc(-1 * var(--env-tuck)); width: var(--ribbon-w); height: var(--ribbon-h);
+  background: radial-gradient(var(--y2k-dot) 1px, transparent 1.4px) 0 0 / 5px 5px, var(--ribbon-pink); transform: rotate(var(--tilt-a)); transform-origin: bottom center;
+  -webkit-mask: conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 50% 0 / 8px 4px repeat-x, linear-gradient(#000 0 0) 0 4px / 100% 100% no-repeat;
+  mask: conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 50% 0 / 8px 4px repeat-x, linear-gradient(#000 0 0) 0 4px / 100% 100% no-repeat;
+}
+.steps, .steps + .card {   /* 信封整体比内容列宽一点：电脑上按 --env-grow 放大，手机上至少离屏幕边 --env-edge */
+  --env-bleed: min(var(--env-grow) / 2, (100vw - 100%) / 2 - var(--env-edge));
+  margin-inline: calc(-1 * var(--env-bleed));
+}
+.steps::before {   /* 信封背面 + 打开的三角盖，垫在照片后面；下沿一直伸进信封正面后面 */
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: calc(-1 * var(--env-tuck)); height: calc(var(--env-flap-h) + var(--env-tuck)); background: var(--env-flap);
+  clip-path: polygon(0 100%, 0 calc(100% - var(--env-tuck) - var(--env-v)), 50% 0, 100% calc(100% - var(--env-tuck) - var(--env-v)), 100% 100%);
+}
+.step {
+  position: relative; z-index: 2; grid-row: 1; counter-increment: step; --photo-ar: 1; padding: 12px 7px 7px; background: var(--paper); border-radius: 3px; text-align: center; isolation: isolate;
+  display: flex; flex-direction: column-reverse;   /* 标题在上、照片在下：下半截插进信封也不挡字 */
+  box-shadow: var(--sticker-drop), var(--glass-shadow);
+  font-family: var(--font-cond); font-style: italic; font-stretch: condensed; text-transform: uppercase; letter-spacing: -.01em; font-size: min(calc(15px * var(--env-scale)), var(--caption-max)); line-height: 1.05;
+  color: var(--accent-ink); -webkit-text-stroke: 7px var(--sticker-white); paint-order: stroke fill;   /* 白边描在字的外面 = 文字贴纸 */
+}
+/* 照片分布照 Tata 的参考海报：左低右高、不对称，三张都摆平。
+   最后面右侧一张竖长照片（STEP 03，最高）→ 中间一张横幅大照片（STEP 02）→ 最前面左中一张小拍立得（STEP 01，最低） */
+.step:nth-child(3) { grid-column: var(--ph3-col); z-index: 1; --photo-ar: var(--ph3-ar); --tile: var(--aura-mint); }
+.step:nth-child(2) { grid-column: var(--ph2-col); z-index: 3; --photo-ar: var(--ph2-ar); --tile: var(--aura-ice); text-align: end; }   /* 横幅照片的标题靠右，避开前面的小拍立得 */
+.step:nth-child(1) { grid-column: var(--ph1-col); z-index: 4; --tile: var(--aura-sakura); padding-bottom: 22px; margin-bottom: calc(-1 * var(--ph1-sink)); }   /* 往信封里多插一点，不挡横幅照片的标题 */   /* 拍立得：下边留白更宽 */
+.step:nth-child(2) .n { justify-items: end; padding-inline-end: 14%; }
+.step:nth-child(2)::before { inset-inline-start: auto; inset-inline-end: 6px; }   /* STEP 02 标签也放右上角 */   /* 横幅照片的图标靠右，不被前面的小拍立得挡住 */
+.step:nth-child(3) .n { align-items: start; padding-top: var(--ph3-ico-top); }   /* 竖长照片的图标放在上段（下半段被横幅照片压住） */
+.step::before {   /* 「STEP 0N」小标签贴在相纸左上角 */
+  content: "step 0" counter(step); position: absolute; top: -.8em; inset-inline-start: 6px; z-index: 1; padding: .1em .5em; background: var(--paper); border: var(--rule);
+  font-family: var(--font-text); font-variant: small-caps; font-style: normal; font-size: var(--step-tag-size); font-weight: 600; letter-spacing: var(--label-caps); color: var(--ink); -webkit-text-stroke: 0; text-transform: lowercase;
+}
+.step .n {   /* 「照片」：配色光晕色块 + 网点 + 大 emoji */
+  display: grid; place-items: center; aspect-ratio: var(--photo-ar); margin-top: -.35em; position: relative; z-index: -1; font-size: clamp(36px, 12vw, calc(48px * var(--env-scale))); font-style: normal; border-radius: 2px;
+  background: radial-gradient(var(--y2k-dot) 1px, transparent 1.4px) 0 0 / 6px 6px, var(--tile, var(--aura-ice));
+  color: var(--ink); --ico-stroke: var(--ico-stroke-lg);   /* 墨色线描图标画在彩色网点「照片」上 */
+}
+.step:nth-child(2) .n, .step:nth-child(3) .n {   /* 两张照片的上沿是撕开的（不规则锯齿），露出下面的相纸白边 */
+  -webkit-mask: var(--torn-top) 0 0 / var(--torn-size) repeat-x, linear-gradient(#000 0 0) 0 8px / 100% 100% no-repeat;
+  mask: var(--torn-top) 0 0 / var(--torn-size) repeat-x, linear-gradient(#000 0 0) 0 8px / 100% 100% no-repeat;
+}
+.step:nth-child(1)::after, .step:nth-child(3)::after {   /* 模切贴纸：当前配色的墨色 + 白网点 + 粗白边，平贴不歪，不挡字 */
+  content: ""; position: absolute; z-index: 3; aspect-ratio: 1; pointer-events: none;
+  background: var(--art) center / contain no-repeat, var(--sticker-ink);
+  -webkit-mask: var(--cut) center / contain no-repeat; mask: var(--cut) center / contain no-repeat;
+}
+.step:nth-child(1)::after { width: 46px; top: -20px; inset-inline-end: -18px; --art: var(--art-butterfly); --cut: var(--cut-butterfly); --sticker-ink: var(--ink-2); }   /* 蝴蝶：小拍立得右上角 */
+.step:nth-child(3)::after { width: 34px; top: 26%; inset-inline-end: -14px; --art: var(--art-bang); --cut: var(--cut-bang); --sticker-ink: var(--ink-4); }       /* 感叹号：最高那张的右侧 */
+
+.card {   /* 邮票：锯齿边 + 填字格底 + 星星贴纸 */
+  position: relative; padding: 18px; margin-bottom: 14px;
+  background: var(--paper-bg); color: var(--ink); font-variant-numeric: oldstyle-nums;   /* 旧纸 + 旧式数字 */
+  -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur));
+  -webkit-mask:
+    radial-gradient(var(--stamp-r), transparent 98%, #000) round calc(-1.5 * var(--stamp-r)) calc(-1.5 * var(--stamp-r)) / calc(3 * var(--stamp-r)) calc(3 * var(--stamp-r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--stamp-r)) calc(100% - 3 * var(--stamp-r));
+  mask:
+    radial-gradient(var(--stamp-r), transparent 98%, #000) round calc(-1.5 * var(--stamp-r)) calc(-1.5 * var(--stamp-r)) / calc(3 * var(--stamp-r)) calc(3 * var(--stamp-r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--stamp-r)) calc(100% - 3 * var(--stamp-r));
+}
+.card::after {
+  content: ""; position: absolute; top: 16px; inset-inline-end: 18px; width: 30px; height: 30px; transform: rotate(var(--tilt)); pointer-events: none;
+  background: linear-gradient(135deg, var(--geo-highlight), var(--aura-ice) 40%, var(--aura-lavender));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14l-5.3-5 7.2-.9z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14l-5.3-5 7.2-.9z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.card h2 { margin: 0 0 10px; padding-inline-end: 36px; font-family: var(--font-display); font-size: 19px; line-height: 1.2; font-weight: 400; letter-spacing: -.01em; }
+.prize { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px dotted color-mix(in srgb, var(--ink) 40%, transparent); }   /* 价目表：行间点线 */
+.prize:first-of-type { border-top: 0; padding-top: 2px; }
+.prize .pe { font-size: 20px; text-align: center; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 2px; border: var(--rule); color: var(--ink); }   /* 线描图标小图框 */
+.prize .pn { font-family: var(--font-text); font-weight: 600; font-size: 17px; }
+.prize .ps {   /* 概率：奖品名下方的等宽小贴纸（概率必须在首页公示，只改样子不隐藏） */
+  display: block; margin-top: 2px; font-family: var(--font-text); font-variant: small-caps; font-size: 13px; letter-spacing: .06em; color: color-mix(in srgb, var(--ink) 72%, transparent); white-space: nowrap;
+}
+.prize .pl { text-align: right; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.prize .pl b { color: var(--text); font-size: 15px; }
+.bar { height: 6px; border-radius: 99px; background: #eee; overflow: hidden; margin-top: 6px; }
+.bar > i { display: block; height: 100%; background: var(--primary); border-radius: 99px; transition: width .6s; }
+.prize.gone { opacity: .55; }
+.prize.gone .pn { text-decoration: line-through; }
+.tag { display: inline-block; font-family: var(--font-text); font-variant: small-caps; font-size: 12px; font-weight: 700; letter-spacing: var(--label-caps); padding: 0 6px; border: 1.5px solid var(--hand-accent); border-radius: 2px; color: var(--hand-accent); margin-inline-start: 6px; vertical-align: 2px; }   /* 已抢光：红色印章框（不是黑胶囊） */
+.fineprint { font-size: 11.5px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+
+.cta {   /* 主按钮 = 标题贴纸：没有按钮框，字本身就是贴纸——主墨色（--ink-1）粗体大写 + 奶油色模切粗边 + 软影；按下时下沉 */
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 10px; width: 100%; min-height: 56px; padding: 10px 12px;
+  background: none; border: 0; box-shadow: none; color: var(--accent-ink);
+  font-family: var(--font-heavy); font-size: clamp(26px, 8.4vw, 38px); font-weight: 900; line-height: 1; letter-spacing: -.01em; text-transform: uppercase; font-variant: normal;
+  -webkit-text-stroke: var(--cta-cut) var(--paper); paint-order: stroke fill; filter: var(--sticker-shadow);
+  transform: rotate(var(--tilt)); transition: transform .08s, opacity .2s;
+}
+.cta .ico { stroke: currentColor; }
+.cta:active:not(:disabled) { transform: translateY(2px) rotate(var(--tilt)); }
+.cta:focus-visible { outline: 2px dashed var(--accent-ink); outline-offset: 2px; }
+.card + .cta { margin-top: var(--cta-gap); }
+/* 首页：紧跟在三步拍立得后面的奖品卡，拆成上下两块（只用 CSS 排，不动 play.js 的结构）：
+   1) 信封正面 = 标题 h2 + 一行小字 .fineprint，宽扁（约 --env-ratio : 1），上沿 V 形开口压住照片下半截，正面几乎留白；
+   2) 下面一张价目小票 = 各档奖品（名称 / 每盒概率 / 已抢光），撕纸边。概率、剩余、已抢光都照常显示 */
+.steps + .card {
+  z-index: 1; display: flex; flex-direction: column; margin-top: calc(-1 * var(--env-tuck)); padding: 0;
+  -webkit-mask: none; mask: none; -webkit-backdrop-filter: none; backdrop-filter: none; background: none;
+  filter: drop-shadow(0 8px 18px rgba(var(--aura-ink), .16));
+}
+.steps + .card::after {   /* 信封正面不贴星星；改成一张唱片贴纸，半压在小票右下角（小票右边没有字） */
+  inset: auto calc(50% - min(100% - 2 * var(--receipt-inset), var(--receipt-w)) / 2 - 22px) -16px auto; width: 52px; height: auto; aspect-ratio: 1; transform: none;
+  background: var(--art-record) center / contain no-repeat, var(--ink-3); -webkit-mask: var(--cut-record) center / contain no-repeat; mask: var(--cut-record) center / contain no-repeat;
+}
+.steps + .card h2 {   /* 信封正面上半：V 形开口 + 两道折痕 + 标题压在正面下部居中；高度 ≈ 宽 / --env-ratio（百分比 padding 按信封宽度算） */
+  order: 0; margin: 0; padding: calc(100% / var(--env-ratio) - var(--env-front-text)) 18px 6px; text-align: center; font-size: calc(19px * var(--env-scale) * .9);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100L42 30M100 100L58 30' fill='none' stroke='%23000' stroke-opacity='.07' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat,
+    linear-gradient(to top right, var(--env-paper) 50%, transparent 50.5%) left top / 50.1% var(--env-v) no-repeat,
+    linear-gradient(to top left, var(--env-paper) 50%, transparent 50.5%) right top / 50.1% var(--env-v) no-repeat,
+    linear-gradient(var(--env-paper), var(--env-paper)) 0 var(--env-v) / 100% 100% no-repeat;
+}
+.steps + .card .fineprint {   /* 信封正面下沿：一两行淡淡的小字 + 规则链接 */
+  order: 1; margin: 0; padding: 0 var(--env-fine-pad) 20px; text-align: center; font-size: 11px; color: color-mix(in srgb, var(--ink) 60%, transparent); background: var(--env-paper);
+}
+.steps + .card .prize {   /* 价目小票：比信封窄，奶油纸，行间点线 */
+  order: 2; box-sizing: border-box; width: min(100% - 2 * var(--receipt-inset), var(--receipt-w)); margin-inline: auto; padding: 10px 20px; background: var(--paper);
+}
+.steps + .card .prize:first-of-type {   /* 小票上沿：不规则撕纸边 */
+  margin-top: var(--receipt-gap); padding-top: 18px;
+  -webkit-mask: var(--torn-top) 0 0 / var(--torn-size) repeat-x, linear-gradient(#000 0 0) 0 8px / 100% 100% no-repeat;
+  mask: var(--torn-top) 0 0 / var(--torn-size) repeat-x, linear-gradient(#000 0 0) 0 8px / 100% 100% no-repeat;
+}
+.steps + .card .prize:last-of-type {   /* 小票下沿：不规则撕纸边 */
+  padding-bottom: 18px;
+  -webkit-mask: var(--torn-bottom) 0 100% / var(--torn-size) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 8px) no-repeat;
+  mask: var(--torn-bottom) 0 100% / var(--torn-size) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 8px) no-repeat;
+}
+.cta:disabled { opacity: .45; }
+.cta.light { color: var(--ink); }
+.ghost {   /* 次要按钮：小型大写 + 细下划线 */
+  display: block; width: 100%; text-align: center; padding: 14px; color: var(--ink); font-family: var(--font-text); font-size: 15px; font-weight: 600; letter-spacing: var(--label-caps); font-variant: small-caps; text-transform: lowercase;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em;
+}
+.chances {   /* 剩余次数：白色贴纸标签（同三步拍立得的标签风格），斜体衬线 + 小星星计数；数字是评分项，保证清楚 */
+  display: block; width: fit-content; max-width: 92%; margin: 18px auto var(--chances-gap); padding: 7px 16px; text-align: center;
+  background: var(--paper); border-radius: 3px; box-shadow: var(--sticker-drop); transform: rotate(var(--tilt-b));
+  font-family: var(--font-display); font-style: italic; font-size: 16px; line-height: 1.4; color: var(--hand-ink);
+}
+.chances .dot {   /* 次数 → 小四角星：实心 = 还剩，淡的 = 用掉了 */
+  display: inline-block; width: 12px; height: 12px; margin: 0 2px; vertical-align: -1px; background: var(--hand-accent);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.chances .dot.used { opacity: .25; }
+.chances .hand-mark { margin: 0 .3em; color: var(--hand-accent); font-style: normal; font-weight: 700; font-size: 1.25em; }   /* 剩余几次：加粗放大（数字来自接口，play.js handMark 只负责包标签） */
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; }
+.btn2 { padding: 14px 10px; border-radius: 4px; background: var(--paper); color: var(--ink); font-family: var(--font-text); font-weight: 600; font-size: 15px; border: var(--rule); box-shadow: var(--sticker-drop); transition: transform .08s, box-shadow .08s; }
+.btn2:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: var(--sticker-drop-pressed); }
+/* 结果页那一排（保存海报 / 分享 / 再测一次）= 三张撕边小照片，互相叠着贴成一团（中间那张压在最上面），不倾斜；
+   每张下半截是一条奶油色标签纸，字用深墨色印在上面，保证看得清 */
+.row:has(> .btn2) { gap: 0; align-items: flex-start; position: relative; }
+.row:has(> .btn2)::before, .row:has(> .btn2)::after {   /* 拼贴旁的模切贴纸（同首页的蝴蝶 / 唱片），不挡字、不挡点击 */
+  content: ""; position: absolute; aspect-ratio: 1; pointer-events: none;
+  background: var(--art) center / contain no-repeat, var(--sticker-ink);
+  -webkit-mask: var(--cut) center / contain no-repeat; mask: var(--cut) center / contain no-repeat;
+}
+.row:has(> .btn2)::before { width: 40px; top: -22px; inset-inline-start: -10px; z-index: 4; --art: var(--art-butterfly); --cut: var(--cut-butterfly); --sticker-ink: var(--ink-2); }   /* 蝴蝶：停在第一张左上角 */
+.row:has(> .btn2)::after { width: 52px; top: 26px; inset-inline-end: -18px; z-index: 0; --art: var(--art-record); --cut: var(--cut-record); --sticker-ink: var(--ink-1); }   /* 唱片：从最后一张后面露出半张 */
+.row > .btn2 {
+  --scrap-ink: var(--ink-1);
+  --scrap-edge: 7px;                        /* 白纸边宽度 */
+  --scrap-overlap: 22px;                    /* 相邻两张叠在一起的宽度（手机见下面） */
+  --band-h: 22px;                           /* 上面那一条彩色「照片」带的高度；其余都是标签纸，字是主体 */
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 96px; padding: calc(var(--band-h) + 14px) 10px calc(var(--scrap-edge) + 10px);
+  border: 0; border-radius: 0; color: color-mix(in srgb, var(--scrap-ink) 55%, var(--ink)); white-space: nowrap;   /* 标签字：墨色压深一点，在奶油纸上够清楚 */
+  background:
+    radial-gradient(color-mix(in srgb, var(--paper) 14%, transparent) .7px, transparent 1px) 0 0 / 9px 9px,   /* 很稀的网点 */
+    linear-gradient(var(--scrap-ink) 0 0) 0 0 / 100% calc(var(--band-h) + var(--scrap-edge)) no-repeat,   /* 上面一条彩色带 */
+    var(--paper);
+  box-shadow: inset 0 0 0 var(--scrap-edge) var(--sticker-white);
+  -webkit-mask: var(--torn-top) 0 0 / var(--torn-size) repeat-x, linear-gradient(#000 0 0) 0 8px / 100% 100% no-repeat;
+  mask: var(--torn-top) 0 0 / var(--torn-size) repeat-x, linear-gradient(#000 0 0) 0 8px / 100% 100% no-repeat;
+  font-family: var(--font-cond); font-style: italic; font-stretch: condensed; text-transform: uppercase; font-size: 21px; font-weight: 700; line-height: 1.05; letter-spacing: .02em;
+  transition: transform .12s;
+}
+.row > .btn2 + .btn2 { margin-inline-start: calc(-1 * var(--scrap-overlap)); }
+.row > .btn2 .ico { width: 1.15em; height: 1.15em; }
+.row > .btn2:first-child { padding-inline-end: calc(var(--scrap-overlap) + 6px); }   /* 被中间那张压住的部分不放字 */
+.row > .btn2:last-child { padding-inline-start: calc(var(--scrap-overlap) + 6px); }
+.row > .btn2:nth-child(2) {   /* 中间那张：压在两边上面，换一种墨色，下边撕开，往下错一点 */
+  --scrap-ink: var(--ink-2); z-index: 2; margin-top: 14px;
+  -webkit-mask: var(--torn-bottom) 0 100% / var(--torn-size) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 8px) no-repeat;
+  mask: var(--torn-bottom) 0 100% / var(--torn-size) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 8px) no-repeat;
+}
+.row > .btn2:nth-child(3) { --scrap-ink: var(--ink-3); margin-top: 6px; }
+@media (max-width: 400px) { .row > .btn2 { --scrap-overlap: 12px; --band-h: 16px; font-size: 15px; letter-spacing: 0; padding-inline: 6px; } .row:has(> .btn2)::after { width: 40px; inset-inline-end: -10px; } }
+@media (hover: hover) { .row > .btn2:hover { transform: translateY(-2px); z-index: 3; } }   /* 指上去的那张浮到最上面 */
+.row > .btn2:focus-visible { outline: 2px dashed var(--ink-1); outline-offset: 3px; z-index: 3; }
+.row > .btn2:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 0 0 var(--scrap-edge) var(--sticker-white); }
+.friend { background: var(--paper); color: var(--ink); font-family: var(--font-text); border-radius: 3px; padding: 12px 14px; margin-bottom: 14px; font-size: 14.5px; display: flex; gap: 10px; align-items: center; box-shadow: var(--paper-shadow); }
+.friend .emo { font-size: 26px; }
+
+/* quiz */
+.qhead { display: flex; align-items: center; gap: 12px; margin: 6px 0 18px; }
+.progress { flex: 1; height: 6px; border-radius: 0; background: color-mix(in srgb, var(--paper) 70%, transparent); border: var(--rule); overflow: hidden; }   /* 复古：细线框进度条 */
+.progress > i { display: block; height: 100%; background: var(--ink); border-radius: 0; transition: width .35s ease; }
+.qcount { color: var(--ink); font-family: var(--font-text); font-style: italic; font-weight: 600; font-size: 15px; font-variant-numeric: oldstyle-nums; min-width: 42px; text-align: end; }
+.qemoji { font-size: 56px; text-align: center; margin: 8px 0 4px; animation: pop .35s ease; color: var(--ink); --ico-stroke: var(--ico-stroke-lg); }
+.qtext { color: var(--ink); font-family: var(--font-display); font-size: clamp(26px, 7.4vw, 32px); font-weight: 400; line-height: 1.15; text-align: center; margin: 0 0 22px; letter-spacing: -.01em; }
+.opt {   /* 答案选项 = 一枚邮票：齿孔边 + 白纸边 + 墨色细内框，左边是小邮票画面（图标） */
+  --opt-ink: var(--ink-2);                  /* 这一枚邮票画面的墨色（单双号交替，见下方） */
+  --opt-frame: color-mix(in srgb, var(--ink-1) 45%, transparent);
+  position: relative; display: flex; align-items: center; gap: 16px; width: 100%; padding: 22px 24px; margin-bottom: 12px; border: 0; border-radius: 0;
+  background: var(--paper); color: var(--ink); text-align: start; font-family: var(--font-text); font-size: 17px; font-weight: 600; line-height: 1.3;
+  box-shadow: inset 0 0 0 calc(2 * var(--stamp-r)) var(--paper), inset 0 0 0 calc(2 * var(--stamp-r) + 1px) var(--opt-frame);   /* 白纸边 + 细内框 */
+  -webkit-mask:
+    radial-gradient(var(--stamp-r), transparent 98%, #000) round calc(-1.5 * var(--stamp-r)) calc(-1.5 * var(--stamp-r)) / calc(3 * var(--stamp-r)) calc(3 * var(--stamp-r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--stamp-r)) calc(100% - 3 * var(--stamp-r));
+  mask:
+    radial-gradient(var(--stamp-r), transparent 98%, #000) round calc(-1.5 * var(--stamp-r)) calc(-1.5 * var(--stamp-r)) / calc(3 * var(--stamp-r)) calc(3 * var(--stamp-r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--stamp-r)) calc(100% - 3 * var(--stamp-r));
+  transition: transform .12s, box-shadow .12s;
+}
+.opt[data-k="1"], .opt[data-k="3"] { --opt-ink: var(--ink-3); }
+.opt .oe {   /* 小邮票画面：浅墨色底 + 网点，图标用墨色 */
+  flex: 0 0 auto; display: grid; place-items: center; width: 48px; height: 48px; font-size: 26px; color: var(--opt-ink);
+  background: radial-gradient(color-mix(in srgb, var(--opt-ink) 35%, transparent) 0.8px, transparent 1.2px) 0 0 / 4px 4px, color-mix(in srgb, var(--opt-ink) 16%, var(--paper));
+  outline: 1px solid color-mix(in srgb, var(--opt-ink) 55%, transparent);
+}
+.opt::after {   /* 邮戳：平时不显示，选中时盖在右侧 */
+  content: ""; position: absolute; inset-block: 0; inset-inline-end: 14px; margin-block: auto; width: 110px; height: 55px; pointer-events: none;
+  background: var(--ink-1); opacity: 0; transform: scale(1.15); transition: opacity .15s, transform .15s;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='30' cy='30' r='26'/%3E%3Ccircle cx='30' cy='30' r='19' stroke-width='1.2'/%3E%3Cpath d='M62 18c6-5 12 5 18 0s12 5 18 0 12 5 18 0M62 30c6-5 12 5 18 0s12 5 18 0 12 5 18 0M62 42c6-5 12 5 18 0s12 5 18 0 12 5 18 0'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='30' cy='30' r='26'/%3E%3Ccircle cx='30' cy='30' r='19' stroke-width='1.2'/%3E%3Cpath d='M62 18c6-5 12 5 18 0s12 5 18 0 12 5 18 0M62 30c6-5 12 5 18 0s12 5 18 0 12 5 18 0M62 42c6-5 12 5 18 0s12 5 18 0 12 5 18 0'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (hover: hover) { .opt:hover { transform: translateY(-2px); } }
+.opt:focus-visible { outline: 2px dashed var(--ink-1); outline-offset: calc(-2 * var(--stamp-r) - 4px); }
+.opt:active { transform: scale(.98); }
+.opt.picked { --opt-frame: var(--ink-1); box-shadow: inset 0 0 0 calc(2 * var(--stamp-r)) var(--paper), inset 0 0 0 calc(2 * var(--stamp-r) + 1.5px) var(--opt-frame); }   /* 选中：内框变主墨色 + 盖邮戳 */
+.opt.picked::after { opacity: .38; transform: none; }
+.opt.dim { opacity: .45; }
+.reaction {   /* 选完答案的评语：衬线斜体 + 主墨色，垫一张奶油色小纸签，在渐变背景上也看得清 */
+  display: table; margin: 10px auto 0; padding: 6px 14px; min-height: 0; text-align: center;
+  color: var(--ink-1); font-family: var(--font-text); font-style: italic; font-weight: 600; font-size: 19px; line-height: 1.35;
+  background: var(--paper); box-shadow: var(--paper-shadow); animation: pop .3s ease;
+}
+.reaction:empty { visibility: hidden; padding-block: 0; }   /* 还没选时不显示空纸签，只占一行高度 */
+@keyframes pop { 0% { transform: scale(.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+.computing { text-align: center; padding: 90px 10px; }
+.computing .big { color: var(--ink); --ico-stroke: var(--ico-stroke-lg); font-size: 64px; animation: wobble 1s ease-in-out infinite; display: inline-block; }
+.computing p { color: var(--ink); font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 24px; }
+@keyframes wobble { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg) scale(1.08); } }
+
+/* persona card */
+.pcard { border-radius: 4px; padding: 22px 20px 20px; color: #fff; position: relative; overflow: hidden; margin: var(--ticket-frame) var(--ticket-frame) 16px; animation: rise .5s ease;
+  box-shadow: 0 0 0 var(--ticket-frame) var(--paper), 0 0 0 calc(var(--ticket-frame) + 1px) color-mix(in srgb, var(--ink) 20%, transparent), 0 14px 30px var(--ticket-frame) rgba(58, 46, 42, .16); }   /* 人格卡：底色仍由 play.js 按人格给，外面一圈奶油纸边，像老照片 */
+.pcard::after { content: ""; position: absolute; inset: auto -30% -40% auto; width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,.14); }
+@keyframes rise { from { transform: translateY(16px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.pcard .you { font-family: var(--font-text); font-variant: small-caps; text-transform: lowercase; font-size: 15px; font-weight: 600; letter-spacing: var(--label-caps); opacity: .9; }
+.pcard .pemoji { font-size: 64px; line-height: 1; margin: 10px 0 6px; --ico-stroke: var(--ico-stroke-lg); }
+.pcard h2 { font-family: var(--font-display); font-size: 34px; line-height: 1.05; margin: 0 0 8px; font-weight: 400; letter-spacing: -.01em; }
+.pcard .rar { font-family: var(--font-text); font-style: italic; font-size: 14px; font-weight: 600; display: inline-block; padding: 2px 0; border-block: 1px solid rgba(255,255,255,.6); font-variant-numeric: oldstyle-nums; }   /* 稀有度：上下细线，不是胶囊 */
+.pcard .flags { margin: 14px 0 0; position: relative; z-index: 1; }
+.pcard .flags small { display: block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .85; margin-bottom: 6px; }
+.pcard .flags ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pcard .flags li { background: rgba(0,0,0,.2); border-radius: 12px; padding: 7px 12px; font-size: 15px; font-weight: 800; }
+.pcard .praise { font-family: var(--font-text); font-style: italic; font-size: 18px; font-weight: 600; line-height: 1.35; margin: 16px 0 12px; position: relative; z-index: 1; }
+.attrs { display: grid; gap: 8px; margin: 10px 0 14px; position: relative; z-index: 1; }
+.attr { display: grid; grid-template-columns: 112px 1fr 34px; gap: 8px; align-items: center; font-family: var(--font-text); font-variant-numeric: oldstyle-nums; font-size: 14px; font-weight: 600; }
+.attr .track { height: 6px; border-radius: 0; background: rgba(255,255,255,.3); overflow: hidden; }
+.attr .track i { display: block; height: 100%; background: #fff; border-radius: 0; }
+.roast { background: rgba(0,0,0,.2); border-radius: 3px; font-family: var(--font-text); padding: 12px 14px; font-size: 14.5px; line-height: 1.4; position: relative; z-index: 1; }
+.roast small { display: block; font-weight: 700; opacity: .85; margin-bottom: 4px; letter-spacing: var(--label-caps); font-variant: small-caps; text-transform: lowercase; font-size: 13px; }
+.item { display: flex; gap: 12px; align-items: center; background: var(--paper); color: var(--ink); font-family: var(--font-text); border-radius: 3px; padding: 10px 12px; margin-top: 12px; position: relative; z-index: 1; }
+.item .thumb { width: 46px; height: 46px; border-radius: 2px; background: linear-gradient(135deg, #f4f4f4, #e2e2e2); display: grid; place-items: center; font-size: 22px; flex: 0 0 auto; }
+.item .iname { font-weight: 700; font-size: 14px; }
+.item .iprice { font-size: 13px; color: var(--muted); }
+.item .iprice s { margin-inline-start: 6px; }
+.collection {   /* 集邮册：奶油纸页，每排后面一条半透明护邮条，已解锁的是一枚邮票，未解锁的是空邮票位 */
+  --album-slot: 66px;                        /* 一枚邮票的边长 */
+  --album-gap: 14px;
+  display: grid; grid-template-columns: repeat(4, var(--album-slot)); gap: var(--album-gap); justify-content: center;
+  margin: 6px auto 14px; padding: 18px 16px; max-width: 100%; box-sizing: border-box;
+  --album-page: color-mix(in srgb, var(--ink-1) 9%, var(--paper));   /* 册页比邮票深一点，白色齿孔边才看得出来 */
+  --stamp-paper: #FFFDF8;
+  background: var(--album-page);
+  outline: 1px solid color-mix(in srgb, var(--ink-1) 25%, transparent); outline-offset: -6px;   /* 册页内一道细框 */
+  box-shadow: var(--paper-shadow);
+}
+.collection span {   /* 空邮票位：虚线框 + 很淡的图标 */
+  --slot-ink: var(--ink-1);
+  position: relative; width: var(--album-slot); height: var(--album-slot); display: grid; place-items: center; font-size: 26px;
+  color: color-mix(in srgb, var(--ink) 25%, transparent); background: color-mix(in srgb, white 35%, transparent);
+  outline: 1px dashed color-mix(in srgb, var(--ink) 30%, transparent); outline-offset: -3px;
+}
+.collection span:nth-child(4n+2) { --slot-ink: var(--ink-2); }
+.collection span:nth-child(4n+3) { --slot-ink: var(--ink-3); }
+.collection span:nth-child(4n+4) { --slot-ink: var(--ink-4); }
+.collection span:not(.locked) {   /* 已收集：齿孔邮票 + 白纸边 + 墨色内框 + 网点画面 + 角上的邮戳 */
+  color: var(--slot-ink); outline: 0;
+  background:
+    radial-gradient(color-mix(in srgb, var(--slot-ink) 35%, transparent) .8px, transparent 1.2px) 0 0 / 4px 4px content-box,
+    linear-gradient(color-mix(in srgb, var(--slot-ink) 24%, var(--stamp-paper)) 0 0) content-box,
+    var(--stamp-paper);
+  padding: calc(2 * var(--stamp-r)); box-sizing: border-box;
+  box-shadow: inset 0 0 0 calc(2 * var(--stamp-r)) var(--stamp-paper), inset 0 0 0 calc(2 * var(--stamp-r) + 1px) var(--slot-ink);
+  -webkit-mask:
+    radial-gradient(var(--stamp-r), transparent 98%, #000) round calc(-1.5 * var(--stamp-r)) calc(-1.5 * var(--stamp-r)) / calc(3 * var(--stamp-r)) calc(3 * var(--stamp-r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--stamp-r)) calc(100% - 3 * var(--stamp-r));
+  mask:
+    radial-gradient(var(--stamp-r), transparent 98%, #000) round calc(-1.5 * var(--stamp-r)) calc(-1.5 * var(--stamp-r)) / calc(3 * var(--stamp-r)) calc(3 * var(--stamp-r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--stamp-r)) calc(100% - 3 * var(--stamp-r));
+}
+.collection span:not(.locked)::after {
+  content: ""; position: absolute; width: 30px; height: 30px; inset-block-end: 4px; inset-inline-end: 4px; pointer-events: none;
+  background: var(--ink); opacity: .4;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Ccircle cx='30' cy='30' r='26'/%3E%3Ccircle cx='30' cy='30' r='18' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Ccircle cx='30' cy='30' r='26'/%3E%3Ccircle cx='30' cy='30' r='18' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.muted.center:has(+ .collection) {   /* 集邮册标题：复古衬线小型大写 */
+  color: var(--ink); font-family: var(--font-text); font-variant: small-caps; letter-spacing: .03em; font-size: 15px; font-weight: 600; text-wrap: balance;
+}
+.center { text-align: center; }
+.muted { color: var(--muted); font-size: 13.5px; }
+
+/* box modal */
+.modal, .sheet { position: fixed; inset: 0; z-index: 50; display: grid; background: rgba(var(--aura-ink), .3); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: fade .2s ease; }
+.modal { place-items: center; padding: calc(18px + var(--ticket-frame)); }
+.sheet { align-items: end; }
+.modal[hidden], .sheet[hidden], .toast[hidden] { display: none; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.mbox {   /* 弹窗 = 一枚大邮票：四边齿孔 + 白纸边 + 墨色细内框 + 旧纸 + 胶带 + 左上角编号 */
+  --mbox-r: 7px;                            /* 弹窗齿孔半径（比小邮票大一号） */
+  --mbox-margin: calc(2 * var(--mbox-r) + 6px);   /* 齿孔到内框之间的白纸边 */
+  width: min(400px, 100%); padding: calc(30px + var(--mbox-margin)) calc(20px + var(--mbox-margin)) calc(18px + var(--mbox-margin)); box-sizing: border-box;
+  text-align: center; position: relative; max-height: 92vh; overflow: auto; animation: rise .3s ease;
+  transform: rotate(var(--tilt));
+  background: var(--paper-bg); color: var(--ink); font-family: var(--font-text); font-variant-numeric: oldstyle-nums;
+  box-shadow: inset 0 0 0 var(--mbox-margin) var(--paper), inset 0 0 0 calc(var(--mbox-margin) + 1px) color-mix(in srgb, var(--ink-1) 45%, transparent);   /* 白纸边 + 细内框 */
+  -webkit-mask:
+    radial-gradient(var(--mbox-r), transparent 98%, #000) round calc(-1.5 * var(--mbox-r)) calc(-1.5 * var(--mbox-r)) / calc(3 * var(--mbox-r)) calc(3 * var(--mbox-r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--mbox-r)) calc(100% - 3 * var(--mbox-r));
+  mask:
+    radial-gradient(var(--mbox-r), transparent 98%, #000) round calc(-1.5 * var(--mbox-r)) calc(-1.5 * var(--mbox-r)) / calc(3 * var(--mbox-r)) calc(3 * var(--mbox-r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--mbox-r)) calc(100% - 3 * var(--mbox-r));
+}
+.mbox::before { content: ""; position: absolute; top: 0; left: 50%; width: 76px; height: 16px; background: var(--y2k-tape); transform: translateX(-50%) rotate(var(--tilt)); }
+.mbox::after { content: "No. 01"; position: absolute; top: calc(var(--mbox-margin) + 10px); inset-inline-start: calc(var(--mbox-margin) + 12px); font-family: var(--font-text); font-style: italic; font-size: 12px; letter-spacing: .04em; color: var(--hand-accent); }
+.mbox h3 { font-family: var(--font-display); font-size: 27px; margin: 6px 0 8px; font-weight: 400; line-height: 1.15; }
+.mbox p { margin: 6px 0; line-height: 1.45; }
+.giftbox { font-size: 110px; line-height: 1; margin: 6px 0 10px; display: inline-block; user-select: none; color: var(--ink); --ico-stroke: var(--ico-stroke-lg); }
+.giftbox.shake { animation: shake .5s ease-in-out infinite; }
+@keyframes shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-9deg) scale(1.04); } 40% { transform: rotate(9deg); } 60% { transform: rotate(-6deg) scale(1.06); } 80% { transform: rotate(5deg); } }
+.giftbox.open { animation: pop .4s ease; }
+.prizebig { font-family: var(--font-display); font-size: 30px; font-weight: 400; margin: 8px 0; }
+.howto { background: repeating-linear-gradient(transparent 0 23px, var(--y2k-grid) 23px 24px), var(--paper); border: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 4px; padding: 12px; font-size: 14px; line-height: 24px; text-align: start; margin: 10px 0; }   /* 账本横线 */
+.meta { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.close {   /* 关闭：樱花粉爆炸星贴纸 */
+  position: absolute; top: 10px; inset-inline-end: 10px; width: 40px; height: 40px; background: var(--aura-sakura); color: var(--primary); font-weight: 900; transform: rotate(var(--tilt));
+  clip-path: polygon(50% 0, 61% 22%, 85% 15%, 78% 39%, 100% 50%, 78% 61%, 85% 85%, 61% 78%, 50% 100%, 39% 78%, 15% 85%, 22% 61%, 0 50%, 22% 39%, 15% 15%, 39% 22%);
+}
+.mbox .cta { margin-top: 14px; font-size: clamp(17px, 5.2vw, 21px); padding: 12px; text-wrap: balance; }   /* 弹窗里的按钮字小一号，折行时两行均分，不会把括号单独挤下去 */
+.mbox input.login { display: block; width: 100%; margin-top: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; font-size: 16px; font-family: inherit; box-sizing: border-box; }
+.chip.login-chip {   /* 「已登录」：不占顶栏位置，像四周的装饰小字一样贴在整个屏幕右上角（同 .deco 的颜色、字距、透明度）；手机上屏幕角就是内容列的角，放在「中 / ⓘ」上方 */
+  position: absolute; top: 0; inset-inline-end: 18px; padding: 0; border: 0; background: none;
+  font-size: 11px; font-weight: 600; line-height: 14px; letter-spacing: var(--label-track); text-transform: uppercase; font-variant: normal;
+  color: var(--deco-color); opacity: var(--deco-opacity); text-shadow: var(--deco-shadow);
+}
+@media (min-width: 600px) { .chip.login-chip { position: fixed; top: 18px; inset-inline-end: 18px; z-index: var(--deco-z); } }   /* 宽屏：贴屏幕右上角，在顶排装饰小字（--deco-top）上方，不会撞到「2026」 */
+
+.sheet-body {   /* 规则抽屉：撕下来的笔记本纸（顶边锯齿 + 很淡的横线） */
+  width: 100%; max-width: var(--app-w); margin: 0 auto; padding: 28px 22px 32px; max-height: 88vh; overflow: auto; animation: up .25s ease;
+  background: repeating-linear-gradient(transparent 0 31px, var(--y2k-grid) 31px 32px), var(--paper-bg); color: var(--ink); font-family: var(--font-text); font-variant-numeric: oldstyle-nums;
+  -webkit-mask: conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 50% 0 / 16px 8px repeat-x, linear-gradient(#000 0 0) 0 8px / 100% 100% no-repeat; mask: conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 50% 0 / 16px 8px repeat-x, linear-gradient(#000 0 0) 0 8px / 100% 100% no-repeat;
+}
+@keyframes up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+.sheet-body h3 { margin: 4px 0 12px; font-family: var(--font-display); font-size: 26px; font-weight: 400; }
+.sheet-body h4 { margin: 28px 0 10px; font-family: var(--font-text); font-variant: small-caps; font-size: 16px; font-weight: 700; letter-spacing: var(--label-caps); text-transform: lowercase; }   /* 小节标题：小型大写 */
+table.odds { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.odds th, table.odds td { padding: 0 4px; line-height: 32px; text-align: start; }   /* 不画行线，每行正好一格纸面横线高，避免双线 */
+table.odds th { font-family: var(--font-text); font-variant: small-caps; font-size: 13px; letter-spacing: .08em; text-transform: lowercase; color: var(--muted); font-weight: 700; }
+table.odds td.num, table.odds th.num { text-align: end; white-space: nowrap; }
+.rules li { margin-bottom: 10px; line-height: 1.55; font-size: 14px; }
+.history { list-style: none; padding: 0; margin: 0; font-size: 13.5px; }
+.history li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); }
+
+.toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 3px; font-family: var(--font-text); font-weight: 600; font-size: 14px; z-index: 80; max-width: 90vw; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+
+.poster-img { width: 100%; border-radius: 18px; box-shadow: var(--shadow); margin: 8px 0 4px; }
+.demo { position: fixed; bottom: 12px; inset-inline-end: 12px; z-index: 40; background: #111; color: #fff; border-radius: 16px; padding: 10px 12px; font-size: 12px; width: 220px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.demo b { display: block; margin-bottom: 6px; }
+.demo button { background: #333; color: #fff; padding: 6px 8px; border-radius: 8px; margin: 3px 3px 0 0; font-size: 12px; }
+.demo button.on { background: #E4572E; }
+/* 配色切换（只在 ?demo=1 出现，给对比配色用）：每个圆点用自己那组的光晕色画出来 */
+.palette { position: fixed; bottom: 12px; inset-inline-start: 12px; z-index: 40; display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: 999px; background: #111; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.palette button { width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 2px solid transparent; background: linear-gradient(135deg, var(--aura-peach), var(--aura-taro) 55%, var(--aura-sky)); }
+.palette button.on { border-color: #fff; }
+.footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 22px; line-height: 1.5; }
+@media (max-width: 360px) { .attr { grid-template-columns: 96px 1fr 30px; } .hero h1 { font-size: 32px; } }
+
+/* duo card（关系卡） */
+.duo { display: flex; gap: 14px; align-items: flex-start; background: var(--paper-bg); color: var(--ink); font-family: var(--font-text); border-radius: 4px; padding: 16px 16px 14px; margin: 0 0 16px; box-shadow: var(--sticker-drop); border: var(--rule); animation: rise .5s ease; }
+.duo-emoji { font-size: 40px; line-height: 1; }
+.duo-body { flex: 1; min-width: 0; }
+.duo-body small { font-size: 13px; font-weight: 600; letter-spacing: var(--label-caps); font-variant: small-caps; text-transform: lowercase; color: color-mix(in srgb, var(--ink) 65%, transparent); }
+.duo-body h3 { font-family: var(--font-display); font-size: 26px; margin: 4px 0 4px; font-weight: 400; }
+.duo-body p { margin: 0 0 10px; font-size: 14.5px; color: #3d3d3d; }
+.duo-body .btn2 { width: auto; padding: 8px 14px; }
+.pcard.gold { box-shadow: 0 0 0 4px #E7C15A, 0 18px 40px rgba(0,0,0,.18); }
+
+/* ---------------------------------------------------------------- gameplay stages
+   2026-12-05 起全站改为「弥散渐变 + Y2K 拼贴」：奶白底、柔焦光晕、清晰几何主体和 1px 细线（变量见 :root 的 --aura-* / --geo-* / --y2k-*）。
+   转盘 / 签到 / 日历已改成复古拼贴风，颜色见各自的 --wheel-* / --stamp-* 变量，跟着活动配色走 */
+.stage { margin: 4px 0 16px; text-align: center; }
+.stage-note { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 10px auto 0; max-width: 34ch; }
+.cta.gold { color: var(--ink-2); }   /* 领奖 / 打开今天：和主按钮同一种贴纸字，只换成第二墨色，不再是黄底黑影 */
+
+/* wheel：颜色全部用下面这组变量，跟着活动的主题色（--ink-1 / --ink-2 / --ink-3 / --paper）走，复古印刷风，不用纯黑和赌场黄 */
+.wheel-stage {
+  --wheel-rim: var(--ink-1);                                            /* 外圈、内圈的细线：主墨色 */
+  --wheel-band: var(--paper);                                           /* 外圈那一圈留白：奶油纸，不做实心色带 */
+  --wheel-tick-a: color-mix(in srgb, var(--ink-1) 35%, var(--paper));   /* 留白里的小刻点：像邮票齿孔，颜色压淡 */
+  --wheel-tick-b: color-mix(in srgb, var(--ink-2) 45%, var(--paper));
+  --wheel-line: color-mix(in srgb, var(--ink) 35%, transparent);        /* 格子之间的细线 */
+  --wheel-blank: var(--paper);                                          /* 「再来一次」格：奶油纸 */
+  --wheel-tint-a: color-mix(in srgb, var(--ink-2) 16%, var(--paper));   /* 普通奖品格：两种淡色交替 */
+  --wheel-tint-b: color-mix(in srgb, var(--ink-3) 20%, var(--paper));
+  --wheel-top: var(--ink-1); --wheel-top-text: var(--paper);            /* 头奖格：主墨色底 + 奶油字 */
+  --wheel-gone: var(--state-gone); --wheel-gone-text: var(--state-gone-text);   /* 已抢光：灰掉 */
+  --wheel-text: var(--ink);
+  --wheel-hub-bg: var(--paper);
+  --wheel-hit: color-mix(in srgb, var(--ink-2) 45%, var(--paper));      /* 转到的那一格闪一下 */
+}
+.wheel-wrap { position: relative; width: min(330px, 86vw); margin: 4px auto 18px; }
+.wheel-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 28px rgba(0,0,0,.18)); }
+.wheel-svg text { font-family: var(--font); }
+.wheel-svg .ico { width: 16px; height: 16px; }   /* 转盘格子里的奖品图标：用 SVG 坐标定位，不跟字号走 */
+.wheel-svg .seg.hit { fill: var(--wheel-hit) !important; }   /* 原来就有的 !important：要盖过格子自己的颜色 */
+.wheel-pointer { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 0; height: 0;
+  border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 22px solid var(--wheel-rim); filter: drop-shadow(0 1px 0 var(--wheel-band)); }   /* 细一号的主墨色指针，配细外圈 */
+.wheel-pointer::after { content: ""; position: absolute; left: -5px; top: -19px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 10px solid var(--wheel-band); }
+.wheel-hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 21%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--wheel-hub-bg); color: var(--wheel-rim); font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: .04em;
+  border: 1.5px solid var(--wheel-rim); box-shadow: inset 0 0 0 3px var(--wheel-hub-bg), inset 0 0 0 4px var(--wheel-rim); }   /* 奶油色印章 + 双圈 */
+.wheel-hub:disabled { opacity: 1; color: #777; }
+
+/* 签到 & 倒计时日历：复古拼贴风——奶油纸格子 + 细墨线（像票根 / 邮票），签过的盖一个墨色勾，今天用手绘圈圈出来，
+   礼物那天是第二墨色的虚线小印章；进度是一条虚线上的墨线。颜色都在下面这组变量里，跟着活动配色走 */
+.ck-stage, .cal-stage {
+  --stamp-ink: var(--ink-1);                                         /* 墨色：勾、数字、进度 */
+  --stamp-line: color-mix(in srgb, var(--ink) 26%, transparent);     /* 格子细边 */
+  --stamp-paper: var(--paper);                                       /* 格子底：奶油纸 */
+  --stamp-done: color-mix(in srgb, var(--ink-1) 10%, var(--paper)); /* 签过 / 拆过的格子：纸上淡淡一层墨 */
+  --stamp-gift: var(--ink-2);                                        /* 礼物日 / 奖品小标签 */
+  --stamp-circle: var(--hand-accent);                                /* 今天的手绘圈 */
+  --stamp-muted: color-mix(in srgb, var(--ink) 38%, var(--paper));   /* 锁着 / 错过的格子 */
+}
+/* check-in */
+.ck-stage { text-align: start; }
+.ck-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; }
+.ck-head small { font-family: var(--font-text); font-size: 13px; font-variant: small-caps; letter-spacing: var(--label-caps); color: var(--muted); }
+.ck-num { font-family: var(--font-display); font-size: 46px; font-weight: 400; line-height: 1; letter-spacing: -.02em; color: var(--stamp-ink); }
+.ck-num span { font-size: 18px; color: var(--muted); }
+.ck-goal { font-family: var(--font-text); font-size: 12.5px; font-variant: small-caps; font-weight: 700; letter-spacing: var(--label-caps); color: var(--stamp-circle); border: 1.5px solid currentColor; border-radius: 2px; padding: 2px 8px; }   /* 小印章框，和「已抢光」同一种 */
+.ck-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.ck-cell { border: 1px solid var(--stamp-line); border-radius: 3px; padding: 7px 2px 6px; text-align: center; background: var(--stamp-paper); color: var(--ink); font-family: var(--font-text); display: flex; flex-direction: column; gap: 3px; align-items: center; min-height: 66px; position: relative; }
+.ck-cell .ck-d { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.ck-cell .ck-i { font-family: var(--font-display); font-size: 18px; line-height: 1.1; }
+.ck-cell .ck-g { font-size: 10px; font-weight: 700; font-variant: small-caps; letter-spacing: .04em; }
+.ck-cell.done { background: var(--stamp-done); color: var(--stamp-ink); }
+.ck-cell.done .ck-i { font-weight: 700; }   /* 盖上的墨色勾 */
+.ck-cell.today::after, .cal-cell.today::after {   /* 今天：手绘圈，和副标题里圈数字的是同一种笔触 */
+  content: ""; position: absolute; inset: -4px -3px; border: 2px solid var(--stamp-circle); border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%; pointer-events: none;
+}
+.ck-cell.today .ck-d { color: var(--stamp-circle); }
+.ck-cell.gift { border: 1.5px dashed var(--stamp-gift); color: var(--stamp-gift); background: color-mix(in srgb, var(--stamp-gift) 6%, var(--stamp-paper)); }
+.ck-cell.gift.done { border-style: solid; background: color-mix(in srgb, var(--stamp-gift) 16%, var(--stamp-paper)); }
+.ck-cell.pop { animation: pop .45s ease; }
+.ck-cell.flip, .cal-cell.flip { animation: flip .65s ease; }
+@keyframes flip { 0% { transform: perspective(300px) rotateY(0); } 50% { transform: perspective(300px) rotateY(90deg); } 100% { transform: perspective(300px) rotateY(0); } }
+.ck-bar { height: 2px; background: repeating-linear-gradient(90deg, var(--stamp-line) 0 3px, transparent 3px 7px); margin: 18px 0 16px; overflow: hidden; }   /* 进度：虚线上走一条墨线 */
+.ck-bar i { display: block; height: 100%; background: var(--stamp-ink); }
+/* 「今天已签到，明天再来」「还没开始」这类不能点的状态：不用大号贴纸字，改成一枚小印章 */
+:is(.ck-stage, .cal-stage) .cta:disabled {
+  width: fit-content; min-height: 0; margin-inline: auto; padding: 6px 14px; opacity: .9;
+  font-family: var(--font-text); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; line-height: 1.3; text-wrap: balance; color: var(--stamp-circle);
+  -webkit-text-stroke: 0; filter: none; border: 1.5px solid currentColor; border-radius: 2px;
+}
+/* countdown calendar */
+.cal-stage { text-align: start; }
+.cal-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.cal-month { font-family: var(--font-display); font-size: 30px; font-weight: 400; letter-spacing: -.01em; color: var(--stamp-ink); }
+.cal-head small { font-family: var(--font-text); font-size: 12.5px; color: var(--muted); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 14px; }
+.cal-w { text-align: center; font-family: var(--font-text); font-size: 11px; font-variant: small-caps; color: var(--muted); padding-bottom: 2px; }
+.cal-cell { aspect-ratio: .82; border: 1px solid var(--stamp-line); border-radius: 3px; padding: 4px 3px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: var(--stamp-paper); color: var(--ink); font-family: var(--font-text); position: relative; overflow: hidden; }
+.cal-cell.pad { border: 0; background: transparent; }
+.cal-n { font-family: var(--font-display); font-size: 14px; align-self: flex-start; line-height: 1; }
+.cal-e { font-size: 15px; line-height: 1; }
+.cal-s { font-size: 9.5px; font-weight: 700; line-height: 1.1; text-align: center; }
+.cal-l { position: absolute; bottom: 0; left: 0; right: 0; color: var(--stamp-gift); border-top: 1px dashed var(--stamp-gift); font-size: 8.5px; font-weight: 700; font-variant: small-caps; text-align: center; padding: 1px 0; }   /* 奖品日小标签 */
+.cal-cell.locked { background: color-mix(in srgb, var(--ink) 4%, var(--stamp-paper)); border-color: color-mix(in srgb, var(--ink) 14%, transparent); color: var(--stamp-muted); }
+.cal-cell.missed { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 7%, var(--stamp-paper)) 0 4px, var(--stamp-paper) 4px 8px); border-color: color-mix(in srgb, var(--ink) 14%, transparent); color: var(--stamp-muted); }
+.cal-cell.opened { background: var(--stamp-done); color: var(--stamp-ink); }
+.cal-cell.today { overflow: visible; color: var(--stamp-circle); }
+.cal-cell.today::after { inset: -3px; }
+.cal-cell.today.can { cursor: pointer; animation: glow 1.6s ease-in-out infinite; }
+@keyframes glow { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--stamp-circle) 22%, transparent); } }   /* 能拆的今天：手绘圈外轻轻呼吸 */
+.cal-cell.opening { animation: shake .5s ease-in-out infinite; }
+.archive { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 14px 16px; border-radius: 3px; border: var(--rule); background: var(--paper); color: var(--ink); font-family: var(--font-text); box-shadow: var(--paper-shadow); text-align: start; }
+.archive b { display: block; font-size: 15px; }
+.archive small { color: var(--muted); font-size: 12px; }
+.archive i { font-style: normal; font-weight: 900; font-size: 18px; }
+.arc-row { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.arc-e { width: 46px; height: 46px; border-radius: 50%; background: #FFF1C2; display: grid; place-items: center; font-size: 24px; flex: none; }
+.arc-b { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.arc-b b { font-size: 15px; } .arc-b small { color: var(--muted); font-size: 12px; } .arc-b em { font-style: normal; font-size: 13px; font-weight: 700; margin-top: 2px; }
+.arc-row i { font-style: normal; font-size: 13px; font-weight: 800; white-space: nowrap; }
+@media (max-width: 360px) { .ck-row { gap: 4px; } .ck-cell .ck-d { font-size: 9.5px; } .cal-s { display: none; } }
+@media (prefers-reduced-motion: reduce) { body::before, .hero::before, .hero::after { animation: none; } }
