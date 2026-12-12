@@ -1,17 +1,21 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en" data-zh-title="O4 一键小游戏 · 静态 demo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>O4 一键小游戏 · 静态 demo</title>
+<title>O4 One-Click Mini-Games · static demo</title>
 <style>
   :root { --ink:#161616; --mute:#6a6a6a; --line:#e7e2d6; --bg:#FFF6DA; --accent:#111; --gold:#F2C94C; }
   * { box-sizing:border-box }
   body { margin:0; background:var(--bg); color:var(--ink);
          font:400 15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif }
   .wrap { max-width:760px; margin:0 auto; padding:48px 20px 72px }
+  .topbar { display:flex; align-items:flex-start; justify-content:space-between; gap:16px }
   h1 { font-size:30px; line-height:1.25; margin:0 0 6px; letter-spacing:-.01em }
   .sub { color:var(--mute); margin:0 0 28px }
+  #lang { flex:none; margin-top:4px; cursor:pointer; font:inherit; font-size:13px; font-weight:700;
+          color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:999px; padding:5px 13px }
+  #lang:hover { border-color:#bbb }
   .cards { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin:0 0 30px }
   a.card { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--line);
            border-radius:14px; padding:18px 18px 16px; transition:transform .12s ease, box-shadow .12s ease }
@@ -19,6 +23,8 @@
   a.card b { display:block; font-size:17px; margin-bottom:4px }
   a.card span { color:var(--mute); font-size:13.5px }
   a.card em { display:inline-block; margin-top:10px; font-style:normal; font-weight:700; font-size:13px }
+  .flag { display:inline-block; margin-top:9px; padding:2px 8px; border-radius:999px; font-size:12px;
+          color:#7a5c00; background:#FDF3D0; border:1px solid #F0DFA2 }
   h2 { font-size:15px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:34px 0 10px }
   ul { margin:0 0 18px; padding-left:20px }
   li { margin:5px 0 }
@@ -35,44 +41,87 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>O4 一键小游戏 · 静态 demo</h1>
-  <p class="sub">大促互动玩法 × AI 一句话配置。这是不需要后端的版本：整个发奖引擎和一句话流程都跑在你的浏览器里，想接 AI 就自己填一个 key。</p>
+  <div class="topbar">
+    <div>
+      <h1 data-zh="O4 一键小游戏 · 静态 demo">O4 One-Click Mini-Games · static demo</h1>
+      <p class="sub" data-zh="大促互动玩法 × AI 一句话配置。这是不需要后端的版本：整个发奖引擎和一句话流程都跑在你的浏览器里，想接 AI 就自己填一个 key。">Promo mini-games, configured by one sentence of plain language. This is the build that needs no backend: the whole prize engine and the one-sentence pipeline run inside your browser, and you bring your own API key if you want the AI steps.</p>
+    </div>
+    <button id="lang" type="button" aria-label="切换到中文">中</button>
+  </div>
 
   <div class="cards">
-    <a class="card" href="play.html">
-      <b>用户端 · 直接玩</b>
-      <span>黑五购物人格测试：6 道情景题 → 人格角色卡 → 开盲盒抽奖 → 海报 / 分享。中英文可切换，不用填任何 key。</span>
-      <em>开始玩 →</em>
+    <a class="card" href="play.html" data-href="play.html" data-lang-link>
+      <b data-zh="用户端 · 直接玩">Player side · just play</b>
+      <span data-zh="黑五购物人格测试：6 道情景题 → 人格角色卡 → 开盲盒抽奖 → 海报 / 分享。中英文可切换，不用填任何 key。">A Black-Friday shopping-persona quiz: 6 scenario questions → your persona card → open a mystery box → poster / share. English and Chinese, and no key to fill in.</span>
+      <em data-zh="开始玩 →">Start playing →</em>
     </a>
     <a class="card" href="console.html">
-      <b>运营后台 · 一句话生成</b>
-      <span>一句话需求 → A/B/C 玩法方向 → 手机预览 → 补全项标黄 → 校验与成本估算 → 发布。没有 key 走规则模式，粘上 key 走 AI。</span>
-      <em>打开后台 →</em>
+      <b data-zh="运营后台 · 一句话生成">Operator console · one sentence in</b>
+      <span data-zh="一句话需求 → A/B/C 玩法方向 → 手机预览 → 补全项标黄 → 校验与成本估算 → 发布。没有 key 走规则模式，粘上 key 走 AI。">One sentence → three gameplay directions (A/B/C) → phone preview → every auto-filled field flagged → validation and cost estimate → publish. With no key it runs the rules parser; paste a key and it uses AI.</span>
+      <br><span class="flag" data-zh="界面语言：中文">Console UI is in Chinese only</span>
+      <em data-zh="打开后台 →">Open the console →</em>
     </a>
   </div>
 
-  <h2>异常状态（静态版的演示开关）</h2>
+  <h2 data-zh="异常状态（静态版的演示开关）">Edge states (demo switches in the static build)</h2>
   <div class="states">
-    <a href="play.html?state=not_started">未开始</a>
-    <a href="play.html?state=ended">已结束</a>
-    <a href="play.html?state=sold_out">奖品发完</a>
-    <a href="play.html?demo=1">演示面板（换用户 / 模拟断网重试）</a>
+    <a href="play.html?state=not_started" data-href="play.html?state=not_started" data-lang-link data-zh="未开始">Not started</a>
+    <a href="play.html?state=ended" data-href="play.html?state=ended" data-lang-link data-zh="已结束">Ended</a>
+    <a href="play.html?state=sold_out" data-href="play.html?state=sold_out" data-lang-link data-zh="奖品发完">Prizes gone</a>
+    <a href="play.html?demo=1" data-href="play.html?demo=1" data-lang-link data-zh="演示面板（换用户 / 模拟断网重试）">Demo panel (switch user / simulate a dropped connection)</a>
   </div>
-  <p class="note">这些参数只在当前这次页面加载里改写活动，不写进本地数据；发奖引擎看到的是同一份改写，所以页面上写“已结束”，抽奖也真的会返回 403。</p>
+  <p class="note" data-zh="这些参数只在当前这次页面加载里改写活动，不写进本地数据；发奖引擎看到的是同一份改写，所以页面上写“已结束”，抽奖也真的会返回 403。">These parameters rewrite the activity for this page load only — nothing is written to local data. The prize engine sees the same rewrite, so when the page says “Ended”, a draw really does come back 403.</p>
 
-  <h2>关于这个版本</h2>
+  <h2 data-zh="关于这个版本">About this build</h2>
   <ul>
-    <li>页面、题库、示例活动都由 <code>tools/build_static.py</code> 从 Python 项目里复制生成，不是另写一份。</li>
-    <li>发奖引擎（扣次数 / 扣库存 / 幂等 <code>request_id</code> / 每日重置）在浏览器里重做了一遍，计数存在 <code>localStorage</code>，只属于这个浏览器。真正的服务端引擎仍在仓库里。</li>
-    <li>AI key 只存在标签页内存里，不写 <code>localStorage</code>、不进仓库、不发给任何第三方。前端直连会把 key 暴露在浏览器里，只适合本地或个人 demo。</li>
-    <li>示例活动的时间窗每次打开都按当天重算，所以这个 demo 不会过期。</li>
-    <li>本演示中的平台、站点、品牌、商品和奖品均为虚构。</li>
+    <li data-zh="页面、题库、示例活动都由 <code>tools/build_static.py</code> 从 Python 项目里复制生成，不是另写一份。">The pages, the quiz banks and the sample activity are all generated from the Python project by <code>tools/build_static.py</code>. None of it is a second hand-written copy.</li>
+    <li data-zh="发奖引擎（扣次数 / 扣库存 / 幂等 <code>request_id</code> / 每日重置）在浏览器里重做了一遍，计数存在 <code>localStorage</code>，只属于这个浏览器。真正的服务端引擎仍在仓库里。">The prize engine — spending chances, deducting stock, idempotent <code>request_id</code>, daily reset — was re-implemented for the browser. Its counters live in <code>localStorage</code> and belong to this browser alone. The real server-side engine is still in the repo.</li>
+    <li data-zh="AI key 只存在标签页内存里，不写 <code>localStorage</code>、不进仓库、不发给任何第三方。前端直连会把 key 暴露在浏览器里，只适合本地或个人 demo。">An AI key you paste in stays in this tab's memory: never written to <code>localStorage</code>, never committed, never sent to any third party. But a front-end direct call does expose the key inside the browser, so this is for local or personal demos only.</li>
+    <li data-zh="示例活动的时间窗每次打开都按当天重算，所以这个 demo 不会过期。">The sample activity's time window is recomputed for the current day every time you open it, so this demo does not expire.</li>
+    <li data-zh="本演示中的平台、站点、品牌、商品和奖品均为虚构。">Every platform, storefront, brand, product and prize in this demo is fictional.</li>
   </ul>
 
-  <footer>
-    完整的 Python 服务（<code>python run.py</code>）、官方 checker 和提交材料都在仓库里：
+  <footer data-zh='完整的 Python 服务（<code>python run.py</code>）、官方 checker 和提交材料都在仓库里：<a href="https://github.com/JuWansa1/sheinai-o4-game-generation">JuWansa1/sheinai-o4-game-generation</a>（<a href="https://github.com/JuWansa1/sheinai-o4-game-generation/blob/main/README.en.md">English README</a>）'>
+    The full Python service (<code>python run.py</code>), the official checker and the submission materials all live in the repo:
+    <a href="https://github.com/JuWansa1/sheinai-o4-game-generation/blob/main/README.en.md">README (English)</a> ·
     <a href="https://github.com/JuWansa1/sheinai-o4-game-generation">JuWansa1/sheinai-o4-game-generation</a>
   </footer>
 </div>
+
+<script>
+// English is what sits in the markup, so the page reads correctly with no JavaScript.
+// Chinese lives in data-zh and is swapped in on demand. The choice is stored under the
+// same localStorage key play.js uses ("o4:lang", JSON-encoded), so it carries into the game.
+(function () {
+  "use strict";
+  var KEY = "o4:lang";
+  var btn = document.getElementById("lang");
+  var root = document.documentElement;
+  var nodes = [].slice.call(document.querySelectorAll("[data-zh]"));
+  var links = [].slice.call(document.querySelectorAll("[data-lang-link]"));
+  nodes.forEach(function (n) { n.setAttribute("data-en", n.innerHTML); });
+  var TITLE = { en: document.title, zh: root.getAttribute("data-zh-title") || document.title };
+
+  function read() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+  function write(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+
+  function apply(lang) {
+    var zh = lang === "zh";
+    root.lang = zh ? "zh" : "en";
+    nodes.forEach(function (n) { n.innerHTML = n.getAttribute(zh ? "data-zh" : "data-en"); });
+    document.title = TITLE[lang] || TITLE.en;
+    btn.textContent = zh ? "EN" : "中";
+    btn.setAttribute("aria-label", zh ? "Switch to English" : "切换到中文");
+    links.forEach(function (a) {
+      var base = a.getAttribute("data-href");
+      a.setAttribute("href", base + (base.indexOf("?") >= 0 ? "&" : "?") + "lang=" + lang);
+    });
+  }
+
+  var cur = read() === "zh" ? "zh" : "en";
+  apply(cur);
+  btn.addEventListener("click", function () { cur = cur === "zh" ? "en" : "zh"; write(cur); apply(cur); });
+})();
+</script>
 </body>
 </html>
