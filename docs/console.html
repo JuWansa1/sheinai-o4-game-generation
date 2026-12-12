@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一句话配置活动 · 运营后台</title>
+  <link rel="stylesheet" href="console.css">
+  <script>/* 色系：画面出来之前就按上次的选择设好，避免刷新时先闪一下默认的蓝色 */
+    try { if (localStorage.getItem("o4-console-theme") === "yellow") document.documentElement.dataset.theme = "yellow"; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">O4</span> 一句话配置活动 <small>运营后台</small></div>
+    <nav>
+      <a href="#new" data-nav="new">新建活动</a>
+      <a href="#list" data-nav="list">活动列表</a>
+      <a href="play.html" target="_blank" id="userview" title="打开最近一次发布的活动">用户视角 ↗</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="色系">
+      <button type="button" data-theme-pick="blue" aria-label="蓝色系"></button>
+      <button type="button" data-theme-pick="yellow" aria-label="黄色系"></button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <div id="modal" class="modal hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="data.js"></script>
+<script src="o4/sites.js"></script>
+<script src="o4/configkit.js"></script>
+<script src="o4/engine.js"></script>
+<script src="o4/offline.js"></script>
+<script src="o4/llm.js"></script>
+<script src="o4/quizgen.js"></script>
+<script src="o4/pipeline.js"></script>
+<script src="o4/store.js"></script>
+<script src="o4/api.js"></script>
+<script src="o4/keybar.js"></script>
+<script src="console.js"></script>
+  <script>/* 色系切换：只改 <html data-theme>，记在本机浏览器里，不碰任何业务逻辑 */
+    (function () {
+      var root = document.documentElement, btns = document.querySelectorAll("[data-theme-pick]");
+      function paint() { var cur = root.dataset.theme || "blue"; btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.themePick === cur ? "true" : "false"); }); }
+      btns.forEach(function (b) {
+        b.onclick = function () {
+          if (b.dataset.themePick === "yellow") root.dataset.theme = "yellow"; else delete root.dataset.theme;
+          try { localStorage.setItem("o4-console-theme", b.dataset.themePick); } catch (e) {}
+          paint();
+        };
+      });
+      paint();
+    })();
+  </script>
+</body>
+</html>
